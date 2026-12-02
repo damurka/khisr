@@ -89,7 +89,7 @@ for the event equivalent.
 get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
                                    ou %.d% 'USER_ORGUNIT',
                                    pe %.d% 'LAST_12_MONTHS')
-#> # A tibble: 10 × 3
+#> # A tibble: 11 × 3
 #>    value ou          pe    
 #>    <dbl> <chr>       <chr> 
 #>  1    12 IWp9dQGM0bS 202606
@@ -100,6 +100,7 @@ get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
 #>  6     4 IWp9dQGM0bS 202601
 #>  7    20 IWp9dQGM0bS 202607
 #>  8    14 IWp9dQGM0bS 202605
-#>  9     5 IWp9dQGM0bS 202602
-#> 10     8 IWp9dQGM0bS 202603
+#>  9    39 IWp9dQGM0bS 202611
+#> 10     5 IWp9dQGM0bS 202602
+#> 11     8 IWp9dQGM0bS 202603
 ```
