@@ -325,15 +325,15 @@ get_tracked_entities(
     org_units = 'IWp9dQGM0bS',
     org_unit_mode = 'DESCENDANTS'
 )
-#> # A tibble: 271 × 6
+#> # A tibble: 270 × 6
 #>   trackedEntity trackedEntityType createdAt           updatedAt orgUnit inactive
 #>   <chr>         <chr>             <chr>               <chr>     <chr>   <lgl>   
-#> 1 dA17uWZg93S   DnxQe1mgmlp       2026-12-06T07:24:1… 2026-12-… FV43Ji… FALSE   
-#> 2 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… NRcrkS… FALSE   
-#> 3 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… QoGegg… FALSE   
-#> 4 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… o0Q54F… FALSE   
-#> 5 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… wQUe9H… FALSE   
-#> # ℹ 266 more rows
+#> 1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… NRcrkS… FALSE   
+#> 2 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… QoGegg… FALSE   
+#> 3 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… o0Q54F… FALSE   
+#> 4 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… wQUe9H… FALSE   
+#> 5 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… mNaSC8… FALSE   
+#> # ℹ 265 more rows
 ```
 
 ## System & utilities

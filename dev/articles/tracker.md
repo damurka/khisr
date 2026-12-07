@@ -112,15 +112,15 @@ get_tracked_entities(
     org_units = 'IWp9dQGM0bS',
     org_unit_mode = 'DESCENDANTS'
 )
-#> # A tibble: 271 × 6
+#> # A tibble: 270 × 6
 #>   trackedEntity trackedEntityType createdAt           updatedAt orgUnit inactive
 #>   <chr>         <chr>             <chr>               <chr>     <chr>   <lgl>   
-#> 1 dA17uWZg93S   DnxQe1mgmlp       2026-12-06T07:24:1… 2026-12-… FV43Ji… FALSE   
-#> 2 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… NRcrkS… FALSE   
-#> 3 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… QoGegg… FALSE   
-#> 4 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… o0Q54F… FALSE   
-#> 5 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… wQUe9H… FALSE   
-#> # ℹ 266 more rows
+#> 1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… NRcrkS… FALSE   
+#> 2 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… QoGegg… FALSE   
+#> 3 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… o0Q54F… FALSE   
+#> 4 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… wQUe9H… FALSE   
+#> 5 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… mNaSC8… FALSE   
+#> # ℹ 265 more rows
 ```
 
 ## Retrieving tracked entities
@@ -140,15 +140,15 @@ entities <- get_tracked_entities(
     fields = c('trackedEntity', 'orgUnit', 'attributes')
 )
 entities
-#> # A tibble: 271 × 3
+#> # A tibble: 270 × 3
 #>   trackedEntity orgUnit     attributes
 #>   <chr>         <chr>       <list>    
-#> 1 dA17uWZg93S   FV43JisquSm <list [5]>
-#> 2 qkU5JI6SQcd   NRcrkSgDX5G <list [3]>
-#> 3 ytRUQrTYLFz   QoGeggHGC30 <list [3]>
-#> 4 xIOlpNNRcNY   o0Q54FVyIzn <list [3]>
-#> 5 MNUPROje7ZP   wQUe9Hl9pDP <list [3]>
-#> # ℹ 266 more rows
+#> 1 qkU5JI6SQcd   NRcrkSgDX5G <list [3]>
+#> 2 ytRUQrTYLFz   QoGeggHGC30 <list [3]>
+#> 3 xIOlpNNRcNY   o0Q54FVyIzn <list [3]>
+#> 4 MNUPROje7ZP   wQUe9Hl9pDP <list [3]>
+#> 5 rlTI0qJF8fl   mNaSC8nPj12 <list [3]>
+#> # ℹ 265 more rows
 ```
 
 ### Filtering by attribute value
@@ -253,15 +253,15 @@ get_enrollments(
     org_units = 'IWp9dQGM0bS',
     org_unit_mode = 'DESCENDANTS'
 )
-#> # A tibble: 271 × 7
+#> # A tibble: 270 × 7
 #>   enrollment  trackedEntity program     status orgUnit     enrolledAt occurredAt
 #>   <chr>       <chr>         <chr>       <chr>  <chr>       <chr>      <chr>     
-#> 1 OYRUI427Ttb dA17uWZg93S   PREnRHSp3be ACTIVE FV43JisquSm 2026-12-0… 2026-12-0…
-#> 2 VszQ0IsJ2xP qkU5JI6SQcd   PREnRHSp3be ACTIVE NRcrkSgDX5G 2026-05-1… 2026-06-0…
-#> 3 M8y3vuRdb6G ytRUQrTYLFz   PREnRHSp3be ACTIVE QoGeggHGC30 2026-03-0… 2026-06-0…
-#> 4 PBojRJ4RrlW xIOlpNNRcNY   PREnRHSp3be ACTIVE o0Q54FVyIzn 2026-06-2… 2026-06-0…
-#> 5 mx2PqVG8Thp MNUPROje7ZP   PREnRHSp3be ACTIVE wQUe9Hl9pDP 2026-10-1… 2026-06-0…
-#> # ℹ 266 more rows
+#> 1 VszQ0IsJ2xP qkU5JI6SQcd   PREnRHSp3be ACTIVE NRcrkSgDX5G 2026-05-1… 2026-06-0…
+#> 2 M8y3vuRdb6G ytRUQrTYLFz   PREnRHSp3be ACTIVE QoGeggHGC30 2026-03-0… 2026-06-0…
+#> 3 PBojRJ4RrlW xIOlpNNRcNY   PREnRHSp3be ACTIVE o0Q54FVyIzn 2026-06-2… 2026-06-0…
+#> 4 mx2PqVG8Thp MNUPROje7ZP   PREnRHSp3be ACTIVE wQUe9Hl9pDP 2026-10-1… 2026-06-0…
+#> 5 km3HmjIcA6P rlTI0qJF8fl   PREnRHSp3be ACTIVE mNaSC8nPj12 2026-05-0… 2026-06-0…
+#> # ℹ 265 more rows
 ```
 
 ## Retrieving relationships
