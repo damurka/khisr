@@ -50,7 +50,7 @@ get_system_info()
 #> [1] "yyyy-mm-dd"
 #> 
 #> $serverDate
-#> [1] "2026-12-10T12:03:19.487"
+#> [1] "2026-12-11T12:03:33.188"
 #> 
 #> $serverTimeZoneId
 #> [1] "Europe/Berlin"
@@ -59,20 +59,20 @@ get_system_info()
 #> [1] "Central European Standard Time"
 #> 
 #> $lastAnalyticsTableSuccess
-#> [1] "2026-12-10T02:00:00.116"
+#> [1] "2026-12-11T02:00:00.085"
 #> 
 #> $intervalSinceLastAnalyticsTableSuccess
-#> [1] "10 h, 3 m, 19 s"
+#> [1] "10 h, 3 m, 33 s"
 #> 
 #> $lastAnalyticsTableRuntime
-#> [1] "00:59:25.039"
+#> [1] "01:01:03.418"
 #> 
 #> $databaseInfo
 #> $databaseInfo$spatialSupport
 #> [1] TRUE
 #> 
 #> $databaseInfo$time
-#> [1] "2026-12-10T12:03:19.487"
+#> [1] "2026-12-11T12:03:33.188"
 #> 
 #> 
 #> $version
