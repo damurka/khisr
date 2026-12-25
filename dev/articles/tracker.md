@@ -40,15 +40,9 @@ which are metadata rather than data — look them up with the matching
 ``` r
 
 get_programs()
-#> # A tibble: 30 × 2
-#>   name                                           id         
-#>   <chr>                                          <chr>      
-#> 1 AFI - Acute Febrile Illness                    w0qPtIW0JYu
-#> 2 Adverse events following immunization (AEFI)   EZkN8vYZwjR
-#> 3 Animal Health                                  PREnRHSp3be
-#> 4 Anti-Tuberculosis Drug Resistance Survey (DRS) KYzHf1Ta6C4
-#> 5 Cancer Registry                                AbPGPdlFWqc
-#> # ℹ 25 more rows
+#> Warning in get_programs(): ! No data found for the specified
+#> endpoint.
+#> NULL
 get_program_stages()
 #> # A tibble: 104 × 2
 #>   name                                                        id         
