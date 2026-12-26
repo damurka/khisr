@@ -184,9 +184,15 @@ ids, which are metadata rather than data — look them up with the
 matching [metadata helpers][metadata-helpers]:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/metadata-helpers.html">get_programs</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in get_programs(): <span style="color: #BBBB00;">!</span> No data found for the specified</span></span>
-<span><span class="co">#&gt; endpoint.</span></span>
-<span><span class="co">#&gt; NULL</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 30 × 2</span></span></span>
+<span><span class="co">#&gt;   name                                           id         </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> AFI - Acute Febrile Illness                    w0qPtIW0JYu</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Adverse events following immunization (AEFI)   EZkN8vYZwjR</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Animal Health                                  PREnRHSp3be</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Anti-Tuberculosis Drug Resistance Survey (DRS) KYzHf1Ta6C4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Cancer Registry                                AbPGPdlFWqc</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 25 more rows</span></span></span>
 <span><span class="fu"><a href="../reference/metadata-helpers.html">get_program_stages</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 104 × 2</span></span></span>
 <span><span class="co">#&gt;   name                                                        id         </span></span>
