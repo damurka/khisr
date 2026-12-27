@@ -2019,17 +2019,68 @@ A tibble containing the DHIS2 metadata response.
 ``` r
 # Get the categories metadata
 get_metadata('categories')
+```
 
+```output
+# A tibble: 161 × 2
+   name                           id         
+   <chr>                          <chr>      
+ 1 AFI - Screening form age group vuZtG77uNSk
+ 2 Age (0 days-59 months)         aJTOeHrkHKt
+ 3 Age (0 days-9 years)           La1iFz5hRWZ
+ 4 Age (0 months-17 years)        LRbLVRPeWhB
+ 5 Age (0 months-9 years)         EOllQxIhJ45
+ 6 Age (0-20+years)               Zh31lLGRQaG
+ 7 Age (0-27 days)                l3PCpU0xXR3
+ 8 Age (0-50+years)               xHd2kREtJIQ
+ 9 Age (0-59 months)              hOERwojXxq7
+10 Age (0-9 years)                avoOKxQrkPC
+# ℹ 151 more rows
+```
+
+``` r
 # Get the datasets metadata with fields 'id,name,organisationUnits' and filter
 # only the datasets with id 'VEM58nY22sO'
 get_metadata('dataSets',
              fields = 'id,name,organisationUnits[id,name,path]',
              id %.eq% 'VEM58nY22sO')
+```
 
+```output
+# A tibble: 1 × 3
+  name                id          organisationUnits
+  <chr>               <chr>       <list>           
+1 Malaria elimination VEM58nY22sO <list [1,385]>
+```
+
+``` r
 # Get data elements filtered by dataElementGroups id
 get_metadata('dataElements',
              dataElementGroups.id %.eq% 'WdtYaV7o8QV',
              fields = ':all')
+```
+
+```output
+# A tibble: 23 × 34
+   code   name           created lastUpdated translations createdBy    favorites
+   <chr>  <chr>          <chr>   <chr>       <lgl>        <list>       <lgl>    
+ 1 CH113a CH113a - Chil… 2022-0… 2022-01-10… NA           <named list> NA       
+ 2 CH114  CH114 - House… 2022-0… 2022-01-10… NA           <named list> NA       
+ 3 CH115a CH115a - Hous… 2022-0… 2022-01-10… NA           <named list> NA       
+ 4 CH115b CH115b - Tota… 2022-0… 2022-01-10… NA           <named list> NA       
+ 5 CH116a CH116a - Peop… 2022-0… 2022-01-10… NA           <named list> NA       
+ 6 CH116b CH116b - Indi… 2022-0… 2022-01-10… NA           <named list> NA       
+ 7 CH117  CH117 - Peopl… 2022-0… 2022-01-10… NA           <named list> NA       
+ 8 CH118  CH118 - ITNs … 2022-0… 2022-01-10… NA           <named list> NA       
+ 9 CH119a CH119a - Febr… 2022-0… 2022-01-10… NA           <named list> NA       
+10 CH119b CH119b - Febr… 2022-0… 2022-01-10… NA           <named list> NA       
+# ℹ 13 more rows
+# ℹ 27 more variables: lastUpdatedBy <list>, sharing <list>, shortName <chr>,
+#   description <chr>, formName <chr>, dimensionItemType <chr>,
+#   legendSets <lgl>, aggregationType <chr>, valueType <chr>, domainType <chr>,
+#   dataSetElements <list>, aggregationLevels <lgl>, zeroIsSignificant <lgl>,
+#   optionSetValue <lgl>, dimensionItem <chr>, displayShortName <chr>,
+#   displayDescription <chr>, access <list>, displayName <chr>, …
 ```
 
 
@@ -2375,6 +2426,14 @@ data <- get_analytics(dx %.d% element_id, pe %.d% 'LAST_YEAR')
 data
 ```
 
+```output
+# A tibble: 2 × 3
+  dx          pe    value
+  <chr>       <chr> <dbl>
+1 GxlrIgMyEf4 2025   4609
+2 lYsfXxCw6Qi 2025   9653
+```
+
 
 # Analytics Data Dimensions
 
@@ -2543,6 +2602,25 @@ get_data_value_sets(data_sets = 'VEM58nY22sO',
                     periods = '202401')
 ```
 
+```output
+# A tibble: 658 × 10
+   dataElement period orgUnit     categoryOptionCombo attributeOptionCombo value
+   <chr>       <chr>  <chr>       <chr>               <chr>                <chr>
+ 1 BjDrgVrkBI3 202401 FV43JisquSm hF0pQZIn6Ch         HllvX50cXC0          623  
+ 2 BjDrgVrkBI3 202401 FV43JisquSm oPcWGgS2Liz         HllvX50cXC0          883  
+ 3 BjDrgVrkBI3 202401 FV43JisquSm rtfSaMjPyq6         HllvX50cXC0          197  
+ 4 BjDrgVrkBI3 202401 zZJMzjivp7q hF0pQZIn6Ch         HllvX50cXC0          1191 
+ 5 BjDrgVrkBI3 202401 zZJMzjivp7q rtfSaMjPyq6         HllvX50cXC0          376  
+ 6 BjDrgVrkBI3 202401 qJzrmj5CTmC hF0pQZIn6Ch         HllvX50cXC0          106  
+ 7 BjDrgVrkBI3 202401 qJzrmj5CTmC oPcWGgS2Liz         HllvX50cXC0          34   
+ 8 BjDrgVrkBI3 202401 qJzrmj5CTmC rtfSaMjPyq6         HllvX50cXC0          34   
+ 9 BjDrgVrkBI3 202401 x4QB3b50NtR hF0pQZIn6Ch         HllvX50cXC0          55   
+10 BjDrgVrkBI3 202401 x4QB3b50NtR oPcWGgS2Liz         HllvX50cXC0          10   
+# ℹ 648 more rows
+# ℹ 4 more variables: storedBy <chr>, created <chr>, lastUpdated <chr>,
+#   followup <lgl>
+```
+
 
 # Retrieves Aggregated Event Analytics Data from DHIS2
 
@@ -2598,6 +2676,29 @@ The response shares the same `headers`/`rows` shape as [`get_analytics()`](./get
 get_event_analytics(program = 'PREnRHSp3be',
                     ou %.d% 'USER_ORGUNIT',
                     pe %.d% 'LAST_12_MONTHS')
+```
+
+```output
+# A tibble: 790 × 21
+   psi      ps    eventdate storedby createdbydisplayname lastupdatedbydisplay…¹
+   <chr>    <chr> <chr>     <chr>    <chr>                <chr>                 
+ 1 Qn2FYnP… Mh2F… 2026-11-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 2 k9fsx4w… Mh2F… 2026-07-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 3 q5w2qrc… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 4 w8JY1dX… Mh2F… 2026-02-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 5 zH6C0sR… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 6 uQLiWvf… Mh2F… 2026-05-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 7 vfBPh8a… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 8 VtkwiGH… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 9 hRCZSAa… Mh2F… 2026-09-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+10 NizUCOP… Mh2F… 2026-08-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+# ℹ 780 more rows
+# ℹ abbreviated name: ¹​lastupdatedbydisplayname
+# ℹ 15 more variables: lastupdated <chr>, scheduleddate <chr>,
+#   enrollmentdate <chr>, incidentdate <chr>, tei <chr>, pi <chr>,
+#   geometry <chr>, longitude <dbl>, latitude <dbl>, ouname <chr>,
+#   ounamehierarchy <chr>, oucode <chr>, programstatus <chr>,
+#   eventstatus <chr>, ou <chr>
 ```
 
 
@@ -2657,6 +2758,26 @@ get_enrollment_analytics(program = 'PREnRHSp3be',
                          pe %.d% 'LAST_12_MONTHS')
 ```
 
+```output
+# A tibble: 201 × 16
+   pi          tei     enrollmentdate incidentdate storedby createdbydisplayname
+   <chr>       <chr>   <chr>          <chr>        <chr>    <chr>               
+ 1 Ig9NH5sKWiJ FYMYPA… 2026-11-22 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 2 qMBqoFYqgtP OJDIrx… 2026-07-01 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 3 HmZ9Jn8ZAa3 nvtThP… 2026-10-16 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 4 vARbqJyjbd7 Ke6bkn… 2026-02-18 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 5 zGQSVfXF4Ge ZdeOVj… 2026-10-13 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 6 rElAXaHNBFK FTivY0… 2026-05-13 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 7 Hk7nycj5NOH ELhoTv… 2026-10-25 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 8 lMAv6YTrWug YQwGkf… 2026-10-03 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 9 XpHBBN7Vr0K NNbtut… 2026-09-07 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+10 YK5uJ00bblf xhO85y… 2026-08-01 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+# ℹ 191 more rows
+# ℹ 10 more variables: lastupdatedbydisplayname <chr>, lastupdated <chr>,
+#   geometry <chr>, longitude <dbl>, latitude <dbl>, ouname <chr>,
+#   ounamehierarchy <chr>, oucode <chr>, programstatus <chr>, ou <chr>
+```
+
 
 # Get Aggregated (Pivot-Style) Event Analytics from DHIS2
 
@@ -2714,6 +2835,23 @@ get_event_analytics_aggregate(program = 'PREnRHSp3be',
                               pe %.d% 'LAST_12_MONTHS')
 ```
 
+```output
+# A tibble: 11 × 3
+   pe     ou          value
+   <chr>  <chr>       <dbl>
+ 1 202608 IWp9dQGM0bS    23
+ 2 202601 IWp9dQGM0bS     3
+ 3 202603 IWp9dQGM0bS     9
+ 4 202604 IWp9dQGM0bS     7
+ 5 202607 IWp9dQGM0bS    19
+ 6 202610 IWp9dQGM0bS    38
+ 7 202609 IWp9dQGM0bS    24
+ 8 202611 IWp9dQGM0bS    43
+ 9 202606 IWp9dQGM0bS     8
+10 202602 IWp9dQGM0bS     3
+11 202605 IWp9dQGM0bS    15
+```
+
 
 # Get Aggregated (Pivot-Style) Enrollment Analytics from DHIS2
 
@@ -2766,6 +2904,23 @@ The response shares the same `headers`/`rows` shape as [`get_analytics()`](./get
 get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
                                    ou %.d% 'USER_ORGUNIT',
                                    pe %.d% 'LAST_12_MONTHS')
+```
+
+```output
+# A tibble: 11 × 3
+   value ou          pe    
+   <dbl> <chr>       <chr> 
+ 1    12 IWp9dQGM0bS 202606
+ 2    18 IWp9dQGM0bS 202608
+ 3    36 IWp9dQGM0bS 202609
+ 4    37 IWp9dQGM0bS 202610
+ 5     8 IWp9dQGM0bS 202604
+ 6     4 IWp9dQGM0bS 202601
+ 7    20 IWp9dQGM0bS 202607
+ 8    14 IWp9dQGM0bS 202605
+ 9    39 IWp9dQGM0bS 202611
+10     5 IWp9dQGM0bS 202602
+11     8 IWp9dQGM0bS 202603
 ```
 
 
@@ -2883,6 +3038,11 @@ get_validation_results(org_units = 'IWp9dQGM0bS',
                        end_date = '2023-12-31')
 ```
 
+```output
+Warning: ! No validation results found for the specified query.
+NULL
+```
+
 
 # Get Raw Data Set Completeness Registrations from a DHIS2 Instance
 
@@ -2940,6 +3100,28 @@ get_complete_data_set_registrations(data_sets = 'VEM58nY22sO',
                                     org_units = 'W6sNfkJcXGC',
                                     children = TRUE,
                                     periods = '202301')
+```
+
+```output
+# A tibble: 16 × 7
+   period dataSet organisationUnit attributeOptionCombo date  storedBy completed
+   <chr>  <chr>   <chr>            <chr>                <chr> <chr>    <lgl>    
+ 1 202301 VEM58n… xxBxJFWXtrL      HllvX50cXC0          2023… automat… TRUE     
+ 2 202301 VEM58n… C9ncRif5rMV      HllvX50cXC0          2023… automat… TRUE     
+ 3 202301 VEM58n… v3HIu78Y4Wf      HllvX50cXC0          2023… automat… TRUE     
+ 4 202301 VEM58n… rmJxaV9ggj7      HllvX50cXC0          2022… automat… TRUE     
+ 5 202301 VEM58n… NMDH3yjPLSx      HllvX50cXC0          2022… automat… TRUE     
+ 6 202301 VEM58n… stZjLrN1xcG      HllvX50cXC0          2022… automat… TRUE     
+ 7 202301 VEM58n… FV43JisquSm      HllvX50cXC0          2023… automat… TRUE     
+ 8 202301 VEM58n… zZJMzjivp7q      HllvX50cXC0          2023… automat… TRUE     
+ 9 202301 VEM58n… x4QB3b50NtR      HllvX50cXC0          2022… automat… TRUE     
+10 202301 VEM58n… GkJ20Hb7A0o      HllvX50cXC0          2022… automat… TRUE     
+11 202301 VEM58n… JKmnoq8c2DK      HllvX50cXC0          2022… automat… TRUE     
+12 202301 VEM58n… M8XzhGmQ0ii      HllvX50cXC0          2022… automat… TRUE     
+13 202301 VEM58n… OIPTqLl7c3s      HllvX50cXC0          2022… automat… TRUE     
+14 202301 VEM58n… CselRxCm5BO      HllvX50cXC0          2022… automat… TRUE     
+15 202301 VEM58n… Hu9VkXah8RX      HllvX50cXC0          2022… automat… TRUE     
+16 202301 VEM58n… y7jFepm7IF6      HllvX50cXC0          2023… automat… TRUE
 ```
 
 
@@ -3031,11 +3213,35 @@ Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_ev
 get_tracked_entities(program = 'PREnRHSp3be',
                      org_units = 'IWp9dQGM0bS',
                      org_unit_mode = 'DESCENDANTS')
+```
 
+```output
+# A tibble: 270 × 6
+   trackedEntity trackedEntityType createdAt          updatedAt orgUnit inactive
+   <chr>         <chr>             <chr>              <chr>     <chr>   <lgl>   
+ 1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… NRcrkS… FALSE   
+ 2 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… QoGegg… FALSE   
+ 3 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… o0Q54F… FALSE   
+ 4 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… wQUe9H… FALSE   
+ 5 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… mNaSC8… FALSE   
+ 6 NKktLYq4wea   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… aJOpUu… FALSE   
+ 7 xwZRdamQoGx   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… hfVWi2… FALSE   
+ 8 nZZf0IJzkIe   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… XHCI8A… FALSE   
+ 9 kA4Fcarkd9T   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… LpTkKu… FALSE   
+10 Z746P0ZnrFQ   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… rYTEjU… FALSE   
+# ℹ 260 more rows
+```
+
+``` r
 # Tracked entities whose attribute mTYYajEhlPY contains "John"
 get_tracked_entities(program = 'PREnRHSp3be',
                      org_units = 'IWp9dQGM0bS',
                      tracked_entity_filter('mTYYajEhlPY', 'like', 'John'))
+```
+
+```output
+Warning: ! No data found for the specified query.
+NULL
 ```
 
 
@@ -3114,6 +3320,13 @@ get_events(program_stage = 'mj1stImcUCi',
            org_unit_mode = 'DESCENDANTS')
 ```
 
+```output
+# A tibble: 1 × 8
+  event    status program programStage orgUnit occurredAt scheduledAt dataValues
+  <chr>    <chr>  <chr>   <chr>        <chr>   <chr>      <chr>       <list>    
+1 viu095e… COMPL… PREnRH… mj1stImcUCi  NRcrkS… 2026-05-2… 2027-06-06… <list [2]>
+```
+
 
 # Get Enrollments from a DHIS2 Instance
 
@@ -3189,6 +3402,23 @@ get_enrollments(program = 'PREnRHSp3be',
                 org_unit_mode = 'DESCENDANTS')
 ```
 
+```output
+# A tibble: 270 × 7
+   enrollment  trackedEntity program     status orgUnit    enrolledAt occurredAt
+   <chr>       <chr>         <chr>       <chr>  <chr>      <chr>      <chr>     
+ 1 VszQ0IsJ2xP qkU5JI6SQcd   PREnRHSp3be ACTIVE NRcrkSgDX… 2026-05-1… 2026-06-0…
+ 2 M8y3vuRdb6G ytRUQrTYLFz   PREnRHSp3be ACTIVE QoGeggHGC… 2026-03-0… 2026-06-0…
+ 3 PBojRJ4RrlW xIOlpNNRcNY   PREnRHSp3be ACTIVE o0Q54FVyI… 2026-06-2… 2026-06-0…
+ 4 mx2PqVG8Thp MNUPROje7ZP   PREnRHSp3be ACTIVE wQUe9Hl9p… 2026-10-1… 2026-06-0…
+ 5 km3HmjIcA6P rlTI0qJF8fl   PREnRHSp3be ACTIVE mNaSC8nPj… 2026-05-0… 2026-06-0…
+ 6 T0LZXfQFFXH NKktLYq4wea   PREnRHSp3be ACTIVE aJOpUuXfk… 2026-02-2… 2026-06-0…
+ 7 HuncOYMmMM8 xwZRdamQoGx   PREnRHSp3be ACTIVE hfVWi2pzx… 2026-06-0… 2026-06-0…
+ 8 x1jaCu30DZl nZZf0IJzkIe   PREnRHSp3be ACTIVE XHCI8ACo0… 2026-10-3… 2026-06-0…
+ 9 pEf0OvhHHLt kA4Fcarkd9T   PREnRHSp3be ACTIVE LpTkKutrz… 2026-09-0… 2026-06-0…
+10 zWm9yZ7Ci2z Z746P0ZnrFQ   PREnRHSp3be ACTIVE rYTEjUT6w… 2026-10-1… 2026-06-0…
+# ℹ 260 more rows
+```
+
 
 # Get Relationships from a DHIS2 Instance
 
@@ -3246,6 +3476,11 @@ Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_ev
 ``` r
 # Relationships for a specific tracked entity
 get_relationships(tracked_entity = 'qkU5JI6SQcd')
+```
+
+```output
+Warning: ! No data found for the specified query.
+NULL
 ```
 
 
@@ -3406,6 +3641,75 @@ A named list of system information fields (e.g. `version`, `revision`, `buildTim
 get_system_info()
 ```
 
+```output
+$contextPath
+[1] "https://demos.dhis2.org/hmis"
+
+$userAgent
+[1] "khisr/1.0.8.9000 (https://khisr.damurka.com)"
+
+$calendar
+[1] "iso8601"
+
+$dateFormat
+[1] "yyyy-mm-dd"
+
+$serverDate
+[1] "2026-12-27T11:16:19.560"
+
+$serverTimeZoneId
+[1] "Europe/Berlin"
+
+$serverTimeZoneDisplayName
+[1] "Central European Standard Time"
+
+$lastAnalyticsTableSuccess
+[1] "2026-12-27T02:00:00.113"
+
+$intervalSinceLastAnalyticsTableSuccess
+[1] "9 h, 16 m, 19 s"
+
+$lastAnalyticsTableRuntime
+[1] "01:11:12.545"
+
+$databaseInfo
+$databaseInfo$spatialSupport
+[1] TRUE
+
+$databaseInfo$time
+[1] "2026-12-27T11:16:19.560"
+
+$version
+[1] "2.41.7"
+
+$revision
+[1] "6f7e169"
+
+$buildTime
+[1] "2025-12-15T15:10:10.000"
+
+$encryption
+[1] FALSE
+
+$emailConfigured
+[1] TRUE
+
+$redisEnabled
+[1] FALSE
+
+$systemId
+[1] "d581d0e5-998d-4f64-9435-37fb00f209e7"
+
+$systemName
+[1] "DHIS 2"
+
+$instanceBaseUrl
+[1] "https://demos.dhis2.org/hmis"
+
+$isMetadataVersionEnabled
+[1] FALSE
+```
+
 
 # Get Organisation Unit Geographic Features
 
@@ -3452,6 +3756,32 @@ Confirmed live that `org_units` must be sent as a `ou:`-prefixed dimension value
 get_geo_features(org_units = 'LEVEL-2')
 ```
 
+```output
+# A tibble: 18 × 11
+   id     name  code  has_coordinates_down has_coordinates_up level parent_graph
+   <chr>  <chr> <chr> <lgl>                <lgl>              <int> <chr>       
+ 1 W6sNf… 01 V… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 2 YvLOm… 02 P… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 3 XKGgy… 03 L… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 4 rO2RV… 04 O… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 5 FRmrF… 05 B… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 6 MBZYT… 06 L… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 7 hdeC7… 07 H… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 8 RdNV4… 08 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 9 VWGSu… 09 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+10 quFXh… 10 V… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+11 vBWtC… 11 B… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+12 c4HrG… 12 K… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+13 pFCZq… 13 S… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+14 TOgZ9… 14 S… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+15 dOhqC… 15 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+16 sv6c7… 16 C… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+17 hRQsZ… 17 A… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+18 K27Jz… 18 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+# ℹ 4 more variables: parent_id <chr>, parent_name <chr>, type <int>,
+#   coordinates <chr>
+```
+
 
 # Get SQL Views Metadata from a DHIS2 Instance
 
@@ -3494,6 +3824,23 @@ A tibble of SQL views (`id`, `name`, `type` — `'VIEW'` for a materialized view
 
 ``` r
 get_sql_views()
+```
+
+```output
+# A tibble: 134 × 3
+   name                                                              type  id   
+   <chr>                                                             <chr> <chr>
+ 1 "Anacod export"                                                   QUERY XpI2…
+ 2 "DRS - Line list"                                                 VIEW  VKcy…
+ 3 "TB CS - T2A mapping - Case notification (quarterly)"             QUERY sskL…
+ 4 "[Data] Aggregate data by data set, data element, month (pivot t… QUERY fYro…
+ 5 "[Data] Aggregate data values by data set and orgunit level"      QUERY kchB…
+ 6 "[Data] Aggregate data values by dataset 202207-202312"           QUERY PUFB…
+ 7 "[Data] Events by program 202207-202312"                          QUERY Kdo8…
+ 8 "[Data] Events by programme and orgunit level"                    QUERY Z4o0…
+ 9 "[Data] Events with start/end dates"                              QUERY LxUL…
+10 "[Data] Tracker date diffs from enrollment to event"              QUERY trvx…
+# ℹ 124 more rows
 ```
 
 
@@ -3587,6 +3934,13 @@ A character vector of namespaces, or `NULL` if none exist. Confirmed live agains
 get_data_store_namespaces()
 ```
 
+```output
+ [1] "who-dqa"             "bridge"              "CLIMATE_DATA"       
+ [4] "bulk-load"           "WHO_ICD11_COD"       "dataQualityTool"    
+ [7] "DHIS2_MAPS_APP_CORE" "tracker-capture"     "analytics"          
+[10] "Dhis2Transfer"
+```
+
 
 # Get the Keys in a DHIS2 Data Store Namespace
 
@@ -3626,6 +3980,10 @@ A character vector of keys, or `NULL` if the namespace has none. Confirmed live 
 ``` r
 namespaces <- get_data_store_namespaces()
 get_data_store_keys(namespaces[1])
+```
+
+```output
+[1] "configurations"        "configurationsMaurice" "configurationsTOM"
 ```
 
 
@@ -3670,6 +4028,1762 @@ The stored value, parsed from JSON — typically a named list, but shape varies 
 namespaces <- get_data_store_namespaces()
 keys <- get_data_store_keys(namespaces[1])
 get_data_store_value(namespaces[1], keys[1])
+```
+
+```output
+$groups
+$groups[[1]]
+$groups[[1]]$code
+[1] "G1"
+
+$groups[[1]]$name
+[1] "General Service Statistics"
+
+$groups[[1]]$members
+$groups[[1]]$members[[1]]
+[1] "D21"
+
+$groups[[1]]$displayName
+[1] "General Service Statistics"
+
+$groups[[2]]
+$groups[[2]]$code
+[1] "G2"
+
+$groups[[2]]$name
+[1] "Maternal Health"
+
+$groups[[2]]$members
+$groups[[2]]$members[[1]]
+[1] "D1"
+
+$groups[[2]]$members[[2]]
+[1] "D2"
+
+$groups[[2]]$members[[3]]
+[1] "D40"
+
+$groups[[2]]$members[[4]]
+[1] "D29"
+
+$groups[[2]]$members[[5]]
+[1] "D19"
+
+$groups[[2]]$displayName
+[1] "Maternal Health"
+
+$groups[[3]]
+$groups[[3]]$code
+[1] "G3"
+
+$groups[[3]]$name
+[1] "Immunization"
+
+$groups[[3]]$members
+$groups[[3]]$members[[1]]
+[1] "D3"
+
+$groups[[3]]$members[[2]]
+[1] "D4"
+
+$groups[[3]]$members[[3]]
+[1] "D10"
+
+$groups[[3]]$members[[4]]
+[1] "D24"
+
+$groups[[3]]$members[[5]]
+[1] "D12"
+
+$groups[[3]]$members[[6]]
+[1] "D13"
+
+$groups[[3]]$members[[7]]
+[1] "D25"
+
+$groups[[3]]$displayName
+[1] "Immunization"
+
+$groups[[4]]
+$groups[[4]]$code
+[1] "G4"
+
+$groups[[4]]$name
+[1] "HIV/Aids"
+
+$groups[[4]]$members
+$groups[[4]]$members[[1]]
+[1] "D6"
+
+$groups[[4]]$members[[2]]
+[1] "D16"
+
+$groups[[4]]$members[[3]]
+[1] "D42"
+
+$groups[[4]]$members[[4]]
+[1] "D26"
+
+$groups[[4]]$members[[5]]
+[1] "D27"
+
+$groups[[4]]$displayName
+[1] "HIV/Aids"
+
+$groups[[5]]
+$groups[[5]]$code
+[1] "G5"
+
+$groups[[5]]$name
+[1] "TB"
+
+$groups[[5]]$members
+$groups[[5]]$members[[1]]
+[1] "D5"
+
+$groups[[5]]$members[[2]]
+[1] "D30"
+
+$groups[[5]]$members[[3]]
+[1] "D34"
+
+$groups[[5]]$members[[4]]
+[1] "D37"
+
+$groups[[5]]$displayName
+[1] "TB"
+
+$groups[[6]]
+$groups[[6]]$code
+[1] "G6"
+
+$groups[[6]]$name
+[1] "TB/HIV"
+
+$groups[[6]]$members
+$groups[[6]]$members[[1]]
+[1] "D31"
+
+$groups[[6]]$members[[2]]
+[1] "D32"
+
+$groups[[6]]$displayName
+[1] "TB/HIV"
+
+$groups[[7]]
+$groups[[7]]$code
+[1] "G7"
+
+$groups[[7]]$name
+[1] "Malaria"
+
+$groups[[7]]$members
+$groups[[7]]$members[[1]]
+[1] "D8"
+
+$groups[[7]]$members[[2]]
+[1] "D9"
+
+$groups[[7]]$members[[3]]
+[1] "D35"
+
+$groups[[7]]$members[[4]]
+[1] "D23"
+
+$groups[[7]]$members[[5]]
+[1] "D41"
+
+$groups[[7]]$members[[6]]
+[1] "D36"
+
+$groups[[7]]$displayName
+[1] "Malaria"
+
+$dataSets
+$dataSets[[1]]
+$dataSets[[1]]$id
+[1] "tQc4Gv2Jwco"
+
+$dataSets[[1]]$name
+[1] "RMNCAH"
+
+$dataSets[[1]]$trend
+[1] "constant"
+
+$dataSets[[1]]$threshold
+[1] 90
+
+$dataSets[[1]]$comparison
+[1] "ou"
+
+$dataSets[[1]]$periodType
+[1] "Monthly"
+
+$dataSets[[1]]$timelinessThreshold
+[1] 75
+
+$dataSets[[1]]$consistencyThreshold
+[1] 33
+
+$dataSets[[2]]
+$dataSets[[2]]$id
+[1] "jqSaKxtj8IA"
+
+$dataSets[[2]]$name
+[1] "Immunization"
+
+$dataSets[[2]]$trend
+[1] "constant"
+
+$dataSets[[2]]$threshold
+[1] 90
+
+$dataSets[[2]]$comparison
+[1] "ou"
+
+$dataSets[[2]]$periodType
+[1] "Monthly"
+
+$dataSets[[2]]$timelinessThreshold
+[1] 75
+
+$dataSets[[2]]$consistencyThreshold
+[1] 33
+
+$dataSets[[3]]
+$dataSets[[3]]$id
+[1] "O34y2Kyxx6P"
+
+$dataSets[[3]]$name
+[1] "Malaria burden reduction"
+
+$dataSets[[3]]$trend
+[1] "constant"
+
+$dataSets[[3]]$threshold
+[1] 90
+
+$dataSets[[3]]$comparison
+[1] "ou"
+
+$dataSets[[3]]$periodType
+[1] "Monthly"
+
+$dataSets[[3]]$timelinessThreshold
+[1] 75
+
+$dataSets[[3]]$consistencyThreshold
+[1] 33
+
+$dataSets[[4]]
+$dataSets[[4]]$id
+[1] "XvcWsuHBsGA"
+
+$dataSets[[4]]$name
+[1] "HIV Monthly "
+
+$dataSets[[4]]$trend
+[1] "constant"
+
+$dataSets[[4]]$threshold
+[1] 90
+
+$dataSets[[4]]$comparison
+[1] "ou"
+
+$dataSets[[4]]$periodType
+[1] "Monthly"
+
+$dataSets[[4]]$timelinessThreshold
+[1] 75
+
+$dataSets[[4]]$consistencyThreshold
+[1] 33
+
+$numerators
+$numerators[[1]]
+$numerators[[1]]$code
+[1] "D21"
+
+$numerators[[1]]$core
+[1] FALSE
+
+$numerators[[1]]$name
+[1] "OPD visits"
+
+$numerators[[1]]$trend
+[1] "constant"
+
+$numerators[[1]]$custom
+[1] FALSE
+
+$numerators[[1]]$dataID
+NULL
+
+$numerators[[1]]$missing
+[1] 90
+
+$numerators[[1]]$comparison
+[1] "ou"
+
+$numerators[[1]]$definition
+[1] "Total number of outpatient visits"
+
+$numerators[[1]]$consistency
+[1] 33
+
+$numerators[[1]]$extremeOutlier
+[1] 3
+
+$numerators[[1]]$moderateOutlier
+[1] 2
+
+$numerators[[2]]
+$numerators[[2]]$code
+[1] "D1"
+
+$numerators[[2]]$core
+[1] TRUE
+
+$numerators[[2]]$name
+[1] "ANC 1"
+
+$numerators[[2]]$trend
+[1] "constant"
+
+$numerators[[2]]$custom
+[1] FALSE
+
+$numerators[[2]]$dataID
+[1] "qqc4NnWVFL9"
+
+$numerators[[2]]$missing
+[1] 90
+
+$numerators[[2]]$dataSetID
+$numerators[[2]]$dataSetID[[1]]
+[1] "tQc4Gv2Jwco"
+
+$numerators[[2]]$comparison
+[1] "ou"
+
+$numerators[[2]]$definition
+[1] "Pregnant women attending at least one ANC visit during their pregnancy"
+
+$numerators[[2]]$consistency
+[1] 33
+
+$numerators[[2]]$extremeOutlier
+[1] 3
+
+$numerators[[2]]$moderateOutlier
+[1] 2
+
+$numerators[[2]]$dataElementOperandID
+[1] "qqc4NnWVFL9.MhS0mKLqv9I"
+
+$numerators[[3]]
+$numerators[[3]]$code
+[1] "D40"
+
+$numerators[[3]]$core
+[1] FALSE
+
+$numerators[[3]]$name
+[1] "ANC 4"
+
+$numerators[[3]]$trend
+[1] "constant"
+
+$numerators[[3]]$custom
+[1] FALSE
+
+$numerators[[3]]$dataID
+NULL
+
+$numerators[[3]]$missing
+[1] 90
+
+$numerators[[3]]$comparison
+[1] "ou"
+
+$numerators[[3]]$definition
+[1] "Pregnant women attending at least four ANC visit during their pregnancy"
+
+$numerators[[3]]$consistency
+[1] 33
+
+$numerators[[3]]$extremeOutlier
+[1] 3
+
+$numerators[[3]]$moderateOutlier
+[1] 2
+
+$numerators[[4]]
+$numerators[[4]]$code
+[1] "D2"
+
+$numerators[[4]]$core
+[1] FALSE
+
+$numerators[[4]]$name
+[1] "Institutional deliveries"
+
+$numerators[[4]]$trend
+[1] "constant"
+
+$numerators[[4]]$custom
+[1] FALSE
+
+$numerators[[4]]$dataID
+[1] "iGKV5qlVwYb"
+
+$numerators[[4]]$missing
+[1] 90
+
+$numerators[[4]]$dataSetID
+$numerators[[4]]$dataSetID[[1]]
+[1] "tQc4Gv2Jwco"
+
+$numerators[[4]]$comparison
+[1] "ou"
+
+$numerators[[4]]$definition
+[1] "Deliveries in health facilities"
+
+$numerators[[4]]$consistency
+[1] 33
+
+$numerators[[4]]$extremeOutlier
+[1] 3
+
+$numerators[[4]]$moderateOutlier
+[1] 2
+
+$numerators[[4]]$dataElementOperandID
+[1] "iGKV5qlVwYb.MhS0mKLqv9I"
+
+$numerators[[5]]
+$numerators[[5]]$code
+[1] "D23"
+
+$numerators[[5]]$core
+[1] FALSE
+
+$numerators[[5]]$name
+[1] "IPTp 3"
+
+$numerators[[5]]$trend
+[1] "constant"
+
+$numerators[[5]]$custom
+[1] FALSE
+
+$numerators[[5]]$dataID
+NULL
+
+$numerators[[5]]$missing
+[1] 90
+
+$numerators[[5]]$comparison
+[1] "ou"
+
+$numerators[[5]]$definition
+[1] "Pregnant women attending antenatal clinics who received three or more doses of intermittent preventive treatment (IPTp) for malaria."
+
+$numerators[[5]]$consistency
+[1] 33
+
+$numerators[[5]]$extremeOutlier
+[1] 3
+
+$numerators[[5]]$moderateOutlier
+[1] 2
+
+$numerators[[6]]
+$numerators[[6]]$code
+[1] "D36"
+
+$numerators[[6]]$core
+[1] FALSE
+
+$numerators[[6]]$name
+[1] "IPTp 1"
+
+$numerators[[6]]$trend
+[1] "constant"
+
+$numerators[[6]]$custom
+[1] FALSE
+
+$numerators[[6]]$dataID
+NULL
+
+$numerators[[6]]$missing
+[1] 90
+
+$numerators[[6]]$comparison
+[1] "ou"
+
+$numerators[[6]]$definition
+[1] "Pregnant women attending antenatal clinics who received at least one dose of intermittent preventive treatment (IPTp) for malaria."
+
+$numerators[[6]]$consistency
+[1] 33
+
+$numerators[[6]]$extremeOutlier
+[1] 3
+
+$numerators[[6]]$moderateOutlier
+[1] 2
+
+$numerators[[7]]
+$numerators[[7]]$code
+[1] "D3"
+
+$numerators[[7]]$core
+[1] TRUE
+
+$numerators[[7]]$name
+[1] "DPT 3"
+
+$numerators[[7]]$trend
+[1] "constant"
+
+$numerators[[7]]$custom
+[1] FALSE
+
+$numerators[[7]]$dataID
+[1] "TWWbtMMWD51"
+
+$numerators[[7]]$missing
+[1] 90
+
+$numerators[[7]]$dataSetID
+$numerators[[7]]$dataSetID[[1]]
+[1] "jqSaKxtj8IA"
+
+$numerators[[7]]$comparison
+[1] "ou"
+
+$numerators[[7]]$definition
+[1] "Children receiving 3rd dose of DPT-containing-vaccine (PENTA)"
+
+$numerators[[7]]$consistency
+[1] 33
+
+$numerators[[7]]$extremeOutlier
+[1] 3
+
+$numerators[[7]]$moderateOutlier
+[1] 2
+
+$numerators[[7]]$dataElementOperandID
+[1] "TWWbtMMWD51.JKuWbG5bWAu"
+
+$numerators[[8]]
+$numerators[[8]]$code
+[1] "D4"
+
+$numerators[[8]]$core
+[1] FALSE
+
+$numerators[[8]]$name
+[1] "MCV 1"
+
+$numerators[[8]]$trend
+[1] "constant"
+
+$numerators[[8]]$custom
+[1] FALSE
+
+$numerators[[8]]$dataID
+NULL
+
+$numerators[[8]]$missing
+[1] 90
+
+$numerators[[8]]$comparison
+[1] "ou"
+
+$numerators[[8]]$definition
+[1] "Children receiving 1st dose of MCV."
+
+$numerators[[8]]$consistency
+[1] 33
+
+$numerators[[8]]$extremeOutlier
+[1] 3
+
+$numerators[[8]]$moderateOutlier
+[1] 2
+
+$numerators[[9]]
+$numerators[[9]]$code
+[1] "D5"
+
+$numerators[[9]]$core
+[1] TRUE
+
+$numerators[[9]]$name
+[1] "TB cases (all forms) notified"
+
+$numerators[[9]]$trend
+[1] "constant"
+
+$numerators[[9]]$custom
+[1] FALSE
+
+$numerators[[9]]$dataID
+NULL
+
+$numerators[[9]]$missing
+[1] 90
+
+$numerators[[9]]$comparison
+[1] "ou"
+
+$numerators[[9]]$definition
+[1] "TB cases (all forms) that have been notified."
+
+$numerators[[9]]$consistency
+[1] 33
+
+$numerators[[9]]$extremeOutlier
+[1] 3
+
+$numerators[[9]]$moderateOutlier
+[1] 2
+
+$numerators[[10]]
+$numerators[[10]]$code
+[1] "D37"
+
+$numerators[[10]]$core
+[1] FALSE
+
+$numerators[[10]]$name
+[1] "TB cases registered for treatment"
+
+$numerators[[10]]$trend
+[1] "constant"
+
+$numerators[[10]]$custom
+[1] FALSE
+
+$numerators[[10]]$dataID
+NULL
+
+$numerators[[10]]$missing
+[1] 90
+
+$numerators[[10]]$comparison
+[1] "ou"
+
+$numerators[[10]]$definition
+[1] "TB cases registered (for treatment), e.g. as reported in treatment outcome reporting forms."
+
+$numerators[[10]]$consistency
+[1] 33
+
+$numerators[[10]]$extremeOutlier
+[1] 3
+
+$numerators[[10]]$moderateOutlier
+[1] 2
+
+$numerators[[11]]
+$numerators[[11]]$code
+[1] "D30"
+
+$numerators[[11]]$core
+[1] FALSE
+
+$numerators[[11]]$name
+[1] "TB cases successfully treated"
+
+$numerators[[11]]$trend
+[1] "constant"
+
+$numerators[[11]]$custom
+[1] FALSE
+
+$numerators[[11]]$dataID
+NULL
+
+$numerators[[11]]$missing
+[1] 90
+
+$numerators[[11]]$comparison
+[1] "ou"
+
+$numerators[[11]]$definition
+[1] "TB cases successfully treated (cured plus treatment completed) among TB cases notified to the national health authorities in a specified time period."
+
+$numerators[[11]]$consistency
+[1] 33
+
+$numerators[[11]]$extremeOutlier
+[1] 3
+
+$numerators[[11]]$moderateOutlier
+[1] 2
+
+$numerators[[12]]
+$numerators[[12]]$code
+[1] "D31"
+
+$numerators[[12]]$core
+[1] FALSE
+
+$numerators[[12]]$name
+[1] "TB cases tested for HIV"
+
+$numerators[[12]]$trend
+[1] "constant"
+
+$numerators[[12]]$custom
+[1] FALSE
+
+$numerators[[12]]$dataID
+NULL
+
+$numerators[[12]]$missing
+[1] 90
+
+$numerators[[12]]$comparison
+[1] "ou"
+
+$numerators[[12]]$definition
+[1] "New and relapse TB patients who had an HIV test recorded in the TB register."
+
+$numerators[[12]]$consistency
+[1] 33
+
+$numerators[[12]]$extremeOutlier
+[1] 3
+
+$numerators[[12]]$moderateOutlier
+[1] 2
+
+$numerators[[13]]
+$numerators[[13]]$code
+[1] "D32"
+
+$numerators[[13]]$core
+[1] FALSE
+
+$numerators[[13]]$name
+[1] "HIV-positive TB cases initiating ART"
+
+$numerators[[13]]$trend
+[1] "constant"
+
+$numerators[[13]]$custom
+[1] FALSE
+
+$numerators[[13]]$dataID
+NULL
+
+$numerators[[13]]$missing
+[1] 90
+
+$numerators[[13]]$comparison
+[1] "ou"
+
+$numerators[[13]]$definition
+[1] "HIV-positive new and relapse TB patients who received ART during TB treatment"
+
+$numerators[[13]]$consistency
+[1] 33
+
+$numerators[[13]]$extremeOutlier
+[1] 3
+
+$numerators[[13]]$moderateOutlier
+[1] 2
+
+$numerators[[14]]
+$numerators[[14]]$code
+[1] "D34"
+
+$numerators[[14]]$core
+[1] FALSE
+
+$numerators[[14]]$name
+[1] "MDR-TB cases successfully treated"
+
+$numerators[[14]]$trend
+[1] "constant"
+
+$numerators[[14]]$custom
+[1] FALSE
+
+$numerators[[14]]$dataID
+NULL
+
+$numerators[[14]]$missing
+[1] 90
+
+$numerators[[14]]$comparison
+[1] "ou"
+
+$numerators[[14]]$definition
+[1] "Bacteriologically-confirmed RR and/or MDR-TB cases enrolled on second-line anti-TB treatment during the year of assessment who are successfully treated (cured plus completed treatment)."
+
+$numerators[[14]]$consistency
+[1] 33
+
+$numerators[[14]]$extremeOutlier
+[1] 3
+
+$numerators[[14]]$moderateOutlier
+[1] 2
+
+$numerators[[15]]
+$numerators[[15]]$code
+[1] "D8"
+
+$numerators[[15]]$core
+[1] TRUE
+
+$numerators[[15]]$name
+[1] "Confirmed malaria cases"
+
+$numerators[[15]]$trend
+[1] "constant"
+
+$numerators[[15]]$custom
+[1] FALSE
+
+$numerators[[15]]$dataID
+[1] "lYsfXxCw6Qi"
+
+$numerators[[15]]$missing
+[1] 90
+
+$numerators[[15]]$dataSetID
+$numerators[[15]]$dataSetID[[1]]
+[1] "O34y2Kyxx6P"
+
+$numerators[[15]]$comparison
+[1] "ou"
+
+$numerators[[15]]$definition
+[1] "Confirmed malaria cases reported."
+
+$numerators[[15]]$consistency
+[1] 33
+
+$numerators[[15]]$extremeOutlier
+[1] 3
+
+$numerators[[15]]$moderateOutlier
+[1] 2
+
+$numerators[[15]]$dataElementOperandID
+[1] "lYsfXxCw6Qi.hF0pQZIn6Ch"
+
+$numerators[[16]]
+$numerators[[16]]$code
+[1] "D41"
+
+$numerators[[16]]$core
+[1] FALSE
+
+$numerators[[16]]$name
+[1] "Confirmed malaria treated"
+
+$numerators[[16]]$trend
+[1] "constant"
+
+$numerators[[16]]$custom
+[1] FALSE
+
+$numerators[[16]]$dataID
+[1] "YG5uCKZRilL"
+
+$numerators[[16]]$missing
+[1] 90
+
+$numerators[[16]]$dataSetID
+$numerators[[16]]$dataSetID[[1]]
+[1] "O34y2Kyxx6P"
+
+$numerators[[16]]$comparison
+[1] "ou"
+
+$numerators[[16]]$definition
+[1] "Confirmed malaria cases that received first-line antimalarial treatment."
+
+$numerators[[16]]$consistency
+[1] 33
+
+$numerators[[16]]$extremeOutlier
+[1] 3
+
+$numerators[[16]]$moderateOutlier
+[1] 2
+
+$numerators[[16]]$dataElementOperandID
+[1] "YG5uCKZRilL"
+
+$numerators[[17]]
+$numerators[[17]]$code
+[1] "D9"
+
+$numerators[[17]]$core
+[1] FALSE
+
+$numerators[[17]]$name
+[1] "Malaria cases treated"
+
+$numerators[[17]]$trend
+[1] "constant"
+
+$numerators[[17]]$custom
+[1] FALSE
+
+$numerators[[17]]$dataID
+NULL
+
+$numerators[[17]]$missing
+[1] 90
+
+$numerators[[17]]$comparison
+[1] "ou"
+
+$numerators[[17]]$definition
+[1] "Malaria cases (presumed and confirmed) that received first line antimalarial treatment."
+
+$numerators[[17]]$consistency
+[1] 33
+
+$numerators[[17]]$extremeOutlier
+[1] 3
+
+$numerators[[17]]$moderateOutlier
+[1] 2
+
+$numerators[[18]]
+$numerators[[18]]$code
+[1] "D35"
+
+$numerators[[18]]$core
+[1] FALSE
+
+$numerators[[18]]$name
+[1] "Malaria cases tested"
+
+$numerators[[18]]$trend
+[1] "constant"
+
+$numerators[[18]]$custom
+[1] FALSE
+
+$numerators[[18]]$dataID
+NULL
+
+$numerators[[18]]$missing
+[1] 90
+
+$numerators[[18]]$comparison
+[1] "ou"
+
+$numerators[[18]]$definition
+[1] "Suspected malaria cases that received a parasitological test."
+
+$numerators[[18]]$consistency
+[1] 33
+
+$numerators[[18]]$extremeOutlier
+[1] 3
+
+$numerators[[18]]$moderateOutlier
+[1] 2
+
+$numerators[[19]]
+$numerators[[19]]$code
+[1] "D10"
+
+$numerators[[19]]$core
+[1] FALSE
+
+$numerators[[19]]$name
+[1] "DPT 1"
+
+$numerators[[19]]$trend
+[1] "constant"
+
+$numerators[[19]]$custom
+[1] FALSE
+
+$numerators[[19]]$dataID
+[1] "hJJlOnVOkV2"
+
+$numerators[[19]]$missing
+[1] 90
+
+$numerators[[19]]$dataSetID
+$numerators[[19]]$dataSetID[[1]]
+[1] "jqSaKxtj8IA"
+
+$numerators[[19]]$comparison
+[1] "ou"
+
+$numerators[[19]]$definition
+[1] "Children receiving 1st dose DPT-containing-vaccine (PENTA)"
+
+$numerators[[19]]$consistency
+[1] 33
+
+$numerators[[19]]$extremeOutlier
+[1] 3
+
+$numerators[[19]]$moderateOutlier
+[1] 2
+
+$numerators[[19]]$dataElementOperandID
+[1] "hJJlOnVOkV2.JKuWbG5bWAu"
+
+$numerators[[20]]
+$numerators[[20]]$code
+[1] "D24"
+
+$numerators[[20]]$core
+[1] FALSE
+
+$numerators[[20]]$name
+[1] "DPT 2"
+
+$numerators[[20]]$trend
+[1] "constant"
+
+$numerators[[20]]$custom
+[1] FALSE
+
+$numerators[[20]]$dataID
+[1] "lHnact7BRVU"
+
+$numerators[[20]]$missing
+[1] 90
+
+$numerators[[20]]$dataSetID
+$numerators[[20]]$dataSetID[[1]]
+[1] "jqSaKxtj8IA"
+
+$numerators[[20]]$comparison
+[1] "ou"
+
+$numerators[[20]]$definition
+[1] "Children receiving 2nd dose DPT-containing-vaccine (PENTA)"
+
+$numerators[[20]]$consistency
+[1] 33
+
+$numerators[[20]]$extremeOutlier
+[1] 3
+
+$numerators[[20]]$moderateOutlier
+[1] 2
+
+$numerators[[20]]$dataElementOperandID
+[1] "lHnact7BRVU.JKuWbG5bWAu"
+
+$numerators[[21]]
+$numerators[[21]]$code
+[1] "D12"
+
+$numerators[[21]]$core
+[1] FALSE
+
+$numerators[[21]]$name
+[1] "PCV 1"
+
+$numerators[[21]]$trend
+[1] "constant"
+
+$numerators[[21]]$custom
+[1] FALSE
+
+$numerators[[21]]$dataID
+NULL
+
+$numerators[[21]]$missing
+[1] 90
+
+$numerators[[21]]$comparison
+[1] "ou"
+
+$numerators[[21]]$definition
+[1] "Children receiving 1st dose of PCV-vaccine"
+
+$numerators[[21]]$consistency
+[1] 33
+
+$numerators[[21]]$extremeOutlier
+[1] 3
+
+$numerators[[21]]$moderateOutlier
+[1] 2
+
+$numerators[[22]]
+$numerators[[22]]$code
+[1] "D25"
+
+$numerators[[22]]$core
+[1] FALSE
+
+$numerators[[22]]$name
+[1] "PCV 2"
+
+$numerators[[22]]$trend
+[1] "constant"
+
+$numerators[[22]]$custom
+[1] FALSE
+
+$numerators[[22]]$dataID
+NULL
+
+$numerators[[22]]$missing
+[1] 90
+
+$numerators[[22]]$comparison
+[1] "ou"
+
+$numerators[[22]]$definition
+[1] "Children receiving 2nd dose of PCV-vaccine"
+
+$numerators[[22]]$consistency
+[1] 33
+
+$numerators[[22]]$extremeOutlier
+[1] 3
+
+$numerators[[22]]$moderateOutlier
+[1] 2
+
+$numerators[[23]]
+$numerators[[23]]$code
+[1] "D13"
+
+$numerators[[23]]$core
+[1] FALSE
+
+$numerators[[23]]$name
+[1] "PCV 3"
+
+$numerators[[23]]$trend
+[1] "constant"
+
+$numerators[[23]]$custom
+[1] FALSE
+
+$numerators[[23]]$dataID
+NULL
+
+$numerators[[23]]$missing
+[1] 90
+
+$numerators[[23]]$comparison
+[1] "ou"
+
+$numerators[[23]]$definition
+[1] "Children receiving 3rd dose of PCV-vaccine"
+
+$numerators[[23]]$consistency
+[1] 33
+
+$numerators[[23]]$extremeOutlier
+[1] 3
+
+$numerators[[23]]$moderateOutlier
+[1] 2
+
+$numerators[[24]]
+$numerators[[24]]$code
+[1] "D16"
+
+$numerators[[24]]$core
+[1] FALSE
+
+$numerators[[24]]$name
+[1] "PLHIV on ART"
+
+$numerators[[24]]$trend
+[1] "constant"
+
+$numerators[[24]]$custom
+[1] FALSE
+
+$numerators[[24]]$dataID
+NULL
+
+$numerators[[24]]$missing
+[1] 90
+
+$numerators[[24]]$comparison
+[1] "ou"
+
+$numerators[[24]]$definition
+[1] "PLHIV receiving ART"
+
+$numerators[[24]]$consistency
+[1] 33
+
+$numerators[[24]]$extremeOutlier
+[1] 3
+
+$numerators[[24]]$moderateOutlier
+[1] 2
+
+$numerators[[25]]
+$numerators[[25]]$code
+[1] "D6"
+
+$numerators[[25]]$core
+[1] FALSE
+
+$numerators[[25]]$name
+[1] "Virally supressed ART-clients"
+
+$numerators[[25]]$trend
+[1] "constant"
+
+$numerators[[25]]$custom
+[1] FALSE
+
+$numerators[[25]]$dataID
+NULL
+
+$numerators[[25]]$missing
+[1] 90
+
+$numerators[[25]]$comparison
+[1] "ou"
+
+$numerators[[25]]$definition
+[1] "PLHIV on ART who are virally supressed"
+
+$numerators[[25]]$consistency
+[1] 33
+
+$numerators[[25]]$extremeOutlier
+[1] 3
+
+$numerators[[25]]$moderateOutlier
+[1] 2
+
+$numerators[[26]]
+$numerators[[26]]$code
+[1] "D26"
+
+$numerators[[26]]$core
+[1] FALSE
+
+$numerators[[26]]$name
+[1] "Retained on ART 12 months after initiation"
+
+$numerators[[26]]$trend
+[1] "constant"
+
+$numerators[[26]]$custom
+[1] FALSE
+
+$numerators[[26]]$dataID
+NULL
+
+$numerators[[26]]$missing
+[1] 90
+
+$numerators[[26]]$comparison
+[1] "ou"
+
+$numerators[[26]]$definition
+[1] "PLHIV still on ART 12 months after initiation (retention)"
+
+$numerators[[26]]$consistency
+[1] 33
+
+$numerators[[26]]$extremeOutlier
+[1] 3
+
+$numerators[[26]]$moderateOutlier
+[1] 2
+
+$numerators[[27]]
+$numerators[[27]]$code
+[1] "D27"
+
+$numerators[[27]]$core
+[1] TRUE
+
+$numerators[[27]]$name
+[1] "PLHIV in HIV care"
+
+$numerators[[27]]$trend
+[1] "constant"
+
+$numerators[[27]]$custom
+[1] FALSE
+
+$numerators[[27]]$dataID
+[1] "bJty1TJXcPN"
+
+$numerators[[27]]$missing
+[1] 90
+
+$numerators[[27]]$dataSetID
+$numerators[[27]]$dataSetID[[1]]
+[1] "XvcWsuHBsGA"
+
+$numerators[[27]]$comparison
+[1] "ou"
+
+$numerators[[27]]$definition
+[1] "PLHIV receiving HIV care (pre-ART and ART)"
+
+$numerators[[27]]$consistency
+[1] 33
+
+$numerators[[27]]$extremeOutlier
+[1] 3
+
+$numerators[[27]]$moderateOutlier
+[1] 2
+
+$numerators[[27]]$dataElementOperandID
+[1] "bJty1TJXcPN.i6EGYMCUiyp"
+
+$numerators[[28]]
+$numerators[[28]]$code
+[1] "D42"
+
+$numerators[[28]]$core
+[1] FALSE
+
+$numerators[[28]]$name
+[1] "Pregnant women on ART (PMTCT)"
+
+$numerators[[28]]$trend
+[1] "constant"
+
+$numerators[[28]]$custom
+[1] FALSE
+
+$numerators[[28]]$dataID
+NULL
+
+$numerators[[28]]$missing
+[1] 90
+
+$numerators[[28]]$comparison
+[1] "ou"
+
+$numerators[[28]]$definition
+[1] "HIV-positive pregnant women on ART (PMTCT)"
+
+$numerators[[28]]$consistency
+[1] 33
+
+$numerators[[28]]$extremeOutlier
+[1] 3
+
+$numerators[[28]]$moderateOutlier
+[1] 2
+
+$numerators[[29]]
+$numerators[[29]]$code
+[1] "D29"
+
+$numerators[[29]]$core
+[1] FALSE
+
+$numerators[[29]]$name
+[1] "Postpartum care within 2 days (PNC)"
+
+$numerators[[29]]$trend
+[1] "constant"
+
+$numerators[[29]]$custom
+[1] FALSE
+
+$numerators[[29]]$dataID
+NULL
+
+$numerators[[29]]$missing
+[1] 90
+
+$numerators[[29]]$comparison
+[1] "ou"
+
+$numerators[[29]]$definition
+[1] "Mothers and babies who received postpartum care within two days of childbirth"
+
+$numerators[[29]]$consistency
+[1] 33
+
+$numerators[[29]]$extremeOutlier
+[1] 3
+
+$numerators[[29]]$moderateOutlier
+[1] 2
+
+$numerators[[30]]
+$numerators[[30]]$code
+[1] "D19"
+
+$numerators[[30]]$core
+[1] FALSE
+
+$numerators[[30]]$name
+[1] "Pregnant women receiving TT 1"
+
+$numerators[[30]]$trend
+[1] "constant"
+
+$numerators[[30]]$custom
+[1] FALSE
+
+$numerators[[30]]$dataID
+NULL
+
+$numerators[[30]]$missing
+[1] 90
+
+$numerators[[30]]$comparison
+[1] "ou"
+
+$numerators[[30]]$definition
+[1] "Pregnant women who received the 1st dose of tetanus-toxoid vaccine"
+
+$numerators[[30]]$consistency
+[1] 33
+
+$numerators[[30]]$extremeOutlier
+[1] 3
+
+$numerators[[30]]$moderateOutlier
+[1] 2
+
+$lastUpdated
+[1] "2023-12-12T21:23:54.550Z"
+
+$denominators
+$denominators[[1]]
+$denominators[[1]]$code
+[1] "P1"
+
+$denominators[[1]]$type
+[1] "un"
+
+$denominators[[1]]$dataID
+[1] ""
+
+$denominators[[1]]$lowLevel
+[1] 1
+
+$denominators[[2]]
+$denominators[[2]]$code
+[1] "P2"
+
+$denominators[[2]]$type
+[1] "plhiv"
+
+$denominators[[2]]$dataID
+[1] ""
+
+$denominators[[2]]$lowLevel
+[1] 1
+
+$denominators[[3]]
+$denominators[[3]]$code
+[1] "P3"
+
+$denominators[[3]]$type
+[1] "lt1"
+
+$denominators[[3]]$dataID
+[1] ""
+
+$denominators[[3]]$lowLevel
+[1] 1
+
+$denominators[[4]]
+$denominators[[4]]$code
+[1] "P4"
+
+$denominators[[4]]$type
+[1] "ep"
+
+$denominators[[4]]$dataID
+[1] ""
+
+$denominators[[4]]$lowLevel
+[1] 1
+
+$denominators[[5]]
+$denominators[[5]]$code
+[1] "P5"
+
+$denominators[[5]]$type
+[1] "total"
+
+$denominators[[5]]$dataID
+[1] ""
+
+$denominators[[5]]$lowLevel
+[1] 1
+
+$coreIndicators
+$coreIndicators[[1]]
+[1] "D1"
+
+$coreIndicators[[2]]
+[1] "D3"
+
+$coreIndicators[[3]]
+[1] "D27"
+
+$coreIndicators[[4]]
+[1] "D5"
+
+$coreIndicators[[5]]
+[1] "D8"
+
+$metaDataVersion
+[1] "1.1"
+
+$externalRelations
+$externalRelations[[1]]
+$externalRelations[[1]]$code
+[1] "ER1"
+
+$externalRelations[[1]]$name
+[1] "ANC 1 coverage - routine to survey"
+
+$externalRelations[[1]]$level
+NULL
+
+$externalRelations[[1]]$criteria
+[1] 33
+
+$externalRelations[[1]]$dataType
+[1] ""
+
+$externalRelations[[1]]$numerator
+[1] "D1"
+
+$externalRelations[[1]]$denominator
+[1] "P4"
+
+$externalRelations[[1]]$externalData
+[1] ""
+
+$externalRelations[[2]]
+$externalRelations[[2]]$code
+[1] "ER2"
+
+$externalRelations[[2]]$name
+[1] "DPT 3 coverage - routine to survey"
+
+$externalRelations[[2]]$level
+NULL
+
+$externalRelations[[2]]$criteria
+[1] 33
+
+$externalRelations[[2]]$dataType
+[1] ""
+
+$externalRelations[[2]]$numerator
+[1] "D3"
+
+$externalRelations[[2]]$denominator
+[1] "P3"
+
+$externalRelations[[2]]$externalData
+[1] ""
+
+$externalRelations[[3]]
+$externalRelations[[3]]$code
+[1] "ER3"
+
+$externalRelations[[3]]$name
+[1] "ART coverage - routine to survey"
+
+$externalRelations[[3]]$level
+NULL
+
+$externalRelations[[3]]$criteria
+[1] 33
+
+$externalRelations[[3]]$dataType
+[1] ""
+
+$externalRelations[[3]]$numerator
+[1] "D16"
+
+$externalRelations[[3]]$denominator
+[1] "P2"
+
+$externalRelations[[3]]$externalData
+[1] ""
+
+$numeratorRelations
+$numeratorRelations[[1]]
+$numeratorRelations[[1]]$A
+[1] "D1"
+
+$numeratorRelations[[1]]$B
+[1] "D19"
+
+$numeratorRelations[[1]]$code
+[1] "R1"
+
+$numeratorRelations[[1]]$name
+[1] "ANC 1 - TT1 ratio"
+
+$numeratorRelations[[1]]$type
+[1] "eq"
+
+$numeratorRelations[[1]]$criteria
+[1] 10
+
+$numeratorRelations[[2]]
+$numeratorRelations[[2]]$A
+[1] "D1"
+
+$numeratorRelations[[2]]$B
+[1] "D36"
+
+$numeratorRelations[[2]]$code
+[1] "R4"
+
+$numeratorRelations[[2]]$name
+[1] "ANC 1 - IPTp1 ratio"
+
+$numeratorRelations[[2]]$type
+[1] "eq"
+
+$numeratorRelations[[2]]$criteria
+[1] 10
+
+$numeratorRelations[[3]]
+$numeratorRelations[[3]]$A
+[1] "D10"
+
+$numeratorRelations[[3]]$B
+[1] "D3"
+
+$numeratorRelations[[3]]$code
+[1] "R2"
+
+$numeratorRelations[[3]]$name
+[1] "DPT 1 to 3 dropout rate"
+
+$numeratorRelations[[3]]$type
+[1] "do"
+
+$numeratorRelations[[3]]$criteria
+NULL
+
+$numeratorRelations[[4]]
+$numeratorRelations[[4]]$A
+[1] "D27"
+
+$numeratorRelations[[4]]$B
+[1] "D16"
+
+$numeratorRelations[[4]]$code
+[1] "R3"
+
+$numeratorRelations[[4]]$name
+[1] "PLHIV in care to PLHIV on ART"
+
+$numeratorRelations[[4]]$type
+[1] "eq"
+
+$numeratorRelations[[4]]$criteria
+[1] 10
+
+$numeratorRelations[[5]]
+$numeratorRelations[[5]]$A
+[1] "D5"
+
+$numeratorRelations[[5]]$B
+[1] "D37"
+
+$numeratorRelations[[5]]$code
+[1] "R5"
+
+$numeratorRelations[[5]]$name
+[1] "TB cases notified to TB cases registered for treatment"
+
+$numeratorRelations[[5]]$type
+[1] "eq"
+
+$numeratorRelations[[5]]$criteria
+[1] 10
+
+$numeratorRelations[[6]]
+$numeratorRelations[[6]]$A
+[1] "D8"
+
+$numeratorRelations[[6]]$B
+[1] "D41"
+
+$numeratorRelations[[6]]$code
+[1] "R6"
+
+$numeratorRelations[[6]]$name
+[1] "Confirmed malaria cases to confirmed malaria cases treated"
+
+$numeratorRelations[[6]]$type
+[1] "eq"
+
+$numeratorRelations[[6]]$criteria
+[1] 10
+
+$numeratorRelations[[7]]
+$numeratorRelations[[7]]$A
+[1] "D35"
+
+$numeratorRelations[[7]]$B
+[1] "D9"
+
+$numeratorRelations[[7]]$code
+[1] "R7"
+
+$numeratorRelations[[7]]$name
+[1] "Malaria cases tested to malaria cases treated"
+
+$numeratorRelations[[7]]$type
+[1] "eq"
+
+$numeratorRelations[[7]]$criteria
+[1] 10
+
+$denominatorRelations
+$denominatorRelations[[1]]
+$denominatorRelations[[1]]$A
+[1] "P5"
+
+$denominatorRelations[[1]]$B
+[1] "P1"
+
+$denominatorRelations[[1]]$code
+[1] "PR1"
+
+$denominatorRelations[[1]]$name
+[1] "Total population - census to UN projection"
+
+$denominatorRelations[[1]]$type
+[1] "un"
+
+$denominatorRelations[[1]]$criteria
+[1] 10
 ```
 
 
@@ -3724,6 +5838,11 @@ get_data_value_audits(data_elements = 'lYsfXxCw6Qi',
                       periods = '202301')
 ```
 
+```output
+Warning: ! No data value audits found for the specified query.
+NULL
+```
+
 
 # Get File Resources Metadata from a DHIS2 Instance
 
@@ -3762,6 +5881,23 @@ A tibble of file resources (`id`, `name`, `contentType`, `contentLength`), or `N
 
 ``` r
 get_file_resources(contentType %.like% 'image')
+```
+
+```output
+# A tibble: 897 × 4
+   name                      contentType   contentLength id         
+   <chr>                     <chr>                 <int> <chr>      
+ 1 icon_2g_negative          image/svg+xml          3630 X1BCKkB1jt6
+ 2 icon_2g_outline           image/svg+xml          3992 Cvi9rSwFmQ6
+ 3 icon_2g_positive          image/svg+xml          3823 wDM3C5EJkyA
+ 4 icon_3g_negative          image/svg+xml          3837 OdfpcgXwTWq
+ 5 icon_3g_outline           image/svg+xml          4193 Mhtg2NvQ7CI
+ 6 icon_3g_positive          image/svg+xml          4005 VmuczNukQvF
+ 7 icon_4x4_negative         image/svg+xml          2943 snuRqbJeFXo
+ 8 icon_4x4_outline          image/svg+xml          4311 R6Akp8AawBw
+ 9 icon_4x4_positive         image/svg+xml          3067 cdc4KSn6pWE
+10 icon_agriculture_negative image/svg+xml          2497 WYQraTpYV37
+# ℹ 887 more rows
 ```
 
 
@@ -3846,6 +5982,23 @@ data <- get_analytics_by_level(element_ids = element_id,
 data
 ```
 
+```output
+# A tibble: 489 × 7
+   value country element                         category period     month  year
+   <dbl> <chr>   <chr>                           <chr>    <date>     <ord> <dbl>
+ 1    11 Lao PDR <NA>                            <NA>     2026-11-01 Nove…  2026
+ 2     8 Lao PDR <NA>                            <NA>     2026-10-01 Octo…  2026
+ 3   253 Lao PDR MAL - Malaria deaths            15+ yea… 2025-08-01 Augu…  2025
+ 4   237 Lao PDR MAL - Malaria deaths            15+ yea… 2025-09-01 Sept…  2025
+ 5   189 Lao PDR MAL - Malaria deaths            15+ yea… 2025-07-01 July   2025
+ 6   644 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-07-01 July   2025
+ 7    10 Lao PDR <NA>                            <NA>     2026-02-01 Febr…  2026
+ 8   601 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-08-01 Augu…  2025
+ 9   696 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-06-01 June   2025
+10     8 Lao PDR <NA>                            <NA>     2026-01-01 Janu…  2026
+# ℹ 479 more rows
+```
+
 
 # Get Data Elements with Category Options
 
@@ -3885,6 +6038,15 @@ A tibble containing the following columns:
 # Fetch the data element metadata for particular element id
 elements <- get_data_elements_with_category_options('lYsfXxCw6Qi')
 elements
+```
+
+```output
+# A tibble: 3 × 4
+  element                                element_id  category   category_id
+  <chr>                                  <chr>       <chr>      <chr>      
+1 MAL - Malaria confirmed cases reported lYsfXxCw6Qi 15+ years  hF0pQZIn6Ch
+2 MAL - Malaria confirmed cases reported lYsfXxCw6Qi 5-14 years rtfSaMjPyq6
+3 MAL - Malaria confirmed cases reported lYsfXxCw6Qi 0-4 years  oPcWGgS2Liz
 ```
 
 
@@ -3946,6 +6108,25 @@ data <- get_data_sets_by_level(dataset_ids = dataset_id,
 data
 ```
 
+```output
+# A tibble: 47 × 10
+   country dataset  period     month  year reporting_rate reporting_rate_on_time
+   <chr>   <chr>    <date>     <ord> <dbl>          <dbl>                  <dbl>
+ 1 Lao PDR Malaria… 2024-12-01 Dece…  2024           83.1                   83.1
+ 2 Lao PDR Malaria… 2026-07-01 July   2026           86.3                   86.3
+ 3 Lao PDR Malaria… 2024-11-01 Nove…  2024           83.2                   83.2
+ 4 Lao PDR Malaria… 2026-06-01 June   2026           86.1                   86.1
+ 5 Lao PDR Malaria… 2026-08-01 Augu…  2026           86.3                   86.3
+ 6 Lao PDR Malaria… 2024-02-01 Febr…  2024           75.7                   75.7
+ 7 Lao PDR Malaria… 2024-10-01 Octo…  2024           79.1                   79.1
+ 8 Lao PDR Malaria… 2026-05-01 May    2026           85.9                   85.9
+ 9 Lao PDR Malaria… 2026-09-01 Sept…  2026           86.4                   86.4
+10 Lao PDR Malaria… 2024-03-01 March  2024           75.9                   75.9
+# ℹ 37 more rows
+# ℹ 3 more variables: actual_reports <dbl>, actual_reports_on_time <dbl>,
+#   expected_reports <dbl>
+```
+
 
 # Get Organisations by Level
 
@@ -3982,6 +6163,30 @@ A tibble containing the organisation units and their parent units up to the spec
 # Fetch all the organisation units metadata
 organisations <- get_organisations_by_level(level = 2)
 organisations
+```
+
+```output
+# A tibble: 18 × 4
+   id          province             country country_id 
+   <chr>       <chr>                <chr>   <chr>      
+ 1 W6sNfkJcXGC 01 Vientiane Capital Lao PDR IWp9dQGM0bS
+ 2 YvLOmtTQD6b 02 Phongsali         Lao PDR IWp9dQGM0bS
+ 3 XKGgynPS1WZ 03 Louangnamtha      Lao PDR IWp9dQGM0bS
+ 4 rO2RVJWHpCe 04 Oudomxai          Lao PDR IWp9dQGM0bS
+ 5 FRmrFTE63D0 05 Bokeo             Lao PDR IWp9dQGM0bS
+ 6 MBZYTqkEgwf 06 Louangphabang     Lao PDR IWp9dQGM0bS
+ 7 hdeC7uX9Cko 07 Houaphan          Lao PDR IWp9dQGM0bS
+ 8 RdNV4tTRNEo 08 Xainyabouli       Lao PDR IWp9dQGM0bS
+ 9 VWGSudnonm5 09 Xiangkhouang      Lao PDR IWp9dQGM0bS
+10 quFXhkOJGB4 10 Vientiane         Lao PDR IWp9dQGM0bS
+11 vBWtCmNNnCG 11 Bolikhamxai       Lao PDR IWp9dQGM0bS
+12 c4HrGRJoarj 12 Khammouan         Lao PDR IWp9dQGM0bS
+13 pFCZqWnXtoU 13 Savannakhet       Lao PDR IWp9dQGM0bS
+14 TOgZ99Jv0bN 14 Salavan           Lao PDR IWp9dQGM0bS
+15 dOhqCNenSjS 15 Xekong            Lao PDR IWp9dQGM0bS
+16 sv6c7CpPcrc 16 Champasak         Lao PDR IWp9dQGM0bS
+17 hRQsZhmvqgS 17 Attapu            Lao PDR IWp9dQGM0bS
+18 K27JzTKmBKh 18 Xaisomboun        Lao PDR IWp9dQGM0bS
 ```
 
 

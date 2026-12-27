@@ -183,7 +183,29 @@
 <h2 id="details"><a class="anchor" href="#details" aria-hidden="true">#</a>Details</h2>
 <p>Confirmed live that <code>org_units</code> must be sent as a <code>ou:</code>-prefixed dimension value (e.g. <code>ou:LEVEL-2</code> or <code>ou:&lt;uid1&gt;;&lt;uid2&gt;</code>) — a bare comma/semicolon-separated list of ids, without the <code>ou:</code> prefix, is rejected. A <code>dimensions</code> field in the raw response (category-dimension filters applied to the query; empty in every case tested) is dropped before returning, since an empty list-column in every row otherwise collapses the whole result to 0 rows.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_geo_features(org_units = <span class="tok-str">&#39;LEVEL-2&#39;</span>)</pre></div></div></div>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_geo_features(org_units = <span class="tok-str">&#39;LEVEL-2&#39;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 18 × 11
+   id     name  code  has_coordinates_down has_coordinates_up level parent_graph
+   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;lgl&gt;                &lt;lgl&gt;              &lt;int&gt; &lt;chr&gt;       
+ 1 W6sNf… 01 V… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 2 YvLOm… 02 P… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 3 XKGgy… 03 L… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 4 rO2RV… 04 O… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 5 FRmrF… 05 B… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 6 MBZYT… 06 L… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 7 hdeC7… 07 H… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 8 RdNV4… 08 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+ 9 VWGSu… 09 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+10 quFXh… 10 V… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+11 vBWtC… 11 B… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+12 c4HrG… 12 K… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+13 pFCZq… 13 S… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+14 TOgZ9… 14 S… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+15 dOhqC… 15 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+16 sv6c7… 16 C… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+17 hRQsZ… 17 A… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+18 K27Jz… 18 X… ASIL… TRUE                 FALSE                  2 IWp9dQGM0bS 
+# ℹ 4 more variables: parent_id &lt;chr&gt;, parent_name &lt;chr&gt;, type &lt;int&gt;,
+#   coordinates &lt;chr&gt;</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/dhis2-system-utilities/get-system-info/"><span>Previous</span>Get DHIS2 Instance System Information</a><a class="pager-link next" href="/reference/dhis2-system-utilities/get-sql-views/"><span>Next</span>Get SQL Views Metadata from a DHIS2 Instance</a></nav>

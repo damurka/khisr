@@ -55,3 +55,22 @@ data <- get_data_sets_by_level(dataset_ids = dataset_id,
                                start_date = '2023-02-01')
 data
 ```
+
+```output
+# A tibble: 47 × 10
+   country dataset  period     month  year reporting_rate reporting_rate_on_time
+   <chr>   <chr>    <date>     <ord> <dbl>          <dbl>                  <dbl>
+ 1 Lao PDR Malaria… 2024-12-01 Dece…  2024           83.1                   83.1
+ 2 Lao PDR Malaria… 2026-07-01 July   2026           86.3                   86.3
+ 3 Lao PDR Malaria… 2024-11-01 Nove…  2024           83.2                   83.2
+ 4 Lao PDR Malaria… 2026-06-01 June   2026           86.1                   86.1
+ 5 Lao PDR Malaria… 2026-08-01 Augu…  2026           86.3                   86.3
+ 6 Lao PDR Malaria… 2024-02-01 Febr…  2024           75.7                   75.7
+ 7 Lao PDR Malaria… 2024-10-01 Octo…  2024           79.1                   79.1
+ 8 Lao PDR Malaria… 2026-05-01 May    2026           85.9                   85.9
+ 9 Lao PDR Malaria… 2026-09-01 Sept…  2026           86.4                   86.4
+10 Lao PDR Malaria… 2024-03-01 March  2024           75.9                   75.9
+# ℹ 37 more rows
+# ℹ 3 more variables: actual_reports <dbl>, actual_reports_on_time <dbl>,
+#   expected_reports <dbl>
+```

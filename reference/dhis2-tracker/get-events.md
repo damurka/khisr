@@ -72,3 +72,10 @@ get_events(program_stage = 'mj1stImcUCi',
            org_unit = 'NRcrkSgDX5G',
            org_unit_mode = 'DESCENDANTS')
 ```
+
+```output
+# A tibble: 1 × 8
+  event    status program programStage orgUnit occurredAt scheduledAt dataValues
+  <chr>    <chr>  <chr>   <chr>        <chr>   <chr>      <chr>       <list>    
+1 viu095e… COMPL… PREnRH… mj1stImcUCi  NRcrkS… 2026-05-2… 2027-06-06… <list [2]>
+```

@@ -221,7 +221,20 @@ element_id = c(<span class="tok-str">&#39;lYsfXxCw6Qi&#39;</span>, <span class="
 <span class="tok-com"># Download data from February 2023 to current date</span>
 data &lt;- get_analytics_by_level(element_ids = element_id,
                                start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>)
-data</pre></div></div></div>
+data</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 489 × 7
+   value country element                         category period     month  year
+   &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;                           &lt;chr&gt;    &lt;date&gt;     &lt;ord&gt; &lt;dbl&gt;
+ 1    11 Lao PDR &lt;NA&gt;                            &lt;NA&gt;     2026-11-01 Nove…  2026
+ 2     8 Lao PDR &lt;NA&gt;                            &lt;NA&gt;     2026-10-01 Octo…  2026
+ 3   253 Lao PDR MAL - Malaria deaths            15+ yea… 2025-08-01 Augu…  2025
+ 4   237 Lao PDR MAL - Malaria deaths            15+ yea… 2025-09-01 Sept…  2025
+ 5   189 Lao PDR MAL - Malaria deaths            15+ yea… 2025-07-01 July   2025
+ 6   644 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-07-01 July   2025
+ 7    10 Lao PDR &lt;NA&gt;                            &lt;NA&gt;     2026-02-01 Febr…  2026
+ 8   601 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-08-01 Augu…  2025
+ 9   696 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-06-01 June   2025
+10     8 Lao PDR &lt;NA&gt;                            &lt;NA&gt;     2026-01-01 Janu…  2026
+# ℹ 479 more rows</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/experimental-functions/"><span>Previous</span>Experimental Functions</a><a class="pager-link next" href="/reference/experimental-functions/get-data-elements-with-category-options/"><span>Next</span>Get Data Elements with Category Options</a></nav>

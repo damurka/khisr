@@ -47,3 +47,8 @@ get_validation_results(org_units = 'IWp9dQGM0bS',
                        start_date = '2023-01-01',
                        end_date = '2023-12-31')
 ```
+
+```output
+Warning: ! No validation results found for the specified query.
+NULL
+```

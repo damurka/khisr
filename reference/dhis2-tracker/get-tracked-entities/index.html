@@ -251,20 +251,30 @@
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4
-5
-6
-7
-8
-9</div><pre class="code-body" data-copy ><span class="tok-com"># All tracked entities enrolled in a program at a given org unit</span>
+4</div><pre class="code-body" data-copy ><span class="tok-com"># All tracked entities enrolled in a program at a given org unit</span>
 get_tracked_entities(program = <span class="tok-str">&#39;PREnRHSp3be&#39;</span>,
                      org_units = <span class="tok-str">&#39;IWp9dQGM0bS&#39;</span>,
-                     org_unit_mode = <span class="tok-str">&#39;DESCENDANTS&#39;</span>)
-
-<span class="tok-com"># Tracked entities whose attribute mTYYajEhlPY contains &quot;John&quot;</span>
+                     org_unit_mode = <span class="tok-str">&#39;DESCENDANTS&#39;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 270 × 6
+   trackedEntity trackedEntityType createdAt          updatedAt orgUnit inactive
+   &lt;chr&gt;         &lt;chr&gt;             &lt;chr&gt;              &lt;chr&gt;     &lt;chr&gt;   &lt;lgl&gt;   
+ 1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… NRcrkS… FALSE   
+ 2 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… QoGegg… FALSE   
+ 3 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… o0Q54F… FALSE   
+ 4 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… wQUe9H… FALSE   
+ 5 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… mNaSC8… FALSE   
+ 6 NKktLYq4wea   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… aJOpUu… FALSE   
+ 7 xwZRdamQoGx   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… hfVWi2… FALSE   
+ 8 nZZf0IJzkIe   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… XHCI8A… FALSE   
+ 9 kA4Fcarkd9T   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… LpTkKu… FALSE   
+10 Z746P0ZnrFQ   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… rYTEjU… FALSE   
+# ℹ 260 more rows</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4</div><pre class="code-body" data-copy ><span class="tok-com"># Tracked entities whose attribute mTYYajEhlPY contains &quot;John&quot;</span>
 get_tracked_entities(program = <span class="tok-str">&#39;PREnRHSp3be&#39;</span>,
                      org_units = <span class="tok-str">&#39;IWp9dQGM0bS&#39;</span>,
-                     tracked_entity_filter(<span class="tok-str">&#39;mTYYajEhlPY&#39;</span>, <span class="tok-str">&#39;like&#39;</span>, <span class="tok-str">&#39;John&#39;</span>))</pre></div></div></div>
+                     tracked_entity_filter(<span class="tok-str">&#39;mTYYajEhlPY&#39;</span>, <span class="tok-str">&#39;like&#39;</span>, <span class="tok-str">&#39;John&#39;</span>))</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body">Warning: ! No data found for the specified query.
+NULL</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/dhis2-tracker/"><span>Previous</span>DHIS2 Tracker</a><a class="pager-link next" href="/reference/dhis2-tracker/get-events/"><span>Next</span>Get Events from a DHIS2 Instance</a></nav>

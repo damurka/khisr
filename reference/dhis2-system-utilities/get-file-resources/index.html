@@ -175,7 +175,20 @@
 <h2 id="value"><a class="anchor" href="#value" aria-hidden="true">#</a>Value</h2>
 <p>A tibble of file resources (<code>id</code>, <code>name</code>, <code>contentType</code>, <code>contentLength</code>), or <code>NULL</code> if none were found. Confirmed live against a public DHIS2 demo instance.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_file_resources(contentType %.like% <span class="tok-str">&#39;image&#39;</span>)</pre></div></div></div>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_file_resources(contentType %.like% <span class="tok-str">&#39;image&#39;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 897 × 4
+   name                      contentType   contentLength id         
+   &lt;chr&gt;                     &lt;chr&gt;                 &lt;int&gt; &lt;chr&gt;      
+ 1 icon_2g_negative          image/svg+xml          3630 X1BCKkB1jt6
+ 2 icon_2g_outline           image/svg+xml          3992 Cvi9rSwFmQ6
+ 3 icon_2g_positive          image/svg+xml          3823 wDM3C5EJkyA
+ 4 icon_3g_negative          image/svg+xml          3837 OdfpcgXwTWq
+ 5 icon_3g_outline           image/svg+xml          4193 Mhtg2NvQ7CI
+ 6 icon_3g_positive          image/svg+xml          4005 VmuczNukQvF
+ 7 icon_4x4_negative         image/svg+xml          2943 snuRqbJeFXo
+ 8 icon_4x4_outline          image/svg+xml          4311 R6Akp8AawBw
+ 9 icon_4x4_positive         image/svg+xml          3067 cdc4KSn6pWE
+10 icon_agriculture_negative image/svg+xml          2497 WYQraTpYV37
+# ℹ 887 more rows</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/dhis2-system-utilities/get-data-value-audits/"><span>Previous</span>Get Data Value Change History from a DHIS2 Instance</a><a class="pager-link next" href="/reference/experimental-functions/"><span>Next</span>Experimental Functions</a></nav>

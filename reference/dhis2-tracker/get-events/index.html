@@ -242,7 +242,10 @@
 4</div><pre class="code-body" data-copy ><span class="tok-com"># All events for a program stage at a given org unit</span>
 get_events(program_stage = <span class="tok-str">&#39;mj1stImcUCi&#39;</span>,
            org_unit = <span class="tok-str">&#39;NRcrkSgDX5G&#39;</span>,
-           org_unit_mode = <span class="tok-str">&#39;DESCENDANTS&#39;</span>)</pre></div></div></div>
+           org_unit_mode = <span class="tok-str">&#39;DESCENDANTS&#39;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 1 × 8
+  event    status program programStage orgUnit occurredAt scheduledAt dataValues
+  &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;   &lt;chr&gt;        &lt;chr&gt;   &lt;chr&gt;      &lt;chr&gt;       &lt;list&gt;    
+1 viu095e… COMPL… PREnRH… mj1stImcUCi  NRcrkS… 2026-05-2… 2027-06-06… &lt;list [2]&gt;</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/dhis2-tracker/get-tracked-entities/"><span>Previous</span>Get Tracked Entities from a DHIS2 Instance</a><a class="pager-link next" href="/reference/dhis2-tracker/get-enrollments/"><span>Next</span>Get Enrollments from a DHIS2 Instance</a></nav>

@@ -37,3 +37,12 @@ A tibble containing the following columns:
 elements <- get_data_elements_with_category_options('lYsfXxCw6Qi')
 elements
 ```
+
+```output
+# A tibble: 3 × 4
+  element                                element_id  category   category_id
+  <chr>                                  <chr>       <chr>      <chr>      
+1 MAL - Malaria confirmed cases reported lYsfXxCw6Qi 15+ years  hF0pQZIn6Ch
+2 MAL - Malaria confirmed cases reported lYsfXxCw6Qi 5-14 years rtfSaMjPyq6
+3 MAL - Malaria confirmed cases reported lYsfXxCw6Qi 0-4 years  oPcWGgS2Liz
+```

@@ -36,3 +36,20 @@ A tibble of file resources (`id`, `name`, `contentType`, `contentLength`), or `N
 ``` r
 get_file_resources(contentType %.like% 'image')
 ```
+
+```output
+# A tibble: 897 × 4
+   name                      contentType   contentLength id         
+   <chr>                     <chr>                 <int> <chr>      
+ 1 icon_2g_negative          image/svg+xml          3630 X1BCKkB1jt6
+ 2 icon_2g_outline           image/svg+xml          3992 Cvi9rSwFmQ6
+ 3 icon_2g_positive          image/svg+xml          3823 wDM3C5EJkyA
+ 4 icon_3g_negative          image/svg+xml          3837 OdfpcgXwTWq
+ 5 icon_3g_outline           image/svg+xml          4193 Mhtg2NvQ7CI
+ 6 icon_3g_positive          image/svg+xml          4005 VmuczNukQvF
+ 7 icon_4x4_negative         image/svg+xml          2943 snuRqbJeFXo
+ 8 icon_4x4_outline          image/svg+xml          4311 R6Akp8AawBw
+ 9 icon_4x4_positive         image/svg+xml          3067 cdc4KSn6pWE
+10 icon_agriculture_negative image/svg+xml          2497 WYQraTpYV37
+# ℹ 887 more rows
+```

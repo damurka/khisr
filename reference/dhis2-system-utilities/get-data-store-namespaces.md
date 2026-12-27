@@ -34,3 +34,10 @@ A character vector of namespaces, or `NULL` if none exist. Confirmed live agains
 ``` r
 get_data_store_namespaces()
 ```
+
+```output
+ [1] "who-dqa"             "bridge"              "CLIMATE_DATA"       
+ [4] "bulk-load"           "WHO_ICD11_COD"       "dataQualityTool"    
+ [7] "DHIS2_MAPS_APP_CORE" "tracker-capture"     "analytics"          
+[10] "Dhis2Transfer"
+```

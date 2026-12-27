@@ -48,3 +48,8 @@ get_data_value_audits(data_elements = 'lYsfXxCw6Qi',
                       org_units = 'W6sNfkJcXGC',
                       periods = '202301')
 ```
+
+```output
+Warning: ! No data value audits found for the specified query.
+NULL
+```

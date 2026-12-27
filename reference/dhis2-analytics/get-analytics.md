@@ -49,3 +49,11 @@ element_id <- c('lYsfXxCw6Qi', 'GxlrIgMyEf4')
 data <- get_analytics(dx %.d% element_id, pe %.d% 'LAST_YEAR')
 data
 ```
+
+```output
+# A tibble: 2 × 3
+  dx          pe    value
+  <chr>       <chr> <dbl>
+1 GxlrIgMyEf4 2025   4609
+2 lYsfXxCw6Qi 2025   9653
+```

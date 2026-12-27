@@ -55,3 +55,8 @@ Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_ev
 # Relationships for a specific tracked entity
 get_relationships(tracked_entity = 'qkU5JI6SQcd')
 ```
+
+```output
+Warning: ! No data found for the specified query.
+NULL
+```

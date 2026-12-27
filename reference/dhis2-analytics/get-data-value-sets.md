@@ -72,3 +72,22 @@ get_data_value_sets(data_sets = 'VEM58nY22sO',
                     children = TRUE,
                     periods = '202401')
 ```
+
+```output
+# A tibble: 658 × 10
+   dataElement period orgUnit     categoryOptionCombo attributeOptionCombo value
+   <chr>       <chr>  <chr>       <chr>               <chr>                <chr>
+ 1 BjDrgVrkBI3 202401 FV43JisquSm hF0pQZIn6Ch         HllvX50cXC0          623  
+ 2 BjDrgVrkBI3 202401 FV43JisquSm oPcWGgS2Liz         HllvX50cXC0          883  
+ 3 BjDrgVrkBI3 202401 FV43JisquSm rtfSaMjPyq6         HllvX50cXC0          197  
+ 4 BjDrgVrkBI3 202401 zZJMzjivp7q hF0pQZIn6Ch         HllvX50cXC0          1191 
+ 5 BjDrgVrkBI3 202401 zZJMzjivp7q rtfSaMjPyq6         HllvX50cXC0          376  
+ 6 BjDrgVrkBI3 202401 qJzrmj5CTmC hF0pQZIn6Ch         HllvX50cXC0          106  
+ 7 BjDrgVrkBI3 202401 qJzrmj5CTmC oPcWGgS2Liz         HllvX50cXC0          34   
+ 8 BjDrgVrkBI3 202401 qJzrmj5CTmC rtfSaMjPyq6         HllvX50cXC0          34   
+ 9 BjDrgVrkBI3 202401 x4QB3b50NtR hF0pQZIn6Ch         HllvX50cXC0          55   
+10 BjDrgVrkBI3 202401 x4QB3b50NtR oPcWGgS2Liz         HllvX50cXC0          10   
+# ℹ 648 more rows
+# ℹ 4 more variables: storedBy <chr>, created <chr>, lastUpdated <chr>,
+#   followup <lgl>
+```

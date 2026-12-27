@@ -55,3 +55,25 @@ get_complete_data_set_registrations(data_sets = 'VEM58nY22sO',
                                     children = TRUE,
                                     periods = '202301')
 ```
+
+```output
+# A tibble: 16 × 7
+   period dataSet organisationUnit attributeOptionCombo date  storedBy completed
+   <chr>  <chr>   <chr>            <chr>                <chr> <chr>    <lgl>    
+ 1 202301 VEM58n… xxBxJFWXtrL      HllvX50cXC0          2023… automat… TRUE     
+ 2 202301 VEM58n… C9ncRif5rMV      HllvX50cXC0          2023… automat… TRUE     
+ 3 202301 VEM58n… v3HIu78Y4Wf      HllvX50cXC0          2023… automat… TRUE     
+ 4 202301 VEM58n… rmJxaV9ggj7      HllvX50cXC0          2022… automat… TRUE     
+ 5 202301 VEM58n… NMDH3yjPLSx      HllvX50cXC0          2022… automat… TRUE     
+ 6 202301 VEM58n… stZjLrN1xcG      HllvX50cXC0          2022… automat… TRUE     
+ 7 202301 VEM58n… FV43JisquSm      HllvX50cXC0          2023… automat… TRUE     
+ 8 202301 VEM58n… zZJMzjivp7q      HllvX50cXC0          2023… automat… TRUE     
+ 9 202301 VEM58n… x4QB3b50NtR      HllvX50cXC0          2022… automat… TRUE     
+10 202301 VEM58n… GkJ20Hb7A0o      HllvX50cXC0          2022… automat… TRUE     
+11 202301 VEM58n… JKmnoq8c2DK      HllvX50cXC0          2022… automat… TRUE     
+12 202301 VEM58n… M8XzhGmQ0ii      HllvX50cXC0          2022… automat… TRUE     
+13 202301 VEM58n… OIPTqLl7c3s      HllvX50cXC0          2022… automat… TRUE     
+14 202301 VEM58n… CselRxCm5BO      HllvX50cXC0          2022… automat… TRUE     
+15 202301 VEM58n… Hu9VkXah8RX      HllvX50cXC0          2022… automat… TRUE     
+16 202301 VEM58n… y7jFepm7IF6      HllvX50cXC0          2023… automat… TRUE
+```

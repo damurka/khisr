@@ -37,3 +37,7 @@ A character vector of keys, or `NULL` if the namespace has none. Confirmed live 
 namespaces <- get_data_store_namespaces()
 get_data_store_keys(namespaces[1])
 ```
+
+```output
+[1] "configurations"        "configurationsMaurice" "configurationsTOM"
+```

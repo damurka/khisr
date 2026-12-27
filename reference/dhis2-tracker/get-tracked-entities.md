@@ -72,9 +72,33 @@ Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_ev
 get_tracked_entities(program = 'PREnRHSp3be',
                      org_units = 'IWp9dQGM0bS',
                      org_unit_mode = 'DESCENDANTS')
+```
 
+```output
+# A tibble: 270 × 6
+   trackedEntity trackedEntityType createdAt          updatedAt orgUnit inactive
+   <chr>         <chr>             <chr>              <chr>     <chr>   <lgl>   
+ 1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… NRcrkS… FALSE   
+ 2 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… QoGegg… FALSE   
+ 3 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… o0Q54F… FALSE   
+ 4 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… wQUe9H… FALSE   
+ 5 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… mNaSC8… FALSE   
+ 6 NKktLYq4wea   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… aJOpUu… FALSE   
+ 7 xwZRdamQoGx   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… hfVWi2… FALSE   
+ 8 nZZf0IJzkIe   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… XHCI8A… FALSE   
+ 9 kA4Fcarkd9T   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… LpTkKu… FALSE   
+10 Z746P0ZnrFQ   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… rYTEjU… FALSE   
+# ℹ 260 more rows
+```
+
+``` r
 # Tracked entities whose attribute mTYYajEhlPY contains "John"
 get_tracked_entities(program = 'PREnRHSp3be',
                      org_units = 'IWp9dQGM0bS',
                      tracked_entity_filter('mTYYajEhlPY', 'like', 'John'))
+```
+
+```output
+Warning: ! No data found for the specified query.
+NULL
 ```
