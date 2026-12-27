@@ -389,8 +389,10 @@ khis_has_cred <- function(auth = NULL) {
 #'
 #' @examples
 #'
+#' \dontrun{
 #' # Clear credentials from the global .auth object
 #' khis_cred_clear()
+#' }
 
 khis_cred_clear <- function(auth = NULL) {
 

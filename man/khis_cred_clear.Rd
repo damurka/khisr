@@ -20,8 +20,10 @@ provided, it clears the global auth credentials.
 }
 \examples{
 
+\dontrun{
 # Clear credentials from the global .auth object
 khis_cred_clear()
+}
 }
 \seealso{
 Other credential functions: 
