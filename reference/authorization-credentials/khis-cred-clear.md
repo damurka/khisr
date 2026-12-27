@@ -25,7 +25,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-``` r
+```r
 # Clear credentials from the global .auth object
 khis_cred_clear()
 ```

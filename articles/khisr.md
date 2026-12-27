@@ -107,7 +107,7 @@ get_analytics(
 #> 2 GxlrIgMyEf4  4609
 ```
 
-To get names in place of IDs, add `return_type = "name"`.
+To get names in place of IDs, use [`get_analytics_by_level()`](../reference/experimental-functions/get-analytics-by-level.md).
 
 ## What else is there?
 

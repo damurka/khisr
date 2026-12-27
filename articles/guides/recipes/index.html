@@ -122,7 +122,8 @@
         
       </div>
           <div class="md guide-body"><p>Copy one, then change the IDs. The IDs here are examples, and yours will be different. <a href="/articles/start-here/find-names-and-ids/">Find yours</a></p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+<div class="callout callout-note"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/></svg></span><div class="callout-title">The results are from Laos</div><p>They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.</p>
+</div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -139,21 +140,35 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   pe %.d% <span class="tok-str">&quot;LAST_12_MONTHS&quot;</span>,
   ou %.f% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>
-)</pre></div></div><p><code>ou</code> has <code>%.f%</code>, so you get no column for the place. The numbers are for all the places you can see.</p>
-<h2 id="one-number-for-each-county"><a class="anchor" href="#one-number-for-each-county" aria-hidden="true">#</a>One number for each county</h2>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 12 × 3
+  dx          pe     value
+  &lt;chr&gt;       &lt;chr&gt;  &lt;dbl&gt;
+1 lYsfXxCw6Qi 202604   517
+2 lYsfXxCw6Qi 202603   515
+3 lYsfXxCw6Qi 202606   876
+4 lYsfXxCw6Qi 202605   730
+5 lYsfXxCw6Qi 202608   754
+# ℹ 7 more rows</pre></div><p><code>ou</code> has <code>%.f%</code>, so you get no column for the place. The numbers are for all the places you can see.</p>
+<h2 id="one-number-for-each-province"><a class="anchor" href="#one-number-for-each-province" aria-hidden="true">#</a>One number for each province</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
-5
-6</div><pre class="code-body" data-copy >get_analytics(
+5</div><pre class="code-body" data-copy >get_analytics(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   pe %.f% <span class="tok-str">&quot;LAST_YEAR&quot;</span>,
-  ou %.d% <span class="tok-str">&quot;LEVEL-2&quot;</span>,
-  return_type = <span class="tok-str">&quot;name&quot;</span>
-)</pre></div></div><p><code>LEVEL-2</code> means every place on the second level. <code>return_type = &quot;name&quot;</code> gives names in place of IDs.</p>
-<h2 id="the-clinics-in-one-county"><a class="anchor" href="#the-clinics-in-one-county" aria-hidden="true">#</a>The clinics in one county</h2>
-<p>Give the county and the level together:</p>
+  ou %.d% <span class="tok-str">&quot;LEVEL-2&quot;</span>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 18 × 3
+  dx          ou          value
+  &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;
+1 lYsfXxCw6Qi RdNV4tTRNEo   208
+2 lYsfXxCw6Qi VWGSudnonm5     2
+3 lYsfXxCw6Qi hdeC7uX9Cko   351
+4 lYsfXxCw6Qi quFXhkOJGB4    82
+5 lYsfXxCw6Qi pFCZqWnXtoU  2606
+# ℹ 13 more rows</pre></div><p><code>LEVEL-2</code> means every place on the second level, such as provinces or counties. For names in place of IDs, use <a href="/articles/guides/by-level/"><code>get_analytics_by_level()</code></a>.</p>
+<h2 id="the-clinics-in-one-province"><a class="anchor" href="#the-clinics-in-one-province" aria-hidden="true">#</a>The clinics in one province</h2>
+<p>Give the province and the level together. Clinics are on level 4 here, and on level 5 in Kenya:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
@@ -161,8 +176,16 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 5</div><pre class="code-body" data-copy >get_analytics(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   pe %.d% <span class="tok-str">&quot;2024&quot;</span>,
-  ou %.d% c(<span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>, <span class="tok-str">&quot;LEVEL-5&quot;</span>)
-)</pre></div></div><h2 id="between-two-dates"><a class="anchor" href="#between-two-dates" aria-hidden="true">#</a>Between two dates</h2>
+  ou %.d% c(<span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>, <span class="tok-str">&quot;LEVEL-4&quot;</span>)
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 14 × 4
+  dx          pe    ou          value
+  &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;       &lt;dbl&gt;
+1 lYsfXxCw6Qi 2024  zZJMzjivp7q     7
+2 lYsfXxCw6Qi 2024  MtrIegN7uXK    10
+3 lYsfXxCw6Qi 2024  rmJxaV9ggj7    18
+4 lYsfXxCw6Qi 2024  WGL7eIQhJNL     5
+5 lYsfXxCw6Qi 2024  JKmnoq8c2DK     2
+# ℹ 9 more rows</pre></div><h2 id="between-two-dates"><a class="anchor" href="#between-two-dates" aria-hidden="true">#</a>Between two dates</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
@@ -175,21 +198,33 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
   pe %.d% <span class="tok-str">&quot;all&quot;</span>,
   startDate = <span class="tok-str">&quot;2024-03-01&quot;</span>,
   endDate = <span class="tok-str">&quot;2024-08-31&quot;</span>
-)</pre></div></div><h2 id="split-by-age-or-sex"><a class="anchor" href="#split-by-age-or-sex" aria-hidden="true">#</a>Split by age or sex</h2>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 6 × 4
+  dx          ou          pe     value
+  &lt;chr&gt;       &lt;chr&gt;       &lt;chr&gt;  &lt;dbl&gt;
+1 lYsfXxCw6Qi IWp9dQGM0bS 202407  1066
+2 lYsfXxCw6Qi IWp9dQGM0bS 202408   988
+3 lYsfXxCw6Qi IWp9dQGM0bS 202405   983
+4 lYsfXxCw6Qi IWp9dQGM0bS 202406  1076
+5 lYsfXxCw6Qi IWp9dQGM0bS 202403  1380
+# ℹ 1 more row</pre></div><h2 id="split-by-age-or-sex"><a class="anchor" href="#split-by-age-or-sex" aria-hidden="true">#</a>Split by age or sex</h2>
 <p><code>co</code> is how DHIS2 splits a number:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
 5
-6
-7</div><pre class="code-body" data-copy >get_analytics(
+6</div><pre class="code-body" data-copy >get_analytics(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   co %.d% <span class="tok-str">&quot;all&quot;</span>,
   pe %.f% <span class="tok-str">&quot;LAST_YEAR&quot;</span>,
-  ou %.f% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>,
-  return_type = <span class="tok-str">&quot;name&quot;</span>
-)</pre></div></div><h2 id="who-has-sent-in-their-reports"><a class="anchor" href="#who-has-sent-in-their-reports" aria-hidden="true">#</a>Who has sent in their reports</h2>
+  ou %.f% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 3 × 3
+  dx          co          value
+  &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;
+1 lYsfXxCw6Qi rtfSaMjPyq6  2391
+2 lYsfXxCw6Qi hF0pQZIn6Ch  5701
+3 lYsfXxCw6Qi oPcWGgS2Liz  1561</pre></div><p><a href="/reference/experimental-functions/get-analytics-by-level/"><code>get_analytics_by_level()</code></a> gives you the names of the age groups too.</p>
+<h2 id="who-has-sent-in-their-reports"><a class="anchor" href="#who-has-sent-in-their-reports" aria-hidden="true">#</a>Who has sent in their reports</h2>
 <p>Put the kind of number after the data set's ID:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
@@ -199,7 +234,15 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
   dx %.d% <span class="tok-str">&quot;VEM58nY22sO.REPORTING_RATE&quot;</span>,
   pe %.d% <span class="tok-str">&quot;LAST_12_MONTHS&quot;</span>,
   ou %.d% <span class="tok-str">&quot;LEVEL-2&quot;</span>
-)</pre></div></div><details class="fold"><summary>The other numbers you can ask for</summary><div class="fold-body"><div class="table-wrap"><table>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 216 × 4
+  dx                         pe     ou          value
+  &lt;chr&gt;                      &lt;chr&gt;  &lt;chr&gt;       &lt;dbl&gt;
+1 VEM58nY22sO.REPORTING_RATE 202607 K27JzTKmBKh  72.4
+2 VEM58nY22sO.REPORTING_RATE 202608 FRmrFTE63D0  90.2
+3 VEM58nY22sO.REPORTING_RATE 202607 dOhqCNenSjS  86.5
+4 VEM58nY22sO.REPORTING_RATE 202608 dOhqCNenSjS  86.5
+5 VEM58nY22sO.REPORTING_RATE 202606 dOhqCNenSjS  86.5
+# ℹ 211 more rows</pre></div><details class="fold"><summary>The other numbers you can ask for</summary><div class="fold-body"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Write</th>
@@ -227,7 +270,8 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 </table></div>
 </div></details><h2 id="turn-a-month-into-a-date"><a class="anchor" href="#turn-a-month-into-a-date" aria-hidden="true">#</a>Turn a month into a date</h2>
 <p>DHIS2 writes March 2024 as <code>202403</code>. For a chart, make it a date:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >as.Date(paste0(<span class="tok-str">&quot;202403&quot;</span>, <span class="tok-str">&quot;01&quot;</span>), format = <span class="tok-str">&quot;%Y%m%d&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body">[1] &quot;2024-03-01&quot;</pre></div><h2 id="draw-a-line-for-each-county"><a class="anchor" href="#draw-a-line-for-each-county" aria-hidden="true">#</a>Draw a line for each county</h2>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >as.Date(paste0(<span class="tok-str">&quot;202403&quot;</span>, <span class="tok-str">&quot;01&quot;</span>), format = <span class="tok-str">&quot;%Y%m%d&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body">[1] &quot;2024-03-01&quot;</pre></div><h2 id="draw-a-line-for-each-province"><a class="anchor" href="#draw-a-line-for-each-province" aria-hidden="true">#</a>Draw a line for each province</h2>
+<p><a href="/reference/experimental-functions/get-analytics-by-level/"><code>get_analytics_by_level()</code></a> gives you the names, and has already made each month a date:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
@@ -235,14 +279,17 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 5
 6
 7
-8</div><pre class="code-body" data-copy >get_analytics(
-  dx %.f% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
-  pe %.d% <span class="tok-str">&quot;LAST_12_MONTHS&quot;</span>,
-  ou %.d% <span class="tok-str">&quot;LEVEL-2&quot;</span>
+8
+9</div><pre class="code-body" data-copy >get_analytics_by_level(
+  <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
+  start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
+  end_date = <span class="tok-str">&quot;2024-12-31&quot;</span>,
+  level = <span class="tok-num">2</span>
 ) |&gt;
-  mutate(month = as.Date(paste0(pe, <span class="tok-str">&quot;01&quot;</span>), format = <span class="tok-str">&quot;%Y%m%d&quot;</span>)) |&gt;
-  ggplot(aes(month, value, colour = ou)) +
-  geom_line()</pre></div></div><h2 id="save-it-for-excel"><a class="anchor" href="#save-it-for-excel" aria-hidden="true">#</a>Save it for Excel</h2>
+  summarise(cases = sum(value), .by = c(province, period)) |&gt;
+  ggplot(aes(period, cases, colour = province)) +
+  geom_line()</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><div class="output-body"><p><img src="/vignettes/articles/figure/recipes/unnamed-chunk-10-1.png" alt="A line for each province, showing its malaria cases in each month of 2024" loading="lazy"></p>
+</div></div><h2 id="save-it-for-excel"><a class="anchor" href="#save-it-for-excel" aria-hidden="true">#</a>Save it for Excel</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3</div><pre class="code-body" data-copy >cases &lt;- get_analytics_by_level(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>, level = <span class="tok-num">2</span>)
@@ -255,7 +302,7 @@ write.csv(cases, <span class="tok-str">&quot;cases.csv&quot;</span>, row.names =
 4
 5
 6</div><pre class="code-body" data-copy ><span class="tok-kw">if</span> (!file.exists(<span class="tok-str">&quot;cases.rds&quot;</span>)) {
-  cases &lt;- get_analytics_by_level(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, start_date = <span class="tok-str">&quot;2020-01-01&quot;</span>, level = <span class="tok-num">5</span>)
+  cases &lt;- get_analytics_by_level(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, start_date = <span class="tok-str">&quot;2020-01-01&quot;</span>, level = <span class="tok-num">4</span>)
   saveRDS(cases, <span class="tok-str">&quot;cases.rds&quot;</span>)
 }
 
@@ -268,7 +315,7 @@ cases &lt;- readRDS(<span class="tok-str">&quot;cases.rds&quot;</span>)</pre></d
           <footer class="page-footer"><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/><path d="M3.6 3.6l2.6 2.6M9.8 9.8l2.6 2.6M12.4 3.6L9.8 6.2M6.2 9.8l-2.6 2.6"/></svg><a href="https://github.com/damurka/khisr/issues" target="_blank" rel="noopener">Report a problem</a></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>See what's new in the <a href="/changelog/">changelog</a>.</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 1.5l1.4 3.6L12 6.5 8.4 7.9 7 11.5 5.6 7.9 2 6.5l3.6-1.4z"/><path d="M12.5 10l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Using an LLM? Read <a href="/llms.txt">llms.txt</a>.</span></li></ul><p class="footer-text">By <a href="/about/authors/">David Kariuki</a> · <a href="/about/license/">MIT</a> license · <a href="/about/citation/">Cite this package</a> · <a href="/about/code-of-conduct/">Code of conduct</a></p><p class="powered-by">Powered by <a href="https://docly.damurka.com" target="_blank" rel="noopener">Docly</a>.</p></footer>
         </article>
         <aside class="toc" id="docly-toc"><div class="sticky">
-          <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#one-number-for-each-month" data-toc="one-number-for-each-month">One number for each month</a></li><li class="l2"><a href="#one-number-for-each-county" data-toc="one-number-for-each-county">One number for each county</a></li><li class="l2"><a href="#the-clinics-in-one-county" data-toc="the-clinics-in-one-county">The clinics in one county</a></li><li class="l2"><a href="#between-two-dates" data-toc="between-two-dates">Between two dates</a></li><li class="l2"><a href="#split-by-age-or-sex" data-toc="split-by-age-or-sex">Split by age or sex</a></li><li class="l2"><a href="#who-has-sent-in-their-reports" data-toc="who-has-sent-in-their-reports">Who has sent in their reports</a></li><li class="l2"><a href="#turn-a-month-into-a-date" data-toc="turn-a-month-into-a-date">Turn a month into a date</a></li><li class="l2"><a href="#draw-a-line-for-each-county" data-toc="draw-a-line-for-each-county">Draw a line for each county</a></li><li class="l2"><a href="#save-it-for-excel" data-toc="save-it-for-excel">Save it for Excel</a></li><li class="l2"><a href="#ask-once-use-it-all-day" data-toc="ask-once-use-it-all-day">Ask once, use it all day</a></li></ul>
+          <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#one-number-for-each-month" data-toc="one-number-for-each-month">One number for each month</a></li><li class="l2"><a href="#one-number-for-each-province" data-toc="one-number-for-each-province">One number for each province</a></li><li class="l2"><a href="#the-clinics-in-one-province" data-toc="the-clinics-in-one-province">The clinics in one province</a></li><li class="l2"><a href="#between-two-dates" data-toc="between-two-dates">Between two dates</a></li><li class="l2"><a href="#split-by-age-or-sex" data-toc="split-by-age-or-sex">Split by age or sex</a></li><li class="l2"><a href="#who-has-sent-in-their-reports" data-toc="who-has-sent-in-their-reports">Who has sent in their reports</a></li><li class="l2"><a href="#turn-a-month-into-a-date" data-toc="turn-a-month-into-a-date">Turn a month into a date</a></li><li class="l2"><a href="#draw-a-line-for-each-province" data-toc="draw-a-line-for-each-province">Draw a line for each province</a></li><li class="l2"><a href="#save-it-for-excel" data-toc="save-it-for-excel">Save it for Excel</a></li><li class="l2"><a href="#ask-once-use-it-all-day" data-toc="ask-once-use-it-all-day">Ask once, use it all day</a></li></ul>
         </div></aside>
       </div></main></div>
   <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>

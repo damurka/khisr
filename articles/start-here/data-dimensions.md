@@ -16,6 +16,10 @@ get_analytics(
 )
 ```
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ## A column, or only a filter?
 
 #### %.d% gives a column
@@ -30,6 +34,18 @@ get_analytics(
 )
 ```
 
+```output
+# A tibble: 12 × 4
+  dx          pe     ou          value
+  <chr>       <chr>  <chr>       <dbl>
+1 lYsfXxCw6Qi 202609 W6sNfkJcXGC    11
+2 lYsfXxCw6Qi 202608 W6sNfkJcXGC    14
+3 lYsfXxCw6Qi 202605 W6sNfkJcXGC    11
+4 lYsfXxCw6Qi 202607 W6sNfkJcXGC    12
+5 lYsfXxCw6Qi 202606 W6sNfkJcXGC    10
+# ℹ 7 more rows
+```
+
 #### %.f% only filters
 
 The twelve months are added up, and there's no column for them:
@@ -40,6 +56,13 @@ get_analytics(
   pe %.f% "LAST_12_MONTHS",
   ou %.d% "W6sNfkJcXGC"
 )
+```
+
+```output
+# A tibble: 1 × 3
+  dx          ou          value
+  <chr>       <chr>       <dbl>
+1 lYsfXxCw6Qi W6sNfkJcXGC   135
 ```
 
 > **Which one?**
@@ -93,7 +116,31 @@ To find a group set and its groups:
 
 ``` r
 get_organisation_unit_groupsets()
-get_organisation_unit_groups(groupSets.name %.eq% "Facility Ownership")
+```
+
+```output
+# A tibble: 32 × 2
+  name                          id         
+  <chr>                         <chr>      
+1 50 Districts of EPI (P-DLI8)  jH727AfNETY
+2 Administrative levels of care dSwpdHITQ85
+3 DLI-F Facilities              nB8yUjIepnt
+4 DLI-F Facilities (baseline)   aUgQuHtJEZT
+5 DLIP6 Reporting Units         BjuC5jWB8Iu
+# ℹ 27 more rows
+```
+
+``` r
+get_organisation_unit_groups(groupSets.name %.eq% "Administrative levels of care")
+```
+
+```output
+# A tibble: 3 × 2
+  name                    id         
+  <chr>                   <chr>      
+1 Primary Health Center   aT5pkgRLbw5
+2 Secondary Health Center RbJ4hRSGQaH
+3 Tertiary Health Center  dV8Ec2zJrze
 ```
 
 > **These are totals**

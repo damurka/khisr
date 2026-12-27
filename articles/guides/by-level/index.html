@@ -123,25 +123,43 @@
       </div>
           <div class="md guide-body"><p><a href="/reference/dhis2-analytics/get-analytics/"><code>get_analytics()</code></a> gives you IDs or names, just as DHIS2 sends them. These three do more of the work, and give you a column for each level of place.</p>
 <div class="cards cols-3"><div class="card"><span class="card-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5v17h17M8 16.5v-5M12.5 16.5v-9M17 16.5v-6.5"/></svg></span><div class="card-title"><a href="#numbers">Numbers</a></div><p><a href="/reference/experimental-functions/get-analytics-by-level/"><code>get_analytics_by_level()</code></a></p></div><div class="card"><span class="card-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg></span><div class="card-title"><a href="#reporting-rates">Reporting rates</a></div><p><a href="/reference/experimental-functions/get-data-sets-by-level/"><code>get_data_sets_by_level()</code></a></p></div><div class="card"><span class="card-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-2.5 6 2.5 6-2.5v14.5L15 20.5 9 18l-6 2.5zM9 3.5V18M15 6v14.5"/></svg></span><div class="card-title"><a href="#places">Places</a></div><p><a href="/reference/experimental-functions/get-organisations-by-level/"><code>get_organisations_by_level()</code></a></p></div></div><div class="callout callout-note"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/></svg></span><div class="callout-title">These are experimental</div><p>They work, but their arguments may still change in a later version.</p>
+</div><div class="callout callout-note"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/></svg></span><div class="callout-title">The results are from Laos</div><p>They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.</p>
 </div><h2 id="what-is-a-level"><a class="anchor" href="#what-is-a-level" aria-hidden="true">#</a>What is a level?</h2>
 <p>DHIS2 keeps places in a tree. In Kenya it goes like this:</p>
 <div class="diagram"><pre class="mermaid" data-mermaid>flowchart TD
   A[1. Country] --&gt; B[2. County]
   B --&gt; C[3. Sub-county]
   C --&gt; D[4. Ward]
-  D --&gt; E[5. Health facility]</pre></div><p>Other countries have other levels. See yours:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_organisation_unit_levels(fields = c(<span class="tok-str">&quot;level&quot;</span>, <span class="tok-str">&quot;name&quot;</span>))</pre></div></div><h2 id="numbers"><a class="anchor" href="#numbers" aria-hidden="true">#</a>Numbers</h2>
+  D --&gt; E[5. Health facility]</pre></div><p>Other countries have other levels. This shows yours. Here you see the demo server's:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_organisation_unit_levels(fields = c(<span class="tok-str">&quot;level&quot;</span>, <span class="tok-str">&quot;name&quot;</span>))</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 4 × 2
+  name     level
+  &lt;chr&gt;    &lt;int&gt;
+1 Country      1
+2 District     3
+3 Facility     4
+4 Province     2</pre></div><h2 id="numbers"><a class="anchor" href="#numbers" aria-hidden="true">#</a>Numbers</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
 5
-6</div><pre class="code-body" data-copy >cases &lt;- get_analytics_by_level(
+6
+7</div><pre class="code-body" data-copy >cases &lt;- get_analytics_by_level(
   element_ids = c(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, <span class="tok-str">&quot;GxlrIgMyEf4&quot;</span>),
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   end_date = <span class="tok-str">&quot;2024-12-31&quot;</span>,
   level = <span class="tok-num">3</span>
-)</pre></div></div><p>Your table has:</p>
+)
+cases</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 3,200 × 11
+  value district       country province  country_id province_id element category
+  &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;   &lt;chr&gt;     &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt;   &lt;chr&gt;   
+1     1 1407 Lao-ngam  Lao PDR 14 Salav… IWp9dQGM0… TOgZ99Jv0bN MAL - … 0-4 yea…
+2     1 1703 Sanamxai  Lao PDR 17 Attapu IWp9dQGM0… hRQsZhmvqgS MAL - … 15+ yea…
+3     3 1403 Toumlan   Lao PDR 14 Salav… IWp9dQGM0… TOgZ99Jv0bN MAL - … 5-14 ye…
+4    16 1703 Sanamxai  Lao PDR 17 Attapu IWp9dQGM0… hRQsZhmvqgS MAL - … 15+ yea…
+5     9 1606 Phonthong Lao PDR 16 Champ… IWp9dQGM0… sv6c7CpPcrc MAL - … 15+ yea…
+# ℹ 3,195 more rows
+# ℹ 3 more variables: period &lt;date&gt;, month &lt;ord&gt;, year &lt;dbl&gt;</pre></div><p>Your table has:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -152,7 +170,7 @@
 <tbody>
 <tr>
 <td>One for each level, down to yours</td>
-<td>Such as <code>country</code>, <code>county</code> and <code>subcounty</code></td>
+<td>Named after your levels, such as <code>country</code> and <code>province</code></td>
 </tr>
 <tr>
 <td><code>element</code></td>
@@ -175,7 +193,15 @@
 <p>You get a row for every month. Add them up yourself:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2</div><pre class="code-body" data-copy >cases |&gt;
-  dplyr::summarise(cases = sum(value), .by = c(county, year))</pre></div></div><h2 id="reporting-rates"><a class="anchor" href="#reporting-rates" aria-hidden="true">#</a>Reporting rates</h2>
+  dplyr::summarise(total = sum(value), .by = c(province, element, year))</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 47 × 4
+  province       element                                 year total
+  &lt;chr&gt;          &lt;chr&gt;                                  &lt;dbl&gt; &lt;dbl&gt;
+1 14 Salavan     MAL - Malaria confirmed cases reported  2024  2739
+2 17 Attapu      MAL - Malaria deaths                    2024    18
+3 17 Attapu      MAL - Malaria confirmed cases reported  2024   767
+4 16 Champasak   MAL - Malaria confirmed cases reported  2024  4703
+5 08 Xainyabouli MAL - Malaria deaths                    2024    33
+# ℹ 42 more rows</pre></div><h2 id="reporting-rates"><a class="anchor" href="#reporting-rates" aria-hidden="true">#</a>Reporting rates</h2>
 <p>How many clinics sent in their reports:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
@@ -185,10 +211,28 @@
   dataset_ids = <span class="tok-str">&quot;VEM58nY22sO&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   level = <span class="tok-num">2</span>
-)</pre></div></div><p>Each month has reports expected, reports sent, and the rate. It also says how many were on time.</p>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 648 × 12
+  province      country country_id dataset period     month  year reporting_rate
+  &lt;chr&gt;         &lt;chr&gt;   &lt;chr&gt;      &lt;chr&gt;   &lt;date&gt;     &lt;ord&gt; &lt;dbl&gt;          &lt;dbl&gt;
+1 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-07-01 July   2026           86.5
+2 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-08-01 Augu…  2026           86.5
+3 06 Louangpha… Lao PDR IWp9dQGM0… Malari… 2025-10-01 Octo…  2025           85.2
+4 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-06-01 June   2026           86.5
+5 07 Houaphan   Lao PDR IWp9dQGM0… Malari… 2025-01-01 Janu…  2025           80.2
+# ℹ 643 more rows
+# ℹ 4 more variables: reporting_rate_on_time &lt;dbl&gt;, actual_reports &lt;dbl&gt;,
+#   actual_reports_on_time &lt;dbl&gt;, expected_reports &lt;dbl&gt;</pre></div><p>Each month has reports expected, reports sent, and the rate. It also says how many were on time.</p>
 <h2 id="places"><a class="anchor" href="#places" aria-hidden="true">#</a>Places</h2>
-<p>Every sub-county, with its county and country beside it:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_organisations_by_level(level = <span class="tok-num">3</span>)</pre></div></div><p>There's an ID next to each name, such as <code>county_id</code>. Join on the ID: two places can share a name.</p>
+<p>Every place on level 3, with the places it belongs to beside it:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_organisations_by_level(level = <span class="tok-num">3</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 148 × 6
+  id          district          country province          country_id province_id
+  &lt;chr&gt;       &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;             &lt;chr&gt;      &lt;chr&gt;      
+1 J41dVMJoZF7 0101 Chanthabouli Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+2 VvDJca31fkJ 0102 Sikhottabong Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+3 wQkVGahF58I 0103 Xaisettha    Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+4 utPJtI4qYl7 0104 Sisattanak   Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+5 C9ncRif5rMV 0105 Naxaythong   Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+# ℹ 143 more rows</pre></div><p>There's an ID next to each name, such as <code>province_id</code>. Join on the ID: two places can share a name.</p>
 <h2 id="only-some-places"><a class="anchor" href="#only-some-places" aria-hidden="true">#</a>Only some places</h2>
 <p>Give their IDs in <code>org_ids</code>:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
@@ -196,12 +240,24 @@
 3
 4
 5
-6</div><pre class="code-body" data-copy >get_analytics_by_level(
+6
+7</div><pre class="code-body" data-copy >get_analytics_by_level(
   element_ids = <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
-  level = <span class="tok-num">5</span>,
+  end_date = <span class="tok-str">&quot;2024-01-31&quot;</span>,
+  level = <span class="tok-num">4</span>,
   org_ids = <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>
-)</pre></div></div><div class="callout callout-warning"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.1"/></svg></span><div class="callout-title">Level 5 can be very big</div><p>Every clinic, every month and every age group is a lot of rows. Start with one month and one county.</p>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 20 × 13
+  value facility    country province district country_id province_id district_id
+  &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt;      
+1     1 0108 DH Sa… Lao PDR 01 Vien… 0108 Sa… IWp9dQGM0… W6sNfkJcXGC y7jFepm7IF6
+2     1 HC Ilainua  Lao PDR 01 Vien… 0105 Na… IWp9dQGM0… W6sNfkJcXGC C9ncRif5rMV
+3     1 HC Pakton   Lao PDR 01 Vien… 0108 Sa… IWp9dQGM0… W6sNfkJcXGC y7jFepm7IF6
+4     0 HC Banboua  Lao PDR 01 Vien… 0105 Na… IWp9dQGM0… W6sNfkJcXGC C9ncRif5rMV
+5     0 HC Phonxai… Lao PDR 01 Vien… 0105 Na… IWp9dQGM0… W6sNfkJcXGC C9ncRif5rMV
+# ℹ 15 more rows
+# ℹ 5 more variables: element &lt;chr&gt;, category &lt;chr&gt;, period &lt;date&gt;,
+#   month &lt;ord&gt;, year &lt;dbl&gt;</pre></div><div class="callout callout-warning"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.1"/></svg></span><div class="callout-title">Clinics can be very big</div><p>Every clinic, every month and every age group is a lot of rows. Start with one month and one place, as here.</p>
 </div></div>
           
           

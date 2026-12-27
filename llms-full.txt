@@ -212,7 +212,7 @@ get_analytics(
 #> 2 GxlrIgMyEf4  4609
 ```
 
-To get names in place of IDs, add `return_type = "name"`.
+To get names in place of IDs, use [`get_analytics_by_level()`](../reference/experimental-functions/get-analytics-by-level.md).
 
 ## What else is there?
 
@@ -370,6 +370,10 @@ DHIS2 knows everything by an ID. Search for data elements, places and data sets 
 
 DHIS2 gives everything an ID, such as `lYsfXxCw6Qi`. You find IDs by searching for names.
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ### 1. Choose a function
 There's one for each kind of thing: [`get_data_elements()`](../../reference/dhis2-metadata/metadata-helpers.md), [`get_organisation_units()`](../../reference/dhis2-metadata/metadata-helpers.md), [`get_data_sets()`](../../reference/dhis2-metadata/metadata-helpers.md), and [about 25 more](#every-search-function).
 
@@ -377,22 +381,48 @@ There's one for each kind of thing: [`get_data_elements()`](../../reference/dhis
 
 ``` r
 malaria <- get_data_elements(name %.like% "malaria")
+malaria
 ```
 
-### 3. Use the IDs
-You get a table with an `id` and a `name`:
+```output
+# A tibble: 100 × 2
+  name                                                                     id   
+  <chr>                                                                    <chr>
+1 AFI - Any antimicrobial medications (ex: antibiotics, antimalarials) ta… hdJq…
+2 CH119b - Febrile cases of malaria                                        AJhP…
+3 CH120b - Suspected cases of malaria                                      AWo1…
+4 CH120b - Suspected cases of malaria atypique                             OUWs…
+5 CH121 - Confirmed malaria cases                                          lYX5…
+# ℹ 95 more rows
+```
+
+### 3. Keep the ones you want
+You get a table with an `id` and a `name`. Keep the rows you need:
+
+``` r
+cases <- subset(malaria, name == "MAL - Malaria confirmed cases reported")
+```
+
+### 4. Use the IDs
 
 ``` r
 get_analytics(
-  dx %.d% malaria$id,
+  dx %.d% cases$id,
   pe %.d% "LAST_YEAR",
   ou %.d% "USER_ORGUNIT"
 )
 ```
 
+```output
+# A tibble: 1 × 4
+  dx          pe    ou          value
+  <chr>       <chr> <chr>       <dbl>
+1 lYsfXxCw6Qi 2025  IWp9dQGM0bS  9653
+```
+
 > **Look before you use it all**
 >
-> A search for "malaria" can find a hundred data elements. Look at the table first, and keep the rows you want.
+> A search for "malaria" can find a hundred data elements. Some hold text or dates, and DHIS2 stops with an error if you ask it to add those up.
 
 ## Ways to match
 
@@ -416,8 +446,16 @@ Separate them with commas. A result has to match all of them:
 ``` r
 get_organisation_units(
   level %.eq% 2,
-  name %.like% "north"
+  name %.like% "vien"
 )
+```
+
+```output
+# A tibble: 2 × 2
+  name                 id         
+  <chr>                <chr>      
+1 01 Vientiane Capital W6sNfkJcXGC
+2 10 Vientiane         quFXhkOJGB4
 ```
 
 ## Look inside something else
@@ -428,10 +466,34 @@ A dot reaches into what something belongs to. Data elements in any group with "m
 get_data_elements(dataElementGroups.name %.like% "malaria")
 ```
 
-The places inside one county:
+```output
+# A tibble: 316 × 2
+  name                                                            id         
+  <chr>                                                           <chr>      
+1 CH113a - Children (0-4 y) reporting fever in the last two weeks hzstN9blpky
+2 CH114 - Households with at least one ITN                        gRT7NXBCkbB
+3 CH115a - Households with at least one ITN for every two persons xjGwK4DRHxh
+4 CH115b - Total individuals who live in the household            mn8VQbAjlFU
+5 CH116a - People sleeping under an ITN the previous night        UXCgJMwfQiG
+# ℹ 311 more rows
+```
+
+The places inside one province:
 
 ``` r
 get_organisation_units(parent.id %.eq% "W6sNfkJcXGC")
+```
+
+```output
+# A tibble: 9 × 2
+  name              id         
+  <chr>             <chr>      
+1 0101 Chanthabouli J41dVMJoZF7
+2 0102 Sikhottabong VvDJca31fkJ
+3 0103 Xaisettha    wQkVGahF58I
+4 0104 Sisattanak   utPJtI4qYl7
+5 0105 Naxaythong   C9ncRif5rMV
+# ℹ 4 more rows
 ```
 
 ## Get more columns
@@ -443,6 +505,18 @@ get_organisation_units(
   level %.eq% 2,
   fields = c("id", "name", "code", "openingDate")
 )
+```
+
+```output
+# A tibble: 18 × 4
+  code      name                 openingDate             id         
+  <chr>     <chr>                <chr>                   <chr>      
+1 ASILAO001 01 Vientiane Capital 1899-12-29T00:00:00.000 W6sNfkJcXGC
+2 ASILAO002 02 Phongsali         1899-12-28T00:00:00.000 YvLOmtTQD6b
+3 ASILAO003 03 Louangnamtha      1899-12-28T00:00:00.000 XKGgynPS1WZ
+4 ASILAO004 04 Oudomxai          1899-12-28T00:00:00.000 rO2RVJWHpCe
+5 ASILAO005 05 Bokeo             1899-12-28T00:00:00.000 FRmrFTE63D0
+# ℹ 13 more rows
 ```
 
 Use `fields = ":all"` to see everything there is.
@@ -499,6 +573,18 @@ $filter
 get_metadata("dashboards", name %.like% "malaria")
 ```
 
+```output
+# A tibble: 9 × 2
+  name                                 id         
+  <chr>                                <chr>      
+1 CCH - Climate and Malaria            nwZvNZUmL4Z
+2 CH - Malaria                         SQjBPVPqwSL
+3 MAL - 1.Malaria Burden Reduction     sLldHZZgnFx
+4 MAL - 10. Malaria District Dashboard fTOjKqgqMdO
+5 MAL - 3.Malaria Maps                 VUUrmGS7x42
+# ℹ 4 more rows
+```
+
 [See them all](https://khisr.damurka.com/reference/dhis2-metadata/metadata-helpers.md)
 
 
@@ -520,6 +606,10 @@ get_analytics(
 )
 ```
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ## A column, or only a filter?
 
 #### %.d% gives a column
@@ -534,6 +624,18 @@ get_analytics(
 )
 ```
 
+```output
+# A tibble: 12 × 4
+  dx          pe     ou          value
+  <chr>       <chr>  <chr>       <dbl>
+1 lYsfXxCw6Qi 202609 W6sNfkJcXGC    11
+2 lYsfXxCw6Qi 202608 W6sNfkJcXGC    14
+3 lYsfXxCw6Qi 202605 W6sNfkJcXGC    11
+4 lYsfXxCw6Qi 202607 W6sNfkJcXGC    12
+5 lYsfXxCw6Qi 202606 W6sNfkJcXGC    10
+# ℹ 7 more rows
+```
+
 #### %.f% only filters
 
 The twelve months are added up, and there's no column for them:
@@ -544,6 +646,13 @@ get_analytics(
   pe %.f% "LAST_12_MONTHS",
   ou %.d% "W6sNfkJcXGC"
 )
+```
+
+```output
+# A tibble: 1 × 3
+  dx          ou          value
+  <chr>       <chr>       <dbl>
+1 lYsfXxCw6Qi W6sNfkJcXGC   135
 ```
 
 > **Which one?**
@@ -597,7 +706,31 @@ To find a group set and its groups:
 
 ``` r
 get_organisation_unit_groupsets()
-get_organisation_unit_groups(groupSets.name %.eq% "Facility Ownership")
+```
+
+```output
+# A tibble: 32 × 2
+  name                          id         
+  <chr>                         <chr>      
+1 50 Districts of EPI (P-DLI8)  jH727AfNETY
+2 Administrative levels of care dSwpdHITQ85
+3 DLI-F Facilities              nB8yUjIepnt
+4 DLI-F Facilities (baseline)   aUgQuHtJEZT
+5 DLIP6 Reporting Units         BjuC5jWB8Iu
+# ℹ 27 more rows
+```
+
+``` r
+get_organisation_unit_groups(groupSets.name %.eq% "Administrative levels of care")
+```
+
+```output
+# A tibble: 3 × 2
+  name                    id         
+  <chr>                   <chr>      
+1 Primary Health Center   aT5pkgRLbw5
+2 Secondary Health Center RbJ4hRSGQaH
+3 Tertiary Health Center  dV8Ec2zJrze
 ```
 
 > **These are totals**
@@ -751,6 +884,10 @@ Ready-made khisr questions to copy. Totals by month, one county against another,
 
 Copy one, then change the IDs. The IDs here are examples, and yours will be different. [Find yours](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md)
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ``` r
 library(khisr)
 library(dplyr)
@@ -769,31 +906,66 @@ get_analytics(
 )
 ```
 
+```output
+# A tibble: 12 × 3
+  dx          pe     value
+  <chr>       <chr>  <dbl>
+1 lYsfXxCw6Qi 202604   517
+2 lYsfXxCw6Qi 202603   515
+3 lYsfXxCw6Qi 202606   876
+4 lYsfXxCw6Qi 202605   730
+5 lYsfXxCw6Qi 202608   754
+# ℹ 7 more rows
+```
+
 `ou` has `%.f%`, so you get no column for the place. The numbers are for all the places you can see.
 
-## One number for each county
+## One number for each province
 
 ``` r
 get_analytics(
   dx %.d% "lYsfXxCw6Qi",
   pe %.f% "LAST_YEAR",
-  ou %.d% "LEVEL-2",
-  return_type = "name"
+  ou %.d% "LEVEL-2"
 )
 ```
 
-`LEVEL-2` means every place on the second level. `return_type = "name"` gives names in place of IDs.
+```output
+# A tibble: 18 × 3
+  dx          ou          value
+  <chr>       <chr>       <dbl>
+1 lYsfXxCw6Qi RdNV4tTRNEo   208
+2 lYsfXxCw6Qi VWGSudnonm5     2
+3 lYsfXxCw6Qi hdeC7uX9Cko   351
+4 lYsfXxCw6Qi quFXhkOJGB4    82
+5 lYsfXxCw6Qi pFCZqWnXtoU  2606
+# ℹ 13 more rows
+```
 
-## The clinics in one county
+`LEVEL-2` means every place on the second level, such as provinces or counties. For names in place of IDs, use [`get_analytics_by_level()`](./by-level.md).
 
-Give the county and the level together:
+## The clinics in one province
+
+Give the province and the level together. Clinics are on level 4 here, and on level 5 in Kenya:
 
 ``` r
 get_analytics(
   dx %.d% "lYsfXxCw6Qi",
   pe %.d% "2024",
-  ou %.d% c("W6sNfkJcXGC", "LEVEL-5")
+  ou %.d% c("W6sNfkJcXGC", "LEVEL-4")
 )
+```
+
+```output
+# A tibble: 14 × 4
+  dx          pe    ou          value
+  <chr>       <chr> <chr>       <dbl>
+1 lYsfXxCw6Qi 2024  zZJMzjivp7q     7
+2 lYsfXxCw6Qi 2024  MtrIegN7uXK    10
+3 lYsfXxCw6Qi 2024  rmJxaV9ggj7    18
+4 lYsfXxCw6Qi 2024  WGL7eIQhJNL     5
+5 lYsfXxCw6Qi 2024  JKmnoq8c2DK     2
+# ℹ 9 more rows
 ```
 
 ## Between two dates
@@ -808,6 +980,18 @@ get_analytics(
 )
 ```
 
+```output
+# A tibble: 6 × 4
+  dx          ou          pe     value
+  <chr>       <chr>       <chr>  <dbl>
+1 lYsfXxCw6Qi IWp9dQGM0bS 202407  1066
+2 lYsfXxCw6Qi IWp9dQGM0bS 202408   988
+3 lYsfXxCw6Qi IWp9dQGM0bS 202405   983
+4 lYsfXxCw6Qi IWp9dQGM0bS 202406  1076
+5 lYsfXxCw6Qi IWp9dQGM0bS 202403  1380
+# ℹ 1 more row
+```
+
 ## Split by age or sex
 
 `co` is how DHIS2 splits a number:
@@ -817,10 +1001,20 @@ get_analytics(
   dx %.d% "lYsfXxCw6Qi",
   co %.d% "all",
   pe %.f% "LAST_YEAR",
-  ou %.f% "USER_ORGUNIT",
-  return_type = "name"
+  ou %.f% "USER_ORGUNIT"
 )
 ```
+
+```output
+# A tibble: 3 × 3
+  dx          co          value
+  <chr>       <chr>       <dbl>
+1 lYsfXxCw6Qi rtfSaMjPyq6  2391
+2 lYsfXxCw6Qi hF0pQZIn6Ch  5701
+3 lYsfXxCw6Qi oPcWGgS2Liz  1561
+```
+
+[`get_analytics_by_level()`](../../reference/experimental-functions/get-analytics-by-level.md) gives you the names of the age groups too.
 
 ## Who has sent in their reports
 
@@ -832,6 +1026,18 @@ get_analytics(
   pe %.d% "LAST_12_MONTHS",
   ou %.d% "LEVEL-2"
 )
+```
+
+```output
+# A tibble: 216 × 4
+  dx                         pe     ou          value
+  <chr>                      <chr>  <chr>       <dbl>
+1 VEM58nY22sO.REPORTING_RATE 202607 K27JzTKmBKh  72.4
+2 VEM58nY22sO.REPORTING_RATE 202608 FRmrFTE63D0  90.2
+3 VEM58nY22sO.REPORTING_RATE 202607 dOhqCNenSjS  86.5
+4 VEM58nY22sO.REPORTING_RATE 202608 dOhqCNenSjS  86.5
+5 VEM58nY22sO.REPORTING_RATE 202606 dOhqCNenSjS  86.5
+# ℹ 211 more rows
 ```
 
 **The other numbers you can ask for**
@@ -855,18 +1061,23 @@ as.Date(paste0("202403", "01"), format = "%Y%m%d")
 [1] "2024-03-01"
 ```
 
-## Draw a line for each county
+## Draw a line for each province
+
+[`get_analytics_by_level()`](../../reference/experimental-functions/get-analytics-by-level.md) gives you the names, and has already made each month a date:
 
 ``` r
-get_analytics(
-  dx %.f% "lYsfXxCw6Qi",
-  pe %.d% "LAST_12_MONTHS",
-  ou %.d% "LEVEL-2"
+get_analytics_by_level(
+  "lYsfXxCw6Qi",
+  start_date = "2024-01-01",
+  end_date = "2024-12-31",
+  level = 2
 ) |>
-  mutate(month = as.Date(paste0(pe, "01"), format = "%Y%m%d")) |>
-  ggplot(aes(month, value, colour = ou)) +
+  summarise(cases = sum(value), .by = c(province, period)) |>
+  ggplot(aes(period, cases, colour = province)) +
   geom_line()
 ```
+
+![A line for each province, showing its malaria cases in each month of 2024](</vignettes/articles/figure/recipes/unnamed-chunk-10-1.png>)
 
 ## Save it for Excel
 
@@ -882,7 +1093,7 @@ A big question can take minutes. Save the answer, and read it back next time:
 
 ``` r
 if (!file.exists("cases.rds")) {
-  cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2020-01-01", level = 5)
+  cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2020-01-01", level = 4)
   saveRDS(cases, "cases.rds")
 }
 
@@ -906,6 +1117,10 @@ Three khisr functions return tables that already have the names of places, data 
 >
 > They work, but their arguments may still change in a later version.
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ## What is a level?
 
 DHIS2 keeps places in a tree. In Kenya it goes like this:
@@ -918,10 +1133,20 @@ flowchart TD
   D --> E[5. Health facility]
 ```
 
-Other countries have other levels. See yours:
+Other countries have other levels. This shows yours. Here you see the demo server's:
 
 ``` r
 get_organisation_unit_levels(fields = c("level", "name"))
+```
+
+```output
+# A tibble: 4 × 2
+  name     level
+  <chr>    <int>
+1 Country      1
+2 District     3
+3 Facility     4
+4 Province     2
 ```
 
 ## Numbers
@@ -933,13 +1158,27 @@ cases <- get_analytics_by_level(
   end_date = "2024-12-31",
   level = 3
 )
+cases
+```
+
+```output
+# A tibble: 3,200 × 11
+  value district       country province  country_id province_id element category
+  <dbl> <chr>          <chr>   <chr>     <chr>      <chr>       <chr>   <chr>   
+1     1 1407 Lao-ngam  Lao PDR 14 Salav… IWp9dQGM0… TOgZ99Jv0bN MAL - … 0-4 yea…
+2     1 1703 Sanamxai  Lao PDR 17 Attapu IWp9dQGM0… hRQsZhmvqgS MAL - … 15+ yea…
+3     3 1403 Toumlan   Lao PDR 14 Salav… IWp9dQGM0… TOgZ99Jv0bN MAL - … 5-14 ye…
+4    16 1703 Sanamxai  Lao PDR 17 Attapu IWp9dQGM0… hRQsZhmvqgS MAL - … 15+ yea…
+5     9 1606 Phonthong Lao PDR 16 Champ… IWp9dQGM0… sv6c7CpPcrc MAL - … 15+ yea…
+# ℹ 3,195 more rows
+# ℹ 3 more variables: period <date>, month <ord>, year <dbl>
 ```
 
 Your table has:
 
 | Columns | What's in them |
 |---|---|
-| One for each level, down to yours | Such as `country`, `county` and `subcounty` |
+| One for each level, down to yours | Named after your levels, such as `country` and `province` |
 | `element` | The data element's name |
 | `category` | The split, such as an age group |
 | `period`, `month`, `year` | When |
@@ -949,7 +1188,19 @@ You get a row for every month. Add them up yourself:
 
 ``` r
 cases |>
-  dplyr::summarise(cases = sum(value), .by = c(county, year))
+  dplyr::summarise(total = sum(value), .by = c(province, element, year))
+```
+
+```output
+# A tibble: 47 × 4
+  province       element                                 year total
+  <chr>          <chr>                                  <dbl> <dbl>
+1 14 Salavan     MAL - Malaria confirmed cases reported  2024  2739
+2 17 Attapu      MAL - Malaria deaths                    2024    18
+3 17 Attapu      MAL - Malaria confirmed cases reported  2024   767
+4 16 Champasak   MAL - Malaria confirmed cases reported  2024  4703
+5 08 Xainyabouli MAL - Malaria deaths                    2024    33
+# ℹ 42 more rows
 ```
 
 ## Reporting rates
@@ -964,17 +1215,43 @@ get_data_sets_by_level(
 )
 ```
 
+```output
+# A tibble: 648 × 12
+  province      country country_id dataset period     month  year reporting_rate
+  <chr>         <chr>   <chr>      <chr>   <date>     <ord> <dbl>          <dbl>
+1 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-07-01 July   2026           86.5
+2 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-08-01 Augu…  2026           86.5
+3 06 Louangpha… Lao PDR IWp9dQGM0… Malari… 2025-10-01 Octo…  2025           85.2
+4 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-06-01 June   2026           86.5
+5 07 Houaphan   Lao PDR IWp9dQGM0… Malari… 2025-01-01 Janu…  2025           80.2
+# ℹ 643 more rows
+# ℹ 4 more variables: reporting_rate_on_time <dbl>, actual_reports <dbl>,
+#   actual_reports_on_time <dbl>, expected_reports <dbl>
+```
+
 Each month has reports expected, reports sent, and the rate. It also says how many were on time.
 
 ## Places
 
-Every sub-county, with its county and country beside it:
+Every place on level 3, with the places it belongs to beside it:
 
 ``` r
 get_organisations_by_level(level = 3)
 ```
 
-There's an ID next to each name, such as `county_id`. Join on the ID: two places can share a name.
+```output
+# A tibble: 148 × 6
+  id          district          country province          country_id province_id
+  <chr>       <chr>             <chr>   <chr>             <chr>      <chr>      
+1 J41dVMJoZF7 0101 Chanthabouli Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+2 VvDJca31fkJ 0102 Sikhottabong Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+3 wQkVGahF58I 0103 Xaisettha    Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+4 utPJtI4qYl7 0104 Sisattanak   Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+5 C9ncRif5rMV 0105 Naxaythong   Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
+# ℹ 143 more rows
+```
+
+There's an ID next to each name, such as `province_id`. Join on the ID: two places can share a name.
 
 ## Only some places
 
@@ -984,14 +1261,29 @@ Give their IDs in `org_ids`:
 get_analytics_by_level(
   element_ids = "lYsfXxCw6Qi",
   start_date = "2024-01-01",
-  level = 5,
+  end_date = "2024-01-31",
+  level = 4,
   org_ids = "W6sNfkJcXGC"
 )
 ```
 
-> **Level 5 can be very big**
+```output
+# A tibble: 20 × 13
+  value facility    country province district country_id province_id district_id
+  <dbl> <chr>       <chr>   <chr>    <chr>    <chr>      <chr>       <chr>      
+1     1 0108 DH Sa… Lao PDR 01 Vien… 0108 Sa… IWp9dQGM0… W6sNfkJcXGC y7jFepm7IF6
+2     1 HC Ilainua  Lao PDR 01 Vien… 0105 Na… IWp9dQGM0… W6sNfkJcXGC C9ncRif5rMV
+3     1 HC Pakton   Lao PDR 01 Vien… 0108 Sa… IWp9dQGM0… W6sNfkJcXGC y7jFepm7IF6
+4     0 HC Banboua  Lao PDR 01 Vien… 0105 Na… IWp9dQGM0… W6sNfkJcXGC C9ncRif5rMV
+5     0 HC Phonxai… Lao PDR 01 Vien… 0105 Na… IWp9dQGM0… W6sNfkJcXGC C9ncRif5rMV
+# ℹ 15 more rows
+# ℹ 5 more variables: element <chr>, category <chr>, period <date>,
+#   month <ord>, year <dbl>
+```
+
+> **Clinics can be very big**
 >
-> Every clinic, every month and every age group is a lot of rows. Start with one month and one county.
+> Every clinic, every month and every age group is a lot of rows. Start with one month and one place, as here.
 
 
 # Get data about people
@@ -1003,6 +1295,10 @@ Get patients, the programmes they joined and each of their visits from DHIS2 Tra
 > **These are patients' records**
 >
 > They can have names, phone numbers and test results. Only take what you need, keep it safe, and never put it on GitHub.
+
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
 
 ## How it fits together
 
@@ -1024,10 +1320,20 @@ flowchart LR
 ## Get the people
 
 ### 1. Find the programme
+Search by its name, or by its ID as here:
 
 ``` r
-get_programs(name %.like% "antenatal")
+get_programs(id %.eq% "PREnRHSp3be")
 ```
+
+```output
+# A tibble: 1 × 2
+  name          id         
+  <chr>         <chr>      
+1 Animal Health PREnRHSp3be
+```
+
+In the programme used here, the people are farmers.
 
 ### 2. Say where
 
@@ -1038,6 +1344,19 @@ people <- get_tracked_entities(
   org_unit_mode = "DESCENDANTS",
   fields = c("trackedEntity", "orgUnit", "attributes")
 )
+people
+```
+
+```output
+# A tibble: 270 × 3
+  trackedEntity orgUnit     attributes
+  <chr>         <chr>       <list>    
+1 qkU5JI6SQcd   NRcrkSgDX5G <list [3]>
+2 ytRUQrTYLFz   QoGeggHGC30 <list [3]>
+3 xIOlpNNRcNY   o0Q54FVyIzn <list [3]>
+4 MNUPROje7ZP   wQUe9Hl9pDP <list [3]>
+5 rlTI0qJF8fl   mNaSC8nPj12 <list [3]>
+# ℹ 265 more rows
 ```
 
 `DESCENDANTS` means this place and everything under it. Without `attributes` in `fields`, you get the people but not what's recorded about them.
@@ -1046,10 +1365,25 @@ people <- get_tracked_entities(
 `attributes` holds a small list for each person. This makes a row for each thing recorded:
 
 ``` r
-people |>
+recorded <- people |>
   dplyr::select(trackedEntity, attributes) |>
   tidyr::unnest_longer(attributes) |>
   tidyr::unnest_wider(attributes, names_sep = "_")
+```
+
+The answers are in `attributes_value`. They're about people, so this page only counts them:
+
+``` r
+dplyr::count(recorded, attributes_displayName)
+```
+
+```output
+# A tibble: 3 × 2
+  attributes_displayName        n
+  <chr>                     <int>
+1 AH_EBS - Coordinates        270
+2 AH_EBS - Name of Farmer     270
+3 AH_EBS - Observation date   270
 ```
 
 ## Choose the places
@@ -1078,6 +1412,18 @@ get_tracked_entities(
 )
 ```
 
+```output
+# A tibble: 14 × 6
+  trackedEntity trackedEntityType createdAt           updatedAt orgUnit inactive
+  <chr>         <chr>             <chr>               <chr>     <chr>   <lgl>   
+1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… NRcrkS… FALSE   
+2 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… mNaSC8… FALSE   
+3 ow3NYeivTmA   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… TrLWwZ… FALSE   
+4 nVFxmlsEe2C   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… ffPkUZ… FALSE   
+5 HFvCo7hLJ8v   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… ZRmoIn… FALSE   
+# ℹ 9 more rows
+```
+
 The ways to match are:
 
 | You want | Write |
@@ -1103,18 +1449,45 @@ visits <- get_events(
   program = "PREnRHSp3be",
   org_unit = "IWp9dQGM0bS",
   org_unit_mode = "DESCENDANTS",
-  occurred_after = "2024-01-01",
-  occurred_before = "2024-06-30"
+  occurred_after = "2026-01-01",
+  occurred_before = "2026-06-30"
 )
+visits
+```
+
+```output
+# A tibble: 196 × 8
+  event    status program programStage orgUnit occurredAt scheduledAt dataValues
+  <chr>    <chr>  <chr>   <chr>        <chr>   <chr>      <chr>       <list>    
+1 xvCo6cX… COMPL… PREnRH… Lp3XW1E8MzH  vTJs4r… 2026-05-1… 2027-06-06… <list>    
+2 w4udXXm… COMPL… PREnRH… Lp3XW1E8MzH  hfVWi2… 2026-06-0… 2027-06-06… <list>    
+3 viu095e… COMPL… PREnRH… mj1stImcUCi  NRcrkS… 2026-05-2… 2027-06-06… <list [2]>
+4 uBJLb8Y… COMPL… PREnRH… AIMTIOnbpFH  aJOpUu… 2026-03-2… 2027-06-06… <list [8]>
+5 sqnEaDj… COMPL… PREnRH… AIMTIOnbpFH  QoGegg… 2026-03-3… 2027-06-06… <list [8]>
+# ℹ 191 more rows
 ```
 
 What was recorded at each visit is in `dataValues`. Unpack it the same way:
 
 ``` r
-visits |>
+answers <- visits |>
   dplyr::select(event, occurredAt, dataValues) |>
   tidyr::unnest_longer(dataValues) |>
   tidyr::unnest_wider(dataValues, names_sep = "_")
+
+dplyr::count(answers, dataValues_dataElement)
+```
+
+```output
+# A tibble: 34 × 2
+  dataValues_dataElement     n
+  <chr>                  <int>
+1 CYkkhONdY2Z               47
+2 Cx8LaU8Ovsd               57
+3 DGbRaEYPnG8               57
+4 EHBxkxsYTWb               57
+5 G1XBz9Yi0O6               47
+# ℹ 29 more rows
 ```
 
 ## Get when they joined
@@ -1124,8 +1497,20 @@ get_enrollments(
   program = "PREnRHSp3be",
   org_units = "IWp9dQGM0bS",
   org_unit_mode = "DESCENDANTS",
-  enrolled_after = "2024-01-01"
+  enrolled_after = "2026-01-01"
 )
+```
+
+```output
+# A tibble: 270 × 7
+  enrollment  trackedEntity program     status orgUnit     enrolledAt occurredAt
+  <chr>       <chr>         <chr>       <chr>  <chr>       <chr>      <chr>     
+1 VszQ0IsJ2xP qkU5JI6SQcd   PREnRHSp3be ACTIVE NRcrkSgDX5G 2026-05-1… 2026-06-0…
+2 M8y3vuRdb6G ytRUQrTYLFz   PREnRHSp3be ACTIVE QoGeggHGC30 2026-03-0… 2026-06-0…
+3 PBojRJ4RrlW xIOlpNNRcNY   PREnRHSp3be ACTIVE o0Q54FVyIzn 2026-06-2… 2026-06-0…
+4 mx2PqVG8Thp MNUPROje7ZP   PREnRHSp3be ACTIVE wQUe9Hl9pDP 2026-10-1… 2026-06-0…
+5 km3HmjIcA6P rlTI0qJF8fl   PREnRHSp3be ACTIVE mNaSC8nPj12 2026-05-0… 2026-06-0…
+# ℹ 265 more rows
 ```
 
 ## See who is linked
@@ -1147,6 +1532,18 @@ get_event_analytics_aggregate(
   pe %.d% "LAST_12_MONTHS",
   ou %.d% "USER_ORGUNIT"
 )
+```
+
+```output
+# A tibble: 11 × 3
+  pe     ou          value
+  <chr>  <chr>       <dbl>
+1 202608 IWp9dQGM0bS    23
+2 202601 IWp9dQGM0bS     3
+3 202603 IWp9dQGM0bS     9
+4 202604 IWp9dQGM0bS     7
+5 202607 IWp9dQGM0bS    19
+# ℹ 6 more rows
 ```
 
 There are four of these:
@@ -1174,6 +1571,10 @@ flowchart LR
   C --> D[Who<br>changed it?]
 ```
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ### 1. Did everyone report?
 
 ``` r
@@ -1182,6 +1583,20 @@ get_data_sets_by_level(
   start_date = "2024-01-01",
   level = 2
 )
+```
+
+```output
+# A tibble: 648 × 12
+  province      country country_id dataset period     month  year reporting_rate
+  <chr>         <chr>   <chr>      <chr>   <date>     <ord> <dbl>          <dbl>
+1 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-07-01 July   2026           86.5
+2 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-08-01 Augu…  2026           86.5
+3 06 Louangpha… Lao PDR IWp9dQGM0… Malari… 2025-10-01 Octo…  2025           85.2
+4 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-06-01 June   2026           86.5
+5 07 Houaphan   Lao PDR IWp9dQGM0… Malari… 2025-01-01 Janu…  2025           80.2
+# ℹ 643 more rows
+# ℹ 4 more variables: reporting_rate_on_time <dbl>, actual_reports <dbl>,
+#   actual_reports_on_time <dbl>, expected_reports <dbl>
 ```
 
 To see who marked a report as complete, and when:
@@ -1193,6 +1608,18 @@ get_complete_data_set_registrations(
   children = TRUE,
   periods = "202401"
 )
+```
+
+```output
+# A tibble: 32 × 7
+  period dataSet  organisationUnit attributeOptionCombo date  storedBy completed
+  <chr>  <chr>    <chr>            <chr>                <chr> <chr>    <lgl>    
+1 202401 VEM58nY… HytsvNGpvJE      HllvX50cXC0          2022… automat… TRUE     
+2 202401 VEM58nY… nCTTWjqiack      HllvX50cXC0          2022… automat… TRUE     
+3 202401 VEM58nY… xOS21kEgDNa      HllvX50cXC0          2022… automat… TRUE     
+4 202401 VEM58nY… rmJxaV9ggj7      HllvX50cXC0          2022… automat… TRUE     
+5 202401 VEM58nY… xDHTXf02C9T      HllvX50cXC0          2022… automat… TRUE     
+# ℹ 27 more rows
 ```
 
 ### 2. Does any value look wrong?
@@ -1226,6 +1653,20 @@ get_data_value_sets(
   children = TRUE,
   periods = "202401"
 )
+```
+
+```output
+# A tibble: 20 × 10
+  dataElement period orgUnit     categoryOptionCombo attributeOptionCombo value
+  <chr>       <chr>  <chr>       <chr>               <chr>                <chr>
+1 lYsfXxCw6Qi 202401 FV43JisquSm hF0pQZIn6Ch         HllvX50cXC0          0    
+2 lYsfXxCw6Qi 202401 FV43JisquSm rtfSaMjPyq6         HllvX50cXC0          1    
+3 lYsfXxCw6Qi 202401 CselRxCm5BO hF0pQZIn6Ch         HllvX50cXC0          1    
+4 lYsfXxCw6Qi 202401 CselRxCm5BO oPcWGgS2Liz         HllvX50cXC0          1    
+5 lYsfXxCw6Qi 202401 CselRxCm5BO rtfSaMjPyq6         HllvX50cXC0          0    
+# ℹ 15 more rows
+# ℹ 4 more variables: storedBy <chr>, created <chr>, lastUpdated <chr>,
+#   followup <lgl>
 ```
 
 You see each value, who entered it, when, and any comment.
@@ -1266,10 +1707,18 @@ Outliers and validation results need extra rights in DHIS2. If you see `403` or 
 
 Get boundaries for a map, run an SQL view, read the data store, and see which version of DHIS2 your server runs.
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ## Which version is it?
 
 ``` r
 get_system_info()$version
+```
+
+```output
+[1] "2.41.7"
 ```
 
 If your code must keep working after an upgrade, stay on one version of the API:
@@ -1281,15 +1730,41 @@ khis_cred(config_path = "path/to/secret.json", api_version = "40")
 ## Get places for a map
 
 ``` r
-counties <- get_geo_features(org_units = "LEVEL-2")
+provinces <- get_geo_features(org_units = "LEVEL-2")
+provinces[c("name", "coordinates")]
 ```
 
-Each place has a `name` and its `coordinates`: a point for a clinic, and a boundary for a county.
+```output
+# A tibble: 18 × 2
+  name                 coordinates                                              
+  <chr>                <chr>                                                    
+1 01 Vientiane Capital [[[102.8965,18.3056],[102.8929,18.2972],[102.8954,18.293…
+2 02 Phongsali         [[[101.7795,22.4992],[101.7851,22.4978],[101.7912,22.496…
+3 03 Louangnamtha      [[[100.6388,20.8242],[100.6385,20.823],[100.6358,20.8225…
+4 04 Oudomxai          [[[101.7226,19.937],[101.7082,19.9311],[101.6961,19.9173…
+5 05 Bokeo             [[[100.6138,20.8433],[100.6145,20.8435],[100.6152,20.843…
+# ℹ 13 more rows
+```
+
+Each place has a `name` and its `coordinates`: a point for a clinic, and a boundary for a province.
 
 ### 1. Keep the clinics
 
 ``` r
-clinics <- get_geo_features(org_units = c("W6sNfkJcXGC", "LEVEL-5"))
+clinics <- get_geo_features(org_units = c("W6sNfkJcXGC", "LEVEL-4"))
+clinics[c("name", "coordinates")]
+```
+
+```output
+# A tibble: 46 × 2
+  name                   coordinates           
+  <chr>                  <chr>                 
+1 0001 CH Mahosot        [102.61207,17.9601]   
+2 0002 CH Mittaphap      [102.625553,18.004958]
+3 0003 CH Setthathirath  [102.648519,17.934479]
+4 0005 CH Mother & Child [102.61365,17.95977]  
+5 0101 DH Chanthabouli   [102.6,17.99]         
+# ℹ 41 more rows
 ```
 
 ### 2. Split the point in two
@@ -1313,8 +1788,21 @@ Use [leaflet](https://rstudio.github.io/leaflet/) for a map you can move, or [sf
 An SQL view is a question that somebody saved on the server.
 
 ``` r
-get_sql_views(name %.like% "facility")
+get_sql_views(name %.like% "events")
+```
 
+```output
+# A tibble: 3 × 3
+  name                                         type  id         
+  <chr>                                        <chr> <chr>      
+1 [Data] Events by program 202207-202312       QUERY Kdo8i4OktYU
+2 [Data] Events by programme and orgunit level QUERY Z4o09qvObZR
+3 [Data] Events with start/end dates           QUERY LxULc9IyyIU
+```
+
+Then run one by its ID:
+
+``` r
 get_sql_view_data("the-view-id")
 ```
 
@@ -1332,6 +1820,18 @@ Apps on DHIS2 keep their settings here, in a drawer (a namespace) with labels (k
 
 ``` r
 get_data_store_namespaces()
+```
+
+```output
+ [1] "who-dqa"             "bridge"              "CLIMATE_DATA"       
+ [4] "bulk-load"           "WHO_ICD11_COD"       "dataQualityTool"    
+ [7] "DHIS2_MAPS_APP_CORE" "tracker-capture"     "analytics"          
+[10] "Dhis2Transfer"
+```
+
+Open a drawer, then read one label:
+
+``` r
 get_data_store_keys("a-namespace")
 get_data_store_value("a-namespace", "a-key")
 ```
@@ -1342,6 +1842,18 @@ For the settings that only you can see, add `store = "user"`.
 
 ``` r
 get_file_resources(contentType %.like% "image")
+```
+
+```output
+# A tibble: 897 × 4
+  name             contentType   contentLength id         
+  <chr>            <chr>                 <int> <chr>      
+1 icon_2g_negative image/svg+xml          3630 X1BCKkB1jt6
+2 icon_2g_outline  image/svg+xml          3992 Cvi9rSwFmQ6
+3 icon_2g_positive image/svg+xml          3823 wDM3C5EJkyA
+4 icon_3g_negative image/svg+xml          3837 OdfpcgXwTWq
+5 icon_3g_outline  image/svg+xml          4193 Mhtg2NvQ7CI
+# ℹ 892 more rows
 ```
 
 This gives each file's name, type and size. It doesn't download the file.
@@ -1711,7 +2223,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-``` r
+```r
 # Clear credentials from the global .auth object
 khis_cred_clear()
 ```
@@ -2181,18 +2693,101 @@ A tibble containing the DHIS2 metadata response.
 ``` r
 # Get all organisation units
 get_organisation_units()
+```
 
+```output
+# A tibble: 1,553 × 2
+   name                   id         
+   <chr>                  <chr>      
+ 1 0001 CH Mahosot        FV43JisquSm
+ 2 0002 CH Mittaphap      zZJMzjivp7q
+ 3 0003 CH Setthathirath  qJzrmj5CTmC
+ 4 0004 CH Children       OMXmdJKi7m6
+ 5 0005 CH Mother & Child qpS6qE71yKR
+ 6 01 Vientiane Capital   W6sNfkJcXGC
+ 7 0101 Chanthabouli      J41dVMJoZF7
+ 8 0101 DH Chanthabouli   tHOwpzCvGkC
+ 9 0102 DH Sikhottabong   x4QB3b50NtR
+10 0102 Sikhottabong      VvDJca31fkJ
+# ℹ 1,543 more rows
+```
+
+``` r
 # Get all data elements
 get_data_elements()
+```
 
+```output
+# A tibble: 6,335 × 2
+   name                                id         
+   <chr>                               <chr>      
+ 1 AEFI - AEFI outcome                 yRrSDiR5v1M
+ 2 AEFI - AEFI start date              vNGUuAZA2C2
+ 3 AEFI - AEFI time                    NyCB1VAOfJd
+ 4 AEFI - Abdominal pain               T6tsxbKzikz
+ 5 AEFI - Abscess                      wce39JmsjIK
+ 6 AEFI - Anaphylaxis                  MkIgCrCTFyE
+ 7 AEFI - Batch/lot number (Vaccine 1) LNqkAlvGplL
+ 8 AEFI - Batch/lot number (Vaccine 2) b1rSwGRcY5W
+ 9 AEFI - Batch/lot number (Vaccine 3) YBnFoNouH6f
+10 AEFI - Batch/lot number (Vaccine 4) BHAfwo6JPDa
+# ℹ 6,325 more rows
+```
+
+``` r
 # Get data elements by element ids
 get_data_elements(id %.in% c('lYsfXxCw6Qi', 'GxlrIgMyEf4'))
+```
 
+```output
+# A tibble: 2 × 2
+  name                                   id         
+  <chr>                                  <chr>      
+1 MAL - Malaria confirmed cases reported lYsfXxCw6Qi
+2 MAL - Malaria deaths                   GxlrIgMyEf4
+```
+
+``` r
 # Get datasets by name with the word 'malaria'
 get_data_sets(name %.like% 'malaria')
+```
 
+```output
+# A tibble: 10 × 2
+   name                                   id         
+   <chr>                                  <chr>      
+ 1 CH - Malaria (Monthly)                 So0EIjsa4Eq
+ 2 CH - Malaria (Yearly)                  o2mIRlXxSx2
+ 3 Malaria annual data                    qNtxTrp56wV
+ 4 Malaria burden reduction               O34y2Kyxx6P
+ 5 Malaria cross borders and MMP          e8BAh6eGcNE
+ 6 Malaria elimination                    VEM58nY22sO
+ 7 Malaria old records only               F7OVox4TtLP
+ 8 Malaria stock                          PRiItBuYx0e
+ 9 Malaria-other related data             wEKWiVnc4Pe
+10 SMC - Malaria Seasonal Chemoprevention sDhuv4ESPvN
+```
+
+``` r
 # Get all tracker programs
 get_programs()
+```
+
+```output
+# A tibble: 30 × 2
+   name                                           id         
+   <chr>                                          <chr>      
+ 1 AFI - Acute Febrile Illness                    w0qPtIW0JYu
+ 2 Adverse events following immunization (AEFI)   EZkN8vYZwjR
+ 3 Animal Health                                  PREnRHSp3be
+ 4 Anti-Tuberculosis Drug Resistance Survey (DRS) KYzHf1Ta6C4
+ 5 Cancer Registry                                AbPGPdlFWqc
+ 6 Case Based Surveillance                        YcxRnVWkbQ1
+ 7 Case Surveillance: Mpox (CRF)                  OdZCeLEJUya
+ 8 Case surveillance: Mpox (CIF)                  i1IBpapRGYk
+ 9 Cause of death (registration)                  ogrOUKoSaWA
+10 EIR - Mpox Immunization registry               kFlCUSPV9mH
+# ℹ 20 more rows
 ```
 
 
@@ -2649,7 +3244,7 @@ get_event_analytics(
 |---|---|
 | `program` | A program id. Used as a URL path segment, not a query parameter. |
 | `...` | One or more [`analytics_dimension()`](./analytics-dimension.md) parameters (e.g. `ou`/`pe` dimensions via `%.d%`/`%.f%`), and/or other query parameters supported by your DHIS2 instance's Tracker analytics query API. |
-| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. |
+| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. Either way, `ou` is the ID of the place and `ouname` is its name. |
 | `page_size` | Number of records to request per page (default 1000). |
 | `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
 | `verbosity` | Level of HTTP information to print during the call. |
@@ -2729,7 +3324,7 @@ get_enrollment_analytics(
 |---|---|
 | `program` | A program id. Used as a URL path segment, not a query parameter. |
 | `...` | One or more [`analytics_dimension()`](./analytics-dimension.md) parameters (e.g. `ou`/`pe` dimensions via `%.d%`/`%.f%`), and/or other query parameters supported by your DHIS2 instance's Tracker analytics query API. |
-| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. |
+| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. Either way, `ou` is the ID of the place and `ouname` is its name. |
 | `page_size` | Number of records to request per page (default 1000). |
 | `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
 | `verbosity` | Level of HTTP information to print during the call. |
@@ -3655,7 +4250,7 @@ $dateFormat
 [1] "yyyy-mm-dd"
 
 $serverDate
-[1] "2026-12-27T12:02:58.856"
+[1] "2026-12-27T12:18:29.837"
 
 $serverTimeZoneId
 [1] "Europe/Berlin"
@@ -3667,7 +4262,7 @@ $lastAnalyticsTableSuccess
 [1] "2026-12-27T02:00:00.113"
 
 $intervalSinceLastAnalyticsTableSuccess
-[1] "10 h, 2 m, 58 s"
+[1] "10 h, 18 m, 29 s"
 
 $lastAnalyticsTableRuntime
 [1] "01:11:12.545"
@@ -3677,7 +4272,7 @@ $databaseInfo$spatialSupport
 [1] TRUE
 
 $databaseInfo$time
-[1] "2026-12-27T12:02:58.856"
+[1] "2026-12-27T12:18:29.837"
 
 $version
 [1] "2.41.7"
@@ -6473,6 +7068,8 @@ A long password for scripts. You can turn it off without changing your own passw
   default (nor an implicit fallback to `https://hiskenya.org`), and its
   deprecated `base_url` argument has been removed entirely. Provide
   `server` explicitly, or via `config_path`.
+
+* `get_analytics(return_type = 'name')` now returns names. It returned IDs.
 
 ## khisr 1.0.8
 

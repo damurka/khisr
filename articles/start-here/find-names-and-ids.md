@@ -4,6 +4,10 @@ DHIS2 knows everything by an ID. Search for data elements, places and data sets 
 
 DHIS2 gives everything an ID, such as `lYsfXxCw6Qi`. You find IDs by searching for names.
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ### 1. Choose a function
 There's one for each kind of thing: [`get_data_elements()`](../../reference/dhis2-metadata/metadata-helpers.md), [`get_organisation_units()`](../../reference/dhis2-metadata/metadata-helpers.md), [`get_data_sets()`](../../reference/dhis2-metadata/metadata-helpers.md), and [about 25 more](#every-search-function).
 
@@ -11,22 +15,48 @@ There's one for each kind of thing: [`get_data_elements()`](../../reference/dhis
 
 ``` r
 malaria <- get_data_elements(name %.like% "malaria")
+malaria
 ```
 
-### 3. Use the IDs
-You get a table with an `id` and a `name`:
+```output
+# A tibble: 100 × 2
+  name                                                                     id   
+  <chr>                                                                    <chr>
+1 AFI - Any antimicrobial medications (ex: antibiotics, antimalarials) ta… hdJq…
+2 CH119b - Febrile cases of malaria                                        AJhP…
+3 CH120b - Suspected cases of malaria                                      AWo1…
+4 CH120b - Suspected cases of malaria atypique                             OUWs…
+5 CH121 - Confirmed malaria cases                                          lYX5…
+# ℹ 95 more rows
+```
+
+### 3. Keep the ones you want
+You get a table with an `id` and a `name`. Keep the rows you need:
+
+``` r
+cases <- subset(malaria, name == "MAL - Malaria confirmed cases reported")
+```
+
+### 4. Use the IDs
 
 ``` r
 get_analytics(
-  dx %.d% malaria$id,
+  dx %.d% cases$id,
   pe %.d% "LAST_YEAR",
   ou %.d% "USER_ORGUNIT"
 )
 ```
 
+```output
+# A tibble: 1 × 4
+  dx          pe    ou          value
+  <chr>       <chr> <chr>       <dbl>
+1 lYsfXxCw6Qi 2025  IWp9dQGM0bS  9653
+```
+
 > **Look before you use it all**
 >
-> A search for "malaria" can find a hundred data elements. Look at the table first, and keep the rows you want.
+> A search for "malaria" can find a hundred data elements. Some hold text or dates, and DHIS2 stops with an error if you ask it to add those up.
 
 ## Ways to match
 
@@ -50,8 +80,16 @@ Separate them with commas. A result has to match all of them:
 ``` r
 get_organisation_units(
   level %.eq% 2,
-  name %.like% "north"
+  name %.like% "vien"
 )
+```
+
+```output
+# A tibble: 2 × 2
+  name                 id         
+  <chr>                <chr>      
+1 01 Vientiane Capital W6sNfkJcXGC
+2 10 Vientiane         quFXhkOJGB4
 ```
 
 ## Look inside something else
@@ -62,10 +100,34 @@ A dot reaches into what something belongs to. Data elements in any group with "m
 get_data_elements(dataElementGroups.name %.like% "malaria")
 ```
 
-The places inside one county:
+```output
+# A tibble: 316 × 2
+  name                                                            id         
+  <chr>                                                           <chr>      
+1 CH113a - Children (0-4 y) reporting fever in the last two weeks hzstN9blpky
+2 CH114 - Households with at least one ITN                        gRT7NXBCkbB
+3 CH115a - Households with at least one ITN for every two persons xjGwK4DRHxh
+4 CH115b - Total individuals who live in the household            mn8VQbAjlFU
+5 CH116a - People sleeping under an ITN the previous night        UXCgJMwfQiG
+# ℹ 311 more rows
+```
+
+The places inside one province:
 
 ``` r
 get_organisation_units(parent.id %.eq% "W6sNfkJcXGC")
+```
+
+```output
+# A tibble: 9 × 2
+  name              id         
+  <chr>             <chr>      
+1 0101 Chanthabouli J41dVMJoZF7
+2 0102 Sikhottabong VvDJca31fkJ
+3 0103 Xaisettha    wQkVGahF58I
+4 0104 Sisattanak   utPJtI4qYl7
+5 0105 Naxaythong   C9ncRif5rMV
+# ℹ 4 more rows
 ```
 
 ## Get more columns
@@ -77,6 +139,18 @@ get_organisation_units(
   level %.eq% 2,
   fields = c("id", "name", "code", "openingDate")
 )
+```
+
+```output
+# A tibble: 18 × 4
+  code      name                 openingDate             id         
+  <chr>     <chr>                <chr>                   <chr>      
+1 ASILAO001 01 Vientiane Capital 1899-12-29T00:00:00.000 W6sNfkJcXGC
+2 ASILAO002 02 Phongsali         1899-12-28T00:00:00.000 YvLOmtTQD6b
+3 ASILAO003 03 Louangnamtha      1899-12-28T00:00:00.000 XKGgynPS1WZ
+4 ASILAO004 04 Oudomxai          1899-12-28T00:00:00.000 rO2RVJWHpCe
+5 ASILAO005 05 Bokeo             1899-12-28T00:00:00.000 FRmrFTE63D0
+# ℹ 13 more rows
 ```
 
 Use `fields = ":all"` to see everything there is.
@@ -131,6 +205,18 @@ $filter
 
 ``` r
 get_metadata("dashboards", name %.like% "malaria")
+```
+
+```output
+# A tibble: 9 × 2
+  name                                 id         
+  <chr>                                <chr>      
+1 CCH - Climate and Malaria            nwZvNZUmL4Z
+2 CH - Malaria                         SQjBPVPqwSL
+3 MAL - 1.Malaria Burden Reduction     sLldHZZgnFx
+4 MAL - 10. Malaria District Dashboard fTOjKqgqMdO
+5 MAL - 3.Malaria Maps                 VUUrmGS7x42
+# ℹ 4 more rows
 ```
 
 [See them all](https://khisr.damurka.com/reference/dhis2-metadata/metadata-helpers.md)

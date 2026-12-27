@@ -123,6 +123,7 @@
       </div>
           <div class="md guide-body"><p><a href="/reference/dhis2-analytics/get-analytics/"><code>get_analytics()</code></a> gives totals. DHIS2 Tracker keeps a record for each person, and these functions read it.</p>
 <div class="callout callout-danger"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.1"/></svg></span><div class="callout-title">These are patients' records</div><p>They can have names, phone numbers and test results. Only take what you need, keep it safe, and never put it on GitHub.</p>
+</div><div class="callout callout-note"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/></svg></span><div class="callout-title">The results are from Laos</div><p>They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.</p>
 </div><h2 id="how-it-fits-together"><a class="anchor" href="#how-it-fits-together" aria-hidden="true">#</a>How it fits together</h2>
 <div class="diagram"><pre class="mermaid" data-mermaid>flowchart LR
   A[Person&lt;br&gt;tracked entity] --&gt; B[Joins a programme&lt;br&gt;enrolment]
@@ -156,27 +157,48 @@
 </table></div>
 <h2 id="get-the-people"><a class="anchor" href="#get-the-people" aria-hidden="true">#</a>Get the people</h2>
 <ol class="steps"><li class="step"><h3 id="find-the-programme"><a class="anchor" href="#find-the-programme" aria-hidden="true">#</a>Find the programme</h3>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_programs(name %.like% <span class="tok-str">&quot;antenatal&quot;</span>)</pre></div></div></li><li class="step"><h3 id="say-where"><a class="anchor" href="#say-where" aria-hidden="true">#</a>Say where</h3>
+<p>Search by its name, or by its ID as here:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_programs(id %.eq% <span class="tok-str">&quot;PREnRHSp3be&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 1 × 2
+  name          id         
+  &lt;chr&gt;         &lt;chr&gt;      
+1 Animal Health PREnRHSp3be</pre></div><p>In the programme used here, the people are farmers.</p>
+</li><li class="step"><h3 id="say-where"><a class="anchor" href="#say-where" aria-hidden="true">#</a>Say where</h3>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
 5
-6</div><pre class="code-body" data-copy >people &lt;- get_tracked_entities(
+6
+7</div><pre class="code-body" data-copy >people &lt;- get_tracked_entities(
   program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
   org_units = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
   org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
   fields = c(<span class="tok-str">&quot;trackedEntity&quot;</span>, <span class="tok-str">&quot;orgUnit&quot;</span>, <span class="tok-str">&quot;attributes&quot;</span>)
-)</pre></div></div><p><code>DESCENDANTS</code> means this place and everything under it. Without <code>attributes</code> in <code>fields</code>, you get the people but not what's recorded about them.</p>
+)
+people</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 270 × 3
+  trackedEntity orgUnit     attributes
+  &lt;chr&gt;         &lt;chr&gt;       &lt;list&gt;    
+1 qkU5JI6SQcd   NRcrkSgDX5G &lt;list [3]&gt;
+2 ytRUQrTYLFz   QoGeggHGC30 &lt;list [3]&gt;
+3 xIOlpNNRcNY   o0Q54FVyIzn &lt;list [3]&gt;
+4 MNUPROje7ZP   wQUe9Hl9pDP &lt;list [3]&gt;
+5 rlTI0qJF8fl   mNaSC8nPj12 &lt;list [3]&gt;
+# ℹ 265 more rows</pre></div><p><code>DESCENDANTS</code> means this place and everything under it. Without <code>attributes</code> in <code>fields</code>, you get the people but not what's recorded about them.</p>
 </li><li class="step"><h3 id="unpack-whats-recorded"><a class="anchor" href="#unpack-whats-recorded" aria-hidden="true">#</a>Unpack what's recorded</h3>
 <p><code>attributes</code> holds a small list for each person. This makes a row for each thing recorded:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >people |&gt;
+4</div><pre class="code-body" data-copy >recorded &lt;- people |&gt;
   dplyr::select(trackedEntity, attributes) |&gt;
   tidyr::unnest_longer(attributes) |&gt;
-  tidyr::unnest_wider(attributes, names_sep = <span class="tok-str">&quot;_&quot;</span>)</pre></div></div></li></ol><h2 id="choose-the-places"><a class="anchor" href="#choose-the-places" aria-hidden="true">#</a>Choose the places</h2>
+  tidyr::unnest_wider(attributes, names_sep = <span class="tok-str">&quot;_&quot;</span>)</pre></div></div><p>The answers are in <code>attributes_value</code>. They're about people, so this page only counts them:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >dplyr::count(recorded, attributes_displayName)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 3 × 2
+  attributes_displayName        n
+  &lt;chr&gt;                     &lt;int&gt;
+1 AH_EBS - Coordinates        270
+2 AH_EBS - Name of Farmer     270
+3 AH_EBS - Observation date   270</pre></div></li></ol><h2 id="choose-the-places"><a class="anchor" href="#choose-the-places" aria-hidden="true">#</a>Choose the places</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -224,7 +246,15 @@
   org_units = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
   org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
   mTYYajEhlPY %.tsw% <span class="tok-str">&quot;Jo&quot;</span>
-)</pre></div></div><p>The ways to match are:</p>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 14 × 6
+  trackedEntity trackedEntityType createdAt           updatedAt orgUnit inactive
+  &lt;chr&gt;         &lt;chr&gt;             &lt;chr&gt;               &lt;chr&gt;     &lt;chr&gt;   &lt;lgl&gt;   
+1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… NRcrkS… FALSE   
+2 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… mNaSC8… FALSE   
+3 ow3NYeivTmA   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… TrLWwZ… FALSE   
+4 nVFxmlsEe2C   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… ffPkUZ… FALSE   
+5 HFvCo7hLJ8v   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… ZRmoIn… FALSE   
+# ℹ 9 more rows</pre></div><p>The ways to match are:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -272,20 +302,42 @@
 4
 5
 6
-7</div><pre class="code-body" data-copy >visits &lt;- get_events(
+7
+8</div><pre class="code-body" data-copy >visits &lt;- get_events(
   program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
   org_unit = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
   org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
-  occurred_after = <span class="tok-str">&quot;2024-01-01&quot;</span>,
-  occurred_before = <span class="tok-str">&quot;2024-06-30&quot;</span>
-)</pre></div></div><p>What was recorded at each visit is in <code>dataValues</code>. Unpack it the same way:</p>
+  occurred_after = <span class="tok-str">&quot;2026-01-01&quot;</span>,
+  occurred_before = <span class="tok-str">&quot;2026-06-30&quot;</span>
+)
+visits</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 196 × 8
+  event    status program programStage orgUnit occurredAt scheduledAt dataValues
+  &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;   &lt;chr&gt;        &lt;chr&gt;   &lt;chr&gt;      &lt;chr&gt;       &lt;list&gt;    
+1 xvCo6cX… COMPL… PREnRH… Lp3XW1E8MzH  vTJs4r… 2026-05-1… 2027-06-06… &lt;list&gt;    
+2 w4udXXm… COMPL… PREnRH… Lp3XW1E8MzH  hfVWi2… 2026-06-0… 2027-06-06… &lt;list&gt;    
+3 viu095e… COMPL… PREnRH… mj1stImcUCi  NRcrkS… 2026-05-2… 2027-06-06… &lt;list [2]&gt;
+4 uBJLb8Y… COMPL… PREnRH… AIMTIOnbpFH  aJOpUu… 2026-03-2… 2027-06-06… &lt;list [8]&gt;
+5 sqnEaDj… COMPL… PREnRH… AIMTIOnbpFH  QoGegg… 2026-03-3… 2027-06-06… &lt;list [8]&gt;
+# ℹ 191 more rows</pre></div><p>What was recorded at each visit is in <code>dataValues</code>. Unpack it the same way:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >visits |&gt;
+4
+5
+6</div><pre class="code-body" data-copy >answers &lt;- visits |&gt;
   dplyr::select(event, occurredAt, dataValues) |&gt;
   tidyr::unnest_longer(dataValues) |&gt;
-  tidyr::unnest_wider(dataValues, names_sep = <span class="tok-str">&quot;_&quot;</span>)</pre></div></div><h2 id="get-when-they-joined"><a class="anchor" href="#get-when-they-joined" aria-hidden="true">#</a>Get when they joined</h2>
+  tidyr::unnest_wider(dataValues, names_sep = <span class="tok-str">&quot;_&quot;</span>)
+
+dplyr::count(answers, dataValues_dataElement)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 34 × 2
+  dataValues_dataElement     n
+  &lt;chr&gt;                  &lt;int&gt;
+1 CYkkhONdY2Z               47
+2 Cx8LaU8Ovsd               57
+3 DGbRaEYPnG8               57
+4 EHBxkxsYTWb               57
+5 G1XBz9Yi0O6               47
+# ℹ 29 more rows</pre></div><h2 id="get-when-they-joined"><a class="anchor" href="#get-when-they-joined" aria-hidden="true">#</a>Get when they joined</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
@@ -295,8 +347,16 @@
   program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
   org_units = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
   org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
-  enrolled_after = <span class="tok-str">&quot;2024-01-01&quot;</span>
-)</pre></div></div><h2 id="see-who-is-linked"><a class="anchor" href="#see-who-is-linked" aria-hidden="true">#</a>See who is linked</h2>
+  enrolled_after = <span class="tok-str">&quot;2026-01-01&quot;</span>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 270 × 7
+  enrollment  trackedEntity program     status orgUnit     enrolledAt occurredAt
+  &lt;chr&gt;       &lt;chr&gt;         &lt;chr&gt;       &lt;chr&gt;  &lt;chr&gt;       &lt;chr&gt;      &lt;chr&gt;     
+1 VszQ0IsJ2xP qkU5JI6SQcd   PREnRHSp3be ACTIVE NRcrkSgDX5G 2026-05-1… 2026-06-0…
+2 M8y3vuRdb6G ytRUQrTYLFz   PREnRHSp3be ACTIVE QoGeggHGC30 2026-03-0… 2026-06-0…
+3 PBojRJ4RrlW xIOlpNNRcNY   PREnRHSp3be ACTIVE o0Q54FVyIzn 2026-06-2… 2026-06-0…
+4 mx2PqVG8Thp MNUPROje7ZP   PREnRHSp3be ACTIVE wQUe9Hl9pDP 2026-10-1… 2026-06-0…
+5 km3HmjIcA6P rlTI0qJF8fl   PREnRHSp3be ACTIVE mNaSC8nPj12 2026-05-0… 2026-06-0…
+# ℹ 265 more rows</pre></div><h2 id="see-who-is-linked"><a class="anchor" href="#see-who-is-linked" aria-hidden="true">#</a>See who is linked</h2>
 <p>Give one person, one enrolment or one event:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_relationships(tracked_entity = <span class="tok-str">&quot;qkU5JI6SQcd&quot;</span>)</pre></div></div><h2 id="only-need-a-count"><a class="anchor" href="#only-need-a-count" aria-hidden="true">#</a>Only need a count?</h2>
 <p>Then don't download people at all. Let DHIS2 count:</p>
@@ -310,7 +370,15 @@
   stage = <span class="tok-str">&quot;mj1stImcUCi&quot;</span>,
   pe %.d% <span class="tok-str">&quot;LAST_12_MONTHS&quot;</span>,
   ou %.d% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>
-)</pre></div></div><p>There are four of these:</p>
+)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 11 × 3
+  pe     ou          value
+  &lt;chr&gt;  &lt;chr&gt;       &lt;dbl&gt;
+1 202608 IWp9dQGM0bS    23
+2 202601 IWp9dQGM0bS     3
+3 202603 IWp9dQGM0bS     9
+4 202604 IWp9dQGM0bS     7
+5 202607 IWp9dQGM0bS    19
+# ℹ 6 more rows</pre></div><p>There are four of these:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

@@ -25,7 +25,7 @@ get_event_analytics(
 |---|---|
 | `program` | A program id. Used as a URL path segment, not a query parameter. |
 | `...` | One or more [`analytics_dimension()`](./analytics-dimension.md) parameters (e.g. `ou`/`pe` dimensions via `%.d%`/`%.f%`), and/or other query parameters supported by your DHIS2 instance's Tracker analytics query API. |
-| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. |
+| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. Either way, `ou` is the ID of the place and `ouname` is its name. |
 | `page_size` | Number of records to request per page (default 1000). |
 | `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
 | `verbosity` | Level of HTTP information to print during the call. |

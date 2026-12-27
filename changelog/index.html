@@ -121,10 +121,15 @@
       </div>
           <div class="md guide-body"><h2 id="khisr-development-version"><a class="anchor" href="#khisr-development-version" aria-hidden="true">#</a>khisr (development version)</h2>
 <ul>
-<li><strong>Breaking change</strong>: <a href="/reference/authorization-credentials/khis-cred/"><code>khis_cred()</code></a>'s <code>server</code> argument no longer has a
+<li>
+<p><strong>Breaking change</strong>: <a href="/reference/authorization-credentials/khis-cred/"><code>khis_cred()</code></a>'s <code>server</code> argument no longer has a
 default (nor an implicit fallback to <code>https://hiskenya.org</code>), and its
 deprecated <code>base_url</code> argument has been removed entirely. Provide
-<code>server</code> explicitly, or via <code>config_path</code>.</li>
+<code>server</code> explicitly, or via <code>config_path</code>.</p>
+</li>
+<li>
+<p><code>get_analytics(return_type = &#39;name&#39;)</code> now returns names. It returned IDs.</p>
+</li>
 </ul>
 <h2 id="khisr-108"><a class="anchor" href="#khisr-108" aria-hidden="true">#</a>khisr 1.0.8</h2>
 <ul>

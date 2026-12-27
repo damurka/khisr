@@ -8,6 +8,10 @@ Get patients, the programmes they joined and each of their visits from DHIS2 Tra
 >
 > They can have names, phone numbers and test results. Only take what you need, keep it safe, and never put it on GitHub.
 
+> **The results are from Laos**
+>
+> They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+
 ## How it fits together
 
 ```mermaid
@@ -28,10 +32,20 @@ flowchart LR
 ## Get the people
 
 ### 1. Find the programme
+Search by its name, or by its ID as here:
 
 ``` r
-get_programs(name %.like% "antenatal")
+get_programs(id %.eq% "PREnRHSp3be")
 ```
+
+```output
+# A tibble: 1 × 2
+  name          id         
+  <chr>         <chr>      
+1 Animal Health PREnRHSp3be
+```
+
+In the programme used here, the people are farmers.
 
 ### 2. Say where
 
@@ -42,6 +56,19 @@ people <- get_tracked_entities(
   org_unit_mode = "DESCENDANTS",
   fields = c("trackedEntity", "orgUnit", "attributes")
 )
+people
+```
+
+```output
+# A tibble: 270 × 3
+  trackedEntity orgUnit     attributes
+  <chr>         <chr>       <list>    
+1 qkU5JI6SQcd   NRcrkSgDX5G <list [3]>
+2 ytRUQrTYLFz   QoGeggHGC30 <list [3]>
+3 xIOlpNNRcNY   o0Q54FVyIzn <list [3]>
+4 MNUPROje7ZP   wQUe9Hl9pDP <list [3]>
+5 rlTI0qJF8fl   mNaSC8nPj12 <list [3]>
+# ℹ 265 more rows
 ```
 
 `DESCENDANTS` means this place and everything under it. Without `attributes` in `fields`, you get the people but not what's recorded about them.
@@ -50,10 +77,25 @@ people <- get_tracked_entities(
 `attributes` holds a small list for each person. This makes a row for each thing recorded:
 
 ``` r
-people |>
+recorded <- people |>
   dplyr::select(trackedEntity, attributes) |>
   tidyr::unnest_longer(attributes) |>
   tidyr::unnest_wider(attributes, names_sep = "_")
+```
+
+The answers are in `attributes_value`. They're about people, so this page only counts them:
+
+``` r
+dplyr::count(recorded, attributes_displayName)
+```
+
+```output
+# A tibble: 3 × 2
+  attributes_displayName        n
+  <chr>                     <int>
+1 AH_EBS - Coordinates        270
+2 AH_EBS - Name of Farmer     270
+3 AH_EBS - Observation date   270
 ```
 
 ## Choose the places
@@ -82,6 +124,18 @@ get_tracked_entities(
 )
 ```
 
+```output
+# A tibble: 14 × 6
+  trackedEntity trackedEntityType createdAt           updatedAt orgUnit inactive
+  <chr>         <chr>             <chr>               <chr>     <chr>   <lgl>   
+1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… NRcrkS… FALSE   
+2 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:2… 2024-06-… mNaSC8… FALSE   
+3 ow3NYeivTmA   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… TrLWwZ… FALSE   
+4 nVFxmlsEe2C   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… ffPkUZ… FALSE   
+5 HFvCo7hLJ8v   DnxQe1mgmlp       2024-06-06T10:40:1… 2024-06-… ZRmoIn… FALSE   
+# ℹ 9 more rows
+```
+
 The ways to match are:
 
 | You want | Write |
@@ -107,18 +161,45 @@ visits <- get_events(
   program = "PREnRHSp3be",
   org_unit = "IWp9dQGM0bS",
   org_unit_mode = "DESCENDANTS",
-  occurred_after = "2024-01-01",
-  occurred_before = "2024-06-30"
+  occurred_after = "2026-01-01",
+  occurred_before = "2026-06-30"
 )
+visits
+```
+
+```output
+# A tibble: 196 × 8
+  event    status program programStage orgUnit occurredAt scheduledAt dataValues
+  <chr>    <chr>  <chr>   <chr>        <chr>   <chr>      <chr>       <list>    
+1 xvCo6cX… COMPL… PREnRH… Lp3XW1E8MzH  vTJs4r… 2026-05-1… 2027-06-06… <list>    
+2 w4udXXm… COMPL… PREnRH… Lp3XW1E8MzH  hfVWi2… 2026-06-0… 2027-06-06… <list>    
+3 viu095e… COMPL… PREnRH… mj1stImcUCi  NRcrkS… 2026-05-2… 2027-06-06… <list [2]>
+4 uBJLb8Y… COMPL… PREnRH… AIMTIOnbpFH  aJOpUu… 2026-03-2… 2027-06-06… <list [8]>
+5 sqnEaDj… COMPL… PREnRH… AIMTIOnbpFH  QoGegg… 2026-03-3… 2027-06-06… <list [8]>
+# ℹ 191 more rows
 ```
 
 What was recorded at each visit is in `dataValues`. Unpack it the same way:
 
 ``` r
-visits |>
+answers <- visits |>
   dplyr::select(event, occurredAt, dataValues) |>
   tidyr::unnest_longer(dataValues) |>
   tidyr::unnest_wider(dataValues, names_sep = "_")
+
+dplyr::count(answers, dataValues_dataElement)
+```
+
+```output
+# A tibble: 34 × 2
+  dataValues_dataElement     n
+  <chr>                  <int>
+1 CYkkhONdY2Z               47
+2 Cx8LaU8Ovsd               57
+3 DGbRaEYPnG8               57
+4 EHBxkxsYTWb               57
+5 G1XBz9Yi0O6               47
+# ℹ 29 more rows
 ```
 
 ## Get when they joined
@@ -128,8 +209,20 @@ get_enrollments(
   program = "PREnRHSp3be",
   org_units = "IWp9dQGM0bS",
   org_unit_mode = "DESCENDANTS",
-  enrolled_after = "2024-01-01"
+  enrolled_after = "2026-01-01"
 )
+```
+
+```output
+# A tibble: 270 × 7
+  enrollment  trackedEntity program     status orgUnit     enrolledAt occurredAt
+  <chr>       <chr>         <chr>       <chr>  <chr>       <chr>      <chr>     
+1 VszQ0IsJ2xP qkU5JI6SQcd   PREnRHSp3be ACTIVE NRcrkSgDX5G 2026-05-1… 2026-06-0…
+2 M8y3vuRdb6G ytRUQrTYLFz   PREnRHSp3be ACTIVE QoGeggHGC30 2026-03-0… 2026-06-0…
+3 PBojRJ4RrlW xIOlpNNRcNY   PREnRHSp3be ACTIVE o0Q54FVyIzn 2026-06-2… 2026-06-0…
+4 mx2PqVG8Thp MNUPROje7ZP   PREnRHSp3be ACTIVE wQUe9Hl9pDP 2026-10-1… 2026-06-0…
+5 km3HmjIcA6P rlTI0qJF8fl   PREnRHSp3be ACTIVE mNaSC8nPj12 2026-05-0… 2026-06-0…
+# ℹ 265 more rows
 ```
 
 ## See who is linked
@@ -151,6 +244,18 @@ get_event_analytics_aggregate(
   pe %.d% "LAST_12_MONTHS",
   ou %.d% "USER_ORGUNIT"
 )
+```
+
+```output
+# A tibble: 11 × 3
+  pe     ou          value
+  <chr>  <chr>       <dbl>
+1 202608 IWp9dQGM0bS    23
+2 202601 IWp9dQGM0bS     3
+3 202603 IWp9dQGM0bS     9
+4 202604 IWp9dQGM0bS     7
+5 202607 IWp9dQGM0bS    19
+# ℹ 6 more rows
 ```
 
 There are four of these:
