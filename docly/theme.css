@@ -1,0 +1,27 @@
+/* khisr: the logo's cream and blue, with a serif for its headings.
+   What, when and where have a colour each, the same in the banner and below it. */
+:root {
+  --accent: #23689f; --bg: #fffdfa; --text: #1c2b3a; --band: #fff7ec; --border: #ece0d0;
+  --what: #23689f; --when: #a8480a; --where: #2f6f3e;
+  --display: "Sitka Heading", "Iowan Old Style", Charter, Georgia, serif;
+  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 700; --brand-size: 19px;
+  --hero-bg: radial-gradient(circle at 85% 20%, #ffe9cc, transparent 55%), #fff3e2; --hero-text: #1c2b3a; --hero-link: #1c2b3a;
+  --hero-button: #23689f; --hero-button-text: #fff; --hero-size: clamp(38px, 4.4vw, 56px);
+}
+:root[data-theme="dark"] {
+  --accent: #7ab8ea; --bg: #131a22; --text: #f1ece4; --band: #18212b; --border: #2b3947;
+  --what: #7ab8ea; --when: #f3a567; --where: #86cf98;
+  --hero-bg: radial-gradient(circle at 85% 20%, #22364a, transparent 55%), #17222e; --hero-text: #fff7ec; --hero-link: #fff7ec;
+  --hero-button: #7ab8ea; --hero-button-text: #0d1720;
+}
+.brand img { height: 32px; }
+
+/* the picture in the banner has a card of its own */
+.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+
+/* what, when and where */
+.full-page .facts strong { font-size: 24px; }
+.full-page .fact { border-top-width: 4px; }
+.full-page .fact:nth-child(1) { border-color: var(--what); } .full-page .fact:nth-child(1) strong { color: var(--what); }
+.full-page .fact:nth-child(2) { border-color: var(--when); } .full-page .fact:nth-child(2) strong { color: var(--when); }
+.full-page .fact:nth-child(3) { border-color: var(--where); } .full-page .fact:nth-child(3) strong { color: var(--where); }

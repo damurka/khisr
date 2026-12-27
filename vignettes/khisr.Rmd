@@ -1,8 +1,8 @@
 ---
-title: "Getting Started"
+title: "Get started"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting Started}
+  %\VignetteIndexEntry{Get started}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -32,247 +32,91 @@ khisr:::khis_cred_docs()
 library(khisr)
 ```
 
-The `khisr` R package simplifies interaction with the District Health Information System 2 (DHIS2) platform. Designed for researchers and public health professionals, `khisr` streamlines data retrieval and analysis, saving you valuable time compared to manual methods.
+khisr gets data from any DHIS2 server into R. You need an account on the server.
 
-## Authentication
+## 1. Sign in
 
-`khisr` prioritizes security by operating in authenticated mode by default. This ensures you interact with DHIS2 as a recognized user. To begin exploring DHIS2 data, you'll need to establish your credentials.
+Put your details in a file, so they stay out of your code:
 
-### Setting Your Credentials:
+```{json}
+{
+  "credentials": {
+    "username": "your-username",
+    "password": "your-password",
+    "server": "https://dhis2.example.org"
+  }
+}
+```
 
-1. **Obtain Credentials**: Secure your DHIS2 username and password through appropriate channels within the DHIS2 organization.
-
-2. **Store Credentials Securely**: `khisr` offers a convenient way to store your credentials within your R environment. Refer to the comprehensive guide, [Set Your Credentials](https://khisr.damurka.com/articles/set-your-credentials.html), for detailed instructions on setting and managing credentials effectively.
+Then tell khisr where the file is:
 
 ```{r, eval = FALSE}
-# Set the credentials using username and password
-khis_cred(username = 'your-dhis2-username', password = 'your-dhis2-password', server = 'https://<your dhis2 instance>')
-
-# Set the credentials using a Personal Access Token (DHIS2's recommended
-# method for scripts and integrations) instead of username/password
-khis_cred(token = 'your-dhis2-token', server = 'https://<your dhis2 instance>')
-
-# Set credentials using configuration path
-khis_cred(config_path = 'path/to/secret.json')
-```
-**Note**: Replace placeholders like '*your-dhis2-username*' and '*path/to/your/secret.json*' with your actual credentials and file path.
-
-## Metadata
-
-DHIS2 utilizes metadata to define the structure and meaning of its data. Explore the [data dimensions](https://khisr.damurka.com/articles/data-dimensions.html) resource for a deeper understanding.
-
-### Metadata helpers in khisr
-
-`khisr` provides a set of high-level functions — one per DHIS2 metadata
-type (`get_organisation_units()`, `get_data_elements()`, `get_programs()`,
-and around 25 others) — that all share the same interface and can be
-filtered the same way. See [`?metadata-helpers`](https://khisr.damurka.com/reference/metadata-helpers.html)
-for the full list, and your R IDE's auto-complete for faster typing.
-
-### Metadata object filter
-
-`khisr` filters retrieved metadata using DHIS2's **property:operator:value**
-pattern, exposed through [`metadata_filter()`](https://khisr.damurka.com/reference/metadata-filter.html)
-and a matching set of infix operators (`%.eq%`, `%.like%`, `%.in%`, and
-about 20 more — see `?metadata_filter` for the complete list with
-descriptions).
-
-### Working with metadata filters
-
-Basic usage of the metadata filter
-
-```{r, eval = can_decrypt}
-# Retrieve organisation units by province (level 2)
-province <- get_organisation_units(level %.eq% '2')
-province
-
-# Retrieve province by name (Vientiane Capital)
-province <- get_organisation_units(level %.eq% '2',
-                                   name %.like% 'vientiane capital')
-province
-
-data_element_id <- c('lYsfXxCw6Qi', 'GxlrIgMyEf4')
-
-# Retrieve data elements by ID using operator in
-data_elements <- get_data_elements(id %.in% data_element_id)
-data_elements
-
-# Retrieve data elements by filtering using dataElementGroups
-data_elements <- get_data_elements(dataElementGroups.name %.like% 'malaria')
-data_elements
+library(khisr)
+khis_cred(config_path = "path/to/secret.json")
 ```
 
-## Data analytics
+You can use a token in place of a password. The help page of `khis_cred()` shows how.
 
-The analytics resource in DHIS2 empowers you to access and analyze aggregated data
-across various dimensions. To effectively leverage this resource, let's explore the
-key functions and parameters involved:
+## 2. Find what you need
 
-### Key Functions
+DHIS2 gives everything an ID. Search by name to find it:
 
-- `get_analytics()`: Retrieves aggregated data based on specified dimensions and
-  filters.
-- `get_data_value_sets()`: Retrieves the individually entered raw data values
-  behind the aggregates — useful for data-quality auditing.
-- `analytics_dimension()`: Constructs dimensions for queries, ensuring accurate
-  data retrieval.
-- `%.d%` (infix operator): Convenient shorthand for creating dimension filters.
-- `%.f%` (infix operator): Convenient shorthand for creating filter dimensions.
-- `get_event_analytics_aggregate()`/`get_enrollment_analytics_aggregate()`:
-  pivot-table style totals over Tracker data — see [Tracker
-  Data](https://khisr.damurka.com/articles/tracker.html).
+```{r}
+get_data_elements(name %.like% "malaria")
+```
 
-### Dimension (dx)
+Places work the same way. In Kenya, level 2 is the counties. Here it's the provinces:
 
-The `dimension` query parameter defines which dimensions should be included in the
-analytics query. Any number of dimensions can be specified. The dimension parameter
-should be repeated for each dimension to include in the query response. The query
-response can potentially contain aggregated values for all combinations of the
-specified dimension items. The fixed dimensions are the **data element** _(dx)_
-**period (time)** _(pe)_ and **organisation unit**  _(ou)_ dimension. You can 
-dynamically add dimensions through categories, data element group sets and 
-organisation unit group sets.
+```{r}
+provinces <- get_organisation_units(level %.eq% 2)
+provinces
+```
 
-| Dimension ID | Dimensions                                                                                                                                     |
-|:-------------|:------------------------------------------------------------------------------------------------------------------------------------------------|
-| `dx`         | Data elements, indicators, data set reporting rate metrics, data element operands, program indicators, program data elements, program attributes, validation rules |
-| `pe`         | ISO periods and relative periods (see [Date and Period Format](https://khisr.damurka.com/articles/date-format.html))                            |
-| `ou`         | Organisation unit hierarchy: organisation unit identifiers, or keywords `USER_ORGUNIT`, `USER_ORGUNIT_CHILDREN`, `USER_ORGUNIT_GRANDCHILDREN`, `LEVEL-<level>`, and `OU_GROUP-<group-id>` |
-| `co`         | Category option combo identifiers (use `all` to get all items)                                                                                   |
-| `ao`         | Attribute option combo identifiers (use `all` to get all items)                                                                                   |
+Other ways to match are `%.eq%` for exactly this, `%.in%` for one from a list, and `%.^like%` for the start of a name.
 
+## 3. Ask a question
 
-### Filter (filter)
+A question says what, when and where:
 
-The `filter` parameter defines which dimensions should be used as filters for the
-data retrieved in the analytics query. Any number of filters can be specified. The
-filter parameter should be repeated for each filter to use in the query. A filter
-differs from a dimension in that the filter dimensions will not be part of the
-query response content, and that the aggregated values in the response will be
-collapsed on the filter dimensions. In other words, the data in the response will
-be aggregated on the filter dimensions, but the filters will not be included as
-dimensions in the actual response.
-
-### Constructing Queries
-
-- **Specify Dimensions:** Use the dimensions parameter to define the dimensions 
-  you want to include in the query response. Leverage the infix operators %.d% for 
-  concise and readable code.
-
-```{r, eval = can_decrypt}
-# To include a list dimensions for data elements id, dataset ids
-dx %.d% c('dimension-id-1', 'dimension-id-2')
-
-pe %.d% 'LAST_YEAR'
-
-ou %.d% 'USER_ORGUNIT'
-
-# showing in the analytics
+```{r}
 get_analytics(
-    dx %.d% c('lYsfXxCw6Qi', 'vTRrNdOOT9g', 'GxlrIgMyEf4'),
-    pe %.d% 'LAST_YEAR',
-    ou %.d% c('W6sNfkJcXGC')
+  dx %.d% c("lYsfXxCw6Qi", "GxlrIgMyEf4"),
+  pe %.d% "LAST_YEAR",
+  ou %.d% provinces$id
 )
+```
 
-# Using the startDate and endDate with organisation unit keyword 'USER_ORGUNIT'
+The three parts are:
+
+| Part | Means | Examples |
+|:-----|:------|:---------|
+| `dx` | What | The ID of a data element or an indicator |
+| `pe` | When | `"202401"`, `"2024"`, `"LAST_12_MONTHS"` |
+| `ou` | Where | The ID of a place, `"LEVEL-2"`, `"USER_ORGUNIT"` |
+
+## 4. Choose your columns
+
+After `%.d%`, a part gets a column. After `%.f%`, it only says which data you want. This gives one total for each data element:
+
+```{r}
 get_analytics(
-    dx %.d% c('lYsfXxCw6Qi', 'vTRrNdOOT9g', 'GxlrIgMyEf4'),
-    ou %.d% 'USER_ORGUNIT',
-    pe %.d% 'all',
-    startDate = '2023-07-01',
-    endDate = '2023-12-31'
+  dx %.d% c("lYsfXxCw6Qi", "GxlrIgMyEf4"),
+  pe %.f% "LAST_YEAR",
+  ou %.f% provinces$id
 )
 ```
 
-- **Apply Filters:** Use the filters parameter to specify dimensions for filtering
-  data without including them in the response.
-  
-```{r, eval = can_decrypt}
-# Filter by period
-pe %.f% 'LAST_YEAR'
+To get names in place of IDs, add `return_type = "name"`.
 
-# Filter by organisation unit
-ou %.f% 'USER_ORGUNIT'
+## What else is there?
 
-# showing in the analytics. filter by organisation unit with id 'W6sNfkJcXGC'
-# and period 'LAST_YEAR'
-get_analytics(
-    dx %.d% c('lYsfXxCw6Qi', 'vTRrNdOOT9g', 'GxlrIgMyEf4'),
-    pe %.f% 'LAST_YEAR',
-    ou %.f% 'W6sNfkJcXGC'
-)
-```
+| You want | Use |
+|:---------|:----|
+| A table with the names of places and months | `get_analytics_by_level()` |
+| Which clinics have reported | `get_data_sets_by_level()` |
+| Values as they were typed in | `get_data_value_sets()` |
+| Values that look wrong | `get_analytics_outliers()` |
+| People and their visits | `get_tracked_entities()`, `get_events()` |
+| Boundaries for a map | `get_geo_features()` |
 
-### Data quality
-
-Alongside the aggregated values themselves, DHIS2 exposes a few endpoints for
-checking the *quality* of reported data:
-
-| khisr function                             | Retrieves                                              |
-|:--------------------------------------------|:--------------------------------------------------------|
-| `get_complete_data_set_registrations()`     | Raw completeness records — who marked a data set complete, and when. |
-| `get_analytics_outliers()`                  | Data values flagged as statistical outliers.           |
-| `get_validation_results()`                  | Violated validation rules for an org unit/period range. |
-| `get_data_value_audits()`                   | Change history for a data value.                       |
-
-```{r, eval = can_decrypt}
-# Completeness registrations for a data set at a province and everything
-# below it, for a single period
-get_complete_data_set_registrations(
-    data_sets = 'VEM58nY22sO',
-    org_units = 'W6sNfkJcXGC',
-    children = TRUE,
-    periods = '202301'
-)
-```
-
-`get_analytics_outliers()` and `get_validation_results()` require the
-authenticated user to have the corresponding DHIS2 authority (outlier
-detection or validation analysis); without it, DHIS2 returns an
-authorisation error rather than empty results.
-
-## Tracker data
-
-Alongside aggregate analytics, DHIS2 also stores case-based, person-level data
-through its Tracker API. `khisr` provides `get_tracked_entities()`,
-`get_enrollments()`, and `get_events()` for reading it, plus
-`tracked_entity_filter()` for filtering tracked entities by attribute value. See
-[Tracker Data](https://khisr.damurka.com/articles/tracker.html) for a full guide.
-
-```{r, eval = can_decrypt}
-# Tracked entities enrolled in a program, at an org unit and everything below it
-get_tracked_entities(
-    program = 'PREnRHSp3be',
-    org_units = 'IWp9dQGM0bS',
-    org_unit_mode = 'DESCENDANTS'
-)
-```
-
-## System & utilities
-
-A handful of functions cover the DHIS2 instance itself, rather than its
-health data:
-
-| khisr function                  | Retrieves                                                        |
-|:----------------------------------|:-------------------------------------------------------------------|
-| `get_system_info()`               | DHIS2 version, build, and server info.                           |
-| `get_geo_features()`              | Organisation unit coordinates/boundaries, for mapping.           |
-| `get_sql_views()`/`get_sql_view_data()` | Predefined SQL views, and their data.                        |
-| `get_data_store_namespaces()`/`get_data_store_keys()`/`get_data_store_value()` | The system or user key/value data store. |
-| `get_file_resources()`            | Metadata (not contents) of files stored in the instance.          |
-
-```{r, eval = can_decrypt}
-get_system_info()$version
-
-# Coordinates/boundaries for every province (level 2)
-get_geo_features(org_units = 'LEVEL-2')
-
-# Reading the key/value data store
-namespaces <- get_data_store_namespaces()
-namespaces
-get_data_store_keys(namespaces[1])
-```
-
-`get_sql_view_data()` requires the authenticated user to be authorised to
-read the specific SQL view; DHIS2 returns an error rather than empty
-results if not.
+There's a guide for each of these at <https://khisr.damurka.com>.

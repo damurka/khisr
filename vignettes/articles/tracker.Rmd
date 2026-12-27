@@ -1,247 +1,173 @@
 ---
-title: "Tracker Data"
+title: Get data about people
+description: Get patients, the programmes they joined and each of their visits from DHIS2 Tracker, and unpack them into ordinary tables.
 ---
 
 ```{r, include = FALSE}
-can_decrypt <- httr2::secret_has_key('KHIS_KEY')
-
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  error = TRUE,
-  purl = can_decrypt,
-  eval = can_decrypt
-)
-options(tibble.print_min = 5L, tibble.print_max = 5L)
-```
-
-```{r, eval = !can_decrypt, echo = FALSE, comment = NA}
-message("No token available. Code chunks will not be evaluated.")
-```
-
-```{r, eval = can_decrypt, include = FALSE}
-khisr:::khis_cred_docs()
-```
-
-```{r, include = FALSE}
 library(khisr)
+knitr::opts_chunk$set(eval = FALSE)
 ```
 
-# Overview
+`get_analytics()` gives totals. DHIS2 Tracker keeps a record for each person, and these functions read it.
 
-Alongside the [aggregate data](https://khisr.damurka.com/articles/data-dimensions.html)
-covered by `get_analytics()`, DHIS2's **Tracker** stores case-based, person-level
-data — the kind of record you'd use for individual patients or clients rather than
-facility-level totals. `khisr` provides functions for reading it:
+:::danger These are patients' records
+They can have names, phone numbers and test results. Only take what you need, keep it safe, and never put it on GitHub.
+:::
 
-| khisr function            | DHIS2 API Endpoint          | Retrieves                          |
-|:---------------------------|:----------------------------|:------------------------------------|
-| `get_tracked_entities()`   | `tracker/trackedEntities`   | The people/subjects being tracked  |
-| `get_enrollments()`        | `tracker/enrollments`       | Their enrollment in a program      |
-| `get_events()`             | `tracker/events`            | What happened at each program stage visit |
-| `get_relationships()`      | `tracker/relationships`     | Links between two tracker objects (e.g. an index case and a contact) |
-| `get_event_analytics()`    | `analytics/events/query`    | Aggregated/dimensional analytics over events |
-| `get_enrollment_analytics()` | `analytics/enrollments/query` | Aggregated/dimensional analytics over enrollments |
+## How it fits together
 
-These map onto five core Tracker concepts:
-
-| Concept            | Description                                                                                     |
-|:--------------------|:--------------------------------------------------------------------------------------------------|
-| **Tracked Entity**  | The subject being followed over time (e.g. a patient or client). Identified by a `trackedEntityType` such as "Person". |
-| **Program**         | The case-based program a tracked entity is enrolled in (e.g. a child health programme).          |
-| **Enrollment**      | A tracked entity's participation in a specific program, with its own enrollment and incident dates. |
-| **Event**           | A single visit/data-collection point within an enrollment, tied to one `programStage` (e.g. a birth visit) and carrying `dataValues`. |
-| **Relationship**    | A typed link between two tracker objects, e.g. a TB index case and a household contact.          |
-
-All of these functions are `r lifecycle::badge("experimental")` and, except for
-the two analytics-query functions, share the same scoping, pagination, and
-error-handling behaviour.
-
-Every query below needs real program, program stage, and org unit ids, which
-are metadata rather than data — look them up with the matching
-[metadata helpers][metadata-helpers]:
-
-```{r}
-get_programs()
-get_program_stages()
-get_tracked_entity_types()
-get_tracked_entity_attributes()
+```mermaid
+flowchart LR
+  A[Person<br>tracked entity] --> B[Joins a programme<br>enrolment]
+  B --> C[First visit<br>event]
+  B --> D[Next visit<br>event]
+  A -.- E[Mother, or a contact<br>relationship]
 ```
 
-# Scoping a query
+| You want | Use |
+|---|---|
+| The people | `get_tracked_entities()` |
+| When each one joined | `get_enrollments()` |
+| Their visits, and what was recorded | `get_events()` |
+| Who is linked to whom | `get_relationships()` |
 
-Every Tracker query must be scoped — DHIS2 rejects an unscoped request. Scope by
-`program`, and/or by an org unit together with `org_unit_mode`, which controls
-how the org unit is interpreted. `get_tracked_entities()` and
-`get_enrollments()` take `org_units` — one or more org unit ids — while
-`get_events()` takes a single `org_unit` — confirmed live against a DHIS2
-instance that the Tracker API's `events` endpoint only accepts one org unit,
-unlike the other two:
+## Get the people
 
-| `org_unit_mode` | Meaning                                                          |
-|:------------------|:--------------------------------------------------------------------|
-| `SELECTED`         | Only the given org unit(s) (DHIS2's default when one is set)        |
-| `CHILDREN`         | The given org unit(s) and their immediate children                  |
-| `DESCENDANTS`      | The given org unit(s) and all units below them in the hierarchy     |
-| `ACCESSIBLE`       | Everything the authenticated user has access to (default when no org unit is given) |
-| `CAPTURE`          | Everything the authenticated user can capture data into             |
-| `ALL`              | Every org unit in the instance (typically requires elevated authority) |
+:::steps
+### Find the programme
 
 ```{r}
-# All tracked entities enrolled in a program, at an org unit and everything below it
+get_programs(name %.like% "antenatal")
+```
+
+### Say where
+
+```{r}
+people <- get_tracked_entities(
+  program = "PREnRHSp3be",
+  org_units = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  fields = c("trackedEntity", "orgUnit", "attributes")
+)
+```
+
+`DESCENDANTS` means this place and everything under it. Without `attributes` in `fields`, you get the people but not what's recorded about them.
+
+### Unpack what's recorded
+`attributes` holds a small list for each person. This makes a row for each thing recorded:
+
+```{r}
+people |>
+  dplyr::select(trackedEntity, attributes) |>
+  tidyr::unnest_longer(attributes) |>
+  tidyr::unnest_wider(attributes, names_sep = "_")
+```
+:::
+
+## Choose the places
+
+| `org_unit_mode` | Which places |
+|---|---|
+| `SELECTED` | Only the one you name |
+| `CHILDREN` | That one, and those just under it |
+| `DESCENDANTS` | That one, and everything under it |
+| `ACCESSIBLE` | Everything you can see |
+| `CAPTURE` | Everywhere you can enter data |
+| `ALL` | The whole server, if you're allowed |
+
+`get_events()` takes one place, in `org_unit`. The others take several, in `org_units`.
+
+## Find some of the people
+
+Put the ID of what's recorded on the left. These have a `t` in them, for tracker:
+
+```{r}
 get_tracked_entities(
-    program = 'PREnRHSp3be',
-    org_units = 'IWp9dQGM0bS',
-    org_unit_mode = 'DESCENDANTS'
+  program = "PREnRHSp3be",
+  org_units = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  mTYYajEhlPY %.tsw% "Jo"
 )
 ```
 
-# Retrieving tracked entities
+The ways to match are:
 
-`get_tracked_entities()` returns one row per tracked entity. Repeating structures
-such as `attributes` and `enrollments` come back as list-columns — use
-[tidyr::unnest_wider()] or [tidyr::unnest_longer()] to flatten the parts you need.
+| You want | Write |
+|---|---|
+| Exactly this, or not this | `%.teq%`, `%.tne%` |
+| The start, or the end | `%.tsw%`, `%.tew%` |
+| Anywhere | `%.tlike%` |
+| One from a list | `%.tin%` |
+| More than, or at least | `%.tgt%`, `%.tge%` |
+| Less than, or at most | `%.tlt%`, `%.tle%` |
+| Has nothing in it | `tracked_entity_filter("mTYYajEhlPY", "null", NULL)` |
+
+:::warning Not the same as %.like%
+`%.like%` and `%.eq%` are for [names and IDs](find-names-and-ids.Rmd). Here you need the ones with a `t`.
+:::
+
+To find the IDs, use `get_tracked_entity_attributes()`.
+
+## Get their visits
 
 ```{r}
-entities <- get_tracked_entities(
-    program = 'PREnRHSp3be',
-    org_units = 'IWp9dQGM0bS',
-    org_unit_mode = 'DESCENDANTS',
-    fields = c('trackedEntity', 'orgUnit', 'attributes')
+visits <- get_events(
+  program = "PREnRHSp3be",
+  org_unit = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  occurred_after = "2024-01-01",
+  occurred_before = "2024-06-30"
 )
-entities
 ```
 
-## Filtering by attribute value
-
-`get_tracked_entities()` also accepts one or more [tracked_entity_filter()]
-attribute filters, or their infix-operator shorthand. This is a separate,
-smaller operator set from [metadata_filter()] — it applies only to the
-`trackedEntities` endpoint, and the `in` operator joins values with semicolons
-rather than a comma-separated bracket list. **`metadata_filter()`'s operators
-(`%.eq%`, `%.in%`, etc.) are not interchangeable with these** — passing one to
-`get_tracked_entities()` raises an error rather than sending malformed filter
-syntax to the server.
-
-| Operator | Infix operator | Meaning                     |
-|:----------|:-----------------|:------------------------------|
-| `eq`      | `%.teq%`          | Equality                     |
-| `ne`      | `%.tne%`          | Inequality                   |
-| `ge`      | `%.tge%`          | Greater than or equal        |
-| `gt`      | `%.tgt%`          | Greater than                 |
-| `le`      | `%.tle%`          | Less than or equal           |
-| `lt`      | `%.tlt%`          | Less than                    |
-| `like`    | `%.tlike%`        | Match anywhere               |
-| `sw`      | `%.tsw%`          | Starts with                  |
-| `ew`      | `%.tew%`          | Ends with                    |
-| `in`      | `%.tin%`          | Match one or more values     |
-| `null`    | *(none — pass `NULL` to `tracked_entity_filter()`)* | Attribute has no value |
-| `!null`   | *(none — pass `NULL` to `tracked_entity_filter()`)* | Attribute has a value |
+What was recorded at each visit is in `dataValues`. Unpack it the same way:
 
 ```{r}
-# Tracked entities whose attribute mTYYajEhlPY starts with "Ann"
-get_tracked_entities(
-    program = 'PREnRHSp3be',
-    org_units = 'IWp9dQGM0bS',
-    org_unit_mode = 'DESCENDANTS',
-    tracked_entity_filter('mTYYajEhlPY', 'sw', 'John')
-)
-
-# Equivalent, using the infix operator
-get_tracked_entities(
-    program = 'PREnRHSp3be',
-    org_units = 'IWp9dQGM0bS',
-    org_unit_mode = 'DESCENDANTS',
-    mTYYajEhlPY %.tsw% 'John'
-)
+visits |>
+  dplyr::select(event, occurredAt, dataValues) |>
+  tidyr::unnest_longer(dataValues) |>
+  tidyr::unnest_wider(dataValues, names_sep = "_")
 ```
 
-# Retrieving events
-
-`get_events()` returns one row per event, with the data collected at that visit
-in a `dataValues` list-column.
-
-```{r}
-get_events(
-    program = 'PREnRHSp3be',
-    org_unit = 'NRcrkSgDX5G',
-    org_unit_mode = 'DESCENDANTS'
-)
-```
-
-DHIS2's Tracker API does not currently document a way to filter events by data
-element value the way `trackedEntities` supports attribute filtering, so
-`get_events()` has no `filter` argument. If your instance supports this via an
-undocumented parameter, pass it through `...`; otherwise retrieve the broader
-event set and filter client-side after unnesting `dataValues`.
-
-# Retrieving enrollments
-
-`get_enrollments()` returns one row per enrollment, useful for questions about
-who is enrolled and when, independent of any particular visit.
+## Get when they joined
 
 ```{r}
 get_enrollments(
-    program = 'PREnRHSp3be',
-    org_units = 'IWp9dQGM0bS',
-    org_unit_mode = 'DESCENDANTS'
+  program = "PREnRHSp3be",
+  org_units = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  enrolled_after = "2024-01-01"
 )
 ```
 
-# Retrieving relationships
+## See who is linked
 
-`get_relationships()` returns links between two tracker objects — for
-example a TB index case and a household contact. It's scoped differently
-from the other three functions: provide exactly one of `tracked_entity`,
-`enrollment`, or `event` to retrieve that object's relationships.
+Give one person, one enrolment or one event:
 
 ```{r}
-get_relationships(tracked_entity = 'qkU5JI6SQcd')
+get_relationships(tracked_entity = "qkU5JI6SQcd")
 ```
 
-# Aggregated Tracker analytics
+## Only need a count?
 
-For counts and dimensional breakdowns over Tracker data (e.g. events by org
-unit and period) rather than the underlying individual records,
-`get_event_analytics()` and `get_enrollment_analytics()` query DHIS2's
-Tracker analytics engine — the same `%.d%`/`%.f%` dimension operators used
-by [get_analytics()] apply here too, and `program` is required as the first
-argument (used as a URL path segment, not a dimension):
+Then don't download people at all. Let DHIS2 count:
 
 ```{r}
-get_event_analytics(
-    program = 'PREnRHSp3be',
-    ou %.d% 'USER_ORGUNIT',
-    pe %.d% 'LAST_12_MONTHS'
+get_event_analytics_aggregate(
+  program = "PREnRHSp3be",
+  stage = "mj1stImcUCi",
+  pe %.d% "LAST_12_MONTHS",
+  ou %.d% "USER_ORGUNIT"
 )
 ```
 
-Unlike every other paginated function in this package, this endpoint's
-pager lives in a nested `metaData.pager` field, and — confirmed live against
-a public DHIS2 demo instance — silently returns only the first 50 rows with
-no error or warning if you query the underlying DHIS2 endpoint directly
-without paging through it. `get_event_analytics()`/`get_enrollment_analytics()`
-handle this automatically.
+There are four of these:
 
-# Date filters and pagination
+| You want | Visits | Joined |
+|---|---|---|
+| Totals | `get_event_analytics_aggregate()` | `get_enrollment_analytics_aggregate()` |
+| A row for each one | `get_event_analytics()` | `get_enrollment_analytics()` |
 
-All three functions accept `updated_after`/`updated_before`, and
-`get_tracked_entities()`/`get_enrollments()` additionally accept
-`enrolled_after`/`enrolled_before` and `occurred_after`/`occurred_before` to
-bound results by enrollment or incident date. `get_events()` accepts
-`occurred_after`/`occurred_before` for the event's own occurred date. The
-underlying DHIS2 query parameter names on `get_events()`/`get_enrollments()`
-were confirmed by testing live against a public DHIS2 demo instance —
-`enrolled_after`/`occurred_after` measurably narrowed the result set on
-both endpoints, and `get_events()`'s single-value `org_unit` requirement
-(unlike the other two functions' `org_units`) was confirmed the same way:
-passing more than one org unit is rejected by the server outright.
-
-Results are paginated automatically — `page_size` (default 500) controls how many
-records are requested per page, not the total returned; all matching pages are
-fetched and combined into a single tibble.
-
-# Further resources
-
-For the full set of query parameters your DHIS2 instance supports, see the
-[DHIS2 Tracker API documentation](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-master/tracker.html).
+:::note You get everything
+DHIS2 sends its answers in pages. khisr asks for all of them and joins them, so there's nothing to do. `page_size` only changes how many come at a time.
+:::
