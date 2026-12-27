@@ -25,7 +25,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
     # Set the credentials using global .auth object
     khis_cred(username = 'DHIS2 username',
               password = 'DHIS2 password',

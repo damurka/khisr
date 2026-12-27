@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Get tables with names</h1>
           <p class="lead">Three khisr functions return tables that already have the names of places, data elements and months, so you don't join them yourself.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/vignettes/articles/by-level.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/by-level.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/guides/by-level"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -131,7 +132,7 @@
   B --&gt; C[3. Sub-county]
   C --&gt; D[4. Ward]
   D --&gt; E[5. Health facility]</pre></div><p>Other countries have other levels. This shows yours. Here you see the demo server's:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_organisation_unit_levels(fields = c(<span class="tok-str">&quot;level&quot;</span>, <span class="tok-str">&quot;name&quot;</span>))</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 4 × 2
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_organisation_unit_levels</a>(fields = c(<span class="tok-str">&quot;level&quot;</span>, <span class="tok-str">&quot;name&quot;</span>))</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 4 × 2
   name     level
   &lt;chr&gt;    &lt;int&gt;
 1 Country      1
@@ -144,7 +145,7 @@
 4
 5
 6
-7</div><pre class="code-body" data-copy >cases &lt;- get_analytics_by_level(
+7</div><pre class="code-body" data-copy >cases &lt;- <a class="code-link" href="/reference/experimental-functions/get-analytics-by-level/">get_analytics_by_level</a>(
   element_ids = c(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, <span class="tok-str">&quot;GxlrIgMyEf4&quot;</span>),
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   end_date = <span class="tok-str">&quot;2024-12-31&quot;</span>,
@@ -193,7 +194,7 @@ cases</pre></div></div><div class="code-card code-inline code-output"><div class
 <p>You get a row for every month. Add them up yourself:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2</div><pre class="code-body" data-copy >cases |&gt;
-  dplyr::summarise(total = sum(value), .by = c(province, element, year))</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 47 × 4
+  dplyr::<a class="code-link" href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+summarise">summarise</a>(total = sum(value), .by = c(province, element, year))</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 47 × 4
   province       element                                 year total
   &lt;chr&gt;          &lt;chr&gt;                                  &lt;dbl&gt; &lt;dbl&gt;
 1 14 Salavan     MAL - Malaria confirmed cases reported  2024  2739
@@ -207,7 +208,7 @@ cases</pre></div></div><div class="code-card code-inline code-output"><div class
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_data_sets_by_level(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/experimental-functions/get-data-sets-by-level/">get_data_sets_by_level</a>(
   dataset_ids = <span class="tok-str">&quot;VEM58nY22sO&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   level = <span class="tok-num">2</span>
@@ -224,7 +225,7 @@ cases</pre></div></div><div class="code-card code-inline code-output"><div class
 #   actual_reports_on_time &lt;dbl&gt;, expected_reports &lt;dbl&gt;</pre></div><p>Each month has reports expected, reports sent, and the rate. It also says how many were on time.</p>
 <h2 id="places"><a class="anchor" href="#places" aria-hidden="true">#</a>Places</h2>
 <p>Every place on level 3, with the places it belongs to beside it:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_organisations_by_level(level = <span class="tok-num">3</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 148 × 6
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/experimental-functions/get-organisations-by-level/">get_organisations_by_level</a>(level = <span class="tok-num">3</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 148 × 6
   id          district          country province          country_id province_id
   &lt;chr&gt;       &lt;chr&gt;             &lt;chr&gt;   &lt;chr&gt;             &lt;chr&gt;      &lt;chr&gt;      
 1 J41dVMJoZF7 0101 Chanthabouli Lao PDR 01 Vientiane Cap… IWp9dQGM0… W6sNfkJcXGC
@@ -241,7 +242,7 @@ cases</pre></div></div><div class="code-card code-inline code-output"><div class
 4
 5
 6
-7</div><pre class="code-body" data-copy >get_analytics_by_level(
+7</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/experimental-functions/get-analytics-by-level/">get_analytics_by_level</a>(
   element_ids = <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   end_date = <span class="tok-str">&quot;2024-01-31&quot;</span>,
@@ -269,8 +270,8 @@ cases</pre></div></div><div class="code-card code-inline code-output"><div class
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#what-is-a-level" data-toc="what-is-a-level">What is a level?</a></li><li class="l2"><a href="#numbers" data-toc="numbers">Numbers</a></li><li class="l2"><a href="#reporting-rates" data-toc="reporting-rates">Reporting rates</a></li><li class="l2"><a href="#places" data-toc="places">Places</a></li><li class="l2"><a href="#only-some-places" data-toc="only-some-places">Only some places</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Dates and periods</h1>
           <p class="lead">How to write a day, a month, a quarter or &quot;last year&quot; so that DHIS2 understands it, and how to make many at once in R.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/vignettes/articles/date-format.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/date-format.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/start-here/date-format"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -364,7 +365,7 @@
 6
 7</div><pre class="code-body" data-copy >months &lt;- paste0(<span class="tok-str">&quot;2024&quot;</span>, sprintf(<span class="tok-str">&quot;%02d&quot;</span>, <span class="tok-num">1</span>:<span class="tok-num">12</span>))
 
-get_analytics(
+<a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   pe %.d% months,
   ou %.d% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>
@@ -384,8 +385,8 @@ as.Date(paste0(period, <span class="tok-str">&quot;01&quot;</span>), format = <s
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#a-fixed-time" data-toc="a-fixed-time">A fixed time</a></li><li class="l2"><a href="#a-time-that-moves" data-toc="a-time-that-moves">A time that moves</a></li><li class="l2"><a href="#make-many-at-once" data-toc="make-many-at-once">Make many at once</a></li><li class="l2"><a href="#turn-a-period-back-into-a-date" data-toc="turn-a-period-back-into-a-date">Turn a period back into a date</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

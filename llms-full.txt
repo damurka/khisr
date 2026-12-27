@@ -1935,7 +1935,7 @@ DHIS2 works out its totals overnight. Today's numbers may only be in [`get_data_
 
 ## It's slow
 
-- Ask for one year at a time, then join them with `dplyr::bind_rows()`
+- Ask for one year at a time, then join them with [`dplyr::bind_rows()`](https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+bind_rows)
 - Ask for counties, not clinics
 - Use `%.f%` for anything you don't need a column for
 - Wait longer: add `timeout = 300`
@@ -2136,7 +2136,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
     # Option 1: Using a configuration file (recommended)
     # Assuming a configuration file named "credentials.json":
     khis_cred(config_path = "path/to/credentials.json")
@@ -2179,7 +2179,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
     # Set the credentials using global .auth object
     khis_cred(username = 'DHIS2 username',
               password = 'DHIS2 password',
@@ -2223,7 +2223,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
 # Clear credentials from the global .auth object
 khis_cred_clear()
 ```
@@ -2256,7 +2256,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
     # Set the credentials using global .auth object
     khis_cred(username = 'DHIS2 username',
               password = 'DHIS2 password',
@@ -2300,7 +2300,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
     # Set the credentials using global .auth object
     khis_cred(username = 'DHIS2 username',
               password = 'DHIS2 password',
@@ -2344,7 +2344,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
     # Set the credentials using the global .auth object
     khis_cred(username = 'DHIS2 username',
               password = 'DHIS2 password',
@@ -2388,7 +2388,7 @@ Other credential functions: [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cr
 
 ## Examples
 
-```r
+```r title="Not run"
     khis_cred(username = 'DHIS2 username',
               password = 'DHIS2 password',
               server = 'https://<dhis2-instance>',
@@ -2445,7 +2445,7 @@ set `khis_quiet` to `TRUE` to suppress message, by one of these means, in order 
 
 ## Examples
 
-```r
+```r title="Not run"
     # message: "The credentials have been set."
     khis_cred(username = 'username',
               password = 'password',
@@ -3575,7 +3575,7 @@ Requires either `data_elements` or `data_sets`. **Unlike the rest of this packag
 
 ## Examples
 
-```r
+```r title="Not run"
 get_analytics_outliers(data_elements = 'lYsfXxCw6Qi',
                        org_units = 'W6sNfkJcXGC',
                        start_date = '2023-01-01',
@@ -3793,7 +3793,7 @@ A tibble of tracked entities, or `NULL` if none were found.
 
 ## Details
 
-DHIS2 requires a tracked entities query to be scoped by at least one of `program`, `tracked_entity_type`, `tracked_entities`, or `org_units`; an unscoped query will be rejected by the server. Nested repeating data (e.g. `attributes`, `enrollments`) is returned as a list-column — use [`tidyr::unnest_wider()`](https://rdrr.io/cran/tidyr/man/unnest_wider.html)/[`tidyr::unnest_longer()`](https://rdrr.io/cran/tidyr/man/unnest_longer.html) to flatten it further.
+DHIS2 requires a tracked entities query to be scoped by at least one of `program`, `tracked_entity_type`, `tracked_entities`, or `org_units`; an unscoped query will be rejected by the server. Nested repeating data (e.g. `attributes`, `enrollments`) is returned as a list-column — use [`tidyr::unnest_wider()`](https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_wider)/[`tidyr::unnest_longer()`](https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_longer) to flatten it further.
 
 ## See also
 
@@ -3898,7 +3898,7 @@ DHIS2 requires an events query to be scoped by at least one of `program`, `progr
 
 The `occurredAfter`/`occurredBefore` query parameter names used here (unprefixed, unlike the equivalent [`get_tracked_entities()`](./get-tracked-entities.md) arguments) and the single-value `orgUnit` parameter were confirmed by testing live against a public DHIS2 demo instance.
 
-DHIS2's published Tracker API documentation does not describe a supported way to filter events by data element value (unlike [`get_tracked_entities()`](./get-tracked-entities.md), which supports attribute filtering via [`tracked_entity_filter()`](./tracked-entity-filter.md)), so a `filter` argument raises an error here rather than being silently sent as an unsupported query parameter. Retrieve the broader event set and filter client-side instead. `dataValues` is returned as a list-column — use [`tidyr::unnest_wider()`](https://rdrr.io/cran/tidyr/man/unnest_wider.html)/[`tidyr::unnest_longer()`](https://rdrr.io/cran/tidyr/man/unnest_longer.html) to flatten it further.
+DHIS2's published Tracker API documentation does not describe a supported way to filter events by data element value (unlike [`get_tracked_entities()`](./get-tracked-entities.md), which supports attribute filtering via [`tracked_entity_filter()`](./tracked-entity-filter.md)), so a `filter` argument raises an error here rather than being silently sent as an unsupported query parameter. Retrieve the broader event set and filter client-side instead. `dataValues` is returned as a list-column — use [`tidyr::unnest_wider()`](https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_wider)/[`tidyr::unnest_longer()`](https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_longer) to flatten it further.
 
 ## See also
 
@@ -4250,7 +4250,7 @@ $dateFormat
 [1] "yyyy-mm-dd"
 
 $serverDate
-[1] "2026-12-27T12:18:29.837"
+[1] "2026-12-27T14:50:13.208"
 
 $serverTimeZoneId
 [1] "Europe/Berlin"
@@ -4262,7 +4262,7 @@ $lastAnalyticsTableSuccess
 [1] "2026-12-27T02:00:00.113"
 
 $intervalSinceLastAnalyticsTableSuccess
-[1] "10 h, 18 m, 29 s"
+[1] "12 h, 50 m, 13 s"
 
 $lastAnalyticsTableRuntime
 [1] "01:11:12.545"
@@ -4272,7 +4272,7 @@ $databaseInfo$spatialSupport
 [1] TRUE
 
 $databaseInfo$time
-[1] "2026-12-27T12:18:29.837"
+[1] "2026-12-27T14:50:13.208"
 
 $version
 [1] "2.41.7"
@@ -4486,7 +4486,7 @@ A view of type `'QUERY'` (see [`get_sql_views()`](./get-sql-views.md)) is execut
 
 ## Examples
 
-```r
+```r title="Not run"
 views <- get_sql_views()
 get_sql_view_data(views$id[1])
 ```
@@ -7073,6 +7073,8 @@ A long password for scripts. You can turn it off without changing your own passw
 
 ## khisr 1.0.8
 
+CRAN release: 2026-09-16
+
 * Added a link to DHIS2 (`<https://dhis2.org>`) in `Description:`.
 
 ## khisr 1.0.7
@@ -7130,7 +7132,7 @@ CRAN.
 ### Bug fixes
 
 * **Fixed the CRAN check failure that got khisr archived**: a couple of
-  internal helpers relied on `dplyr::id()`, which was removed in dplyr
+  internal helpers relied on [`dplyr::id()`](https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+id), which was removed in dplyr
   1.2.0.
 * Fixed a crash in [`get_analytics_by_level()`](/reference/experimental-functions/get-analytics-by-level)/[`get_data_sets_by_level()`](/reference/experimental-functions/get-data-sets-by-level)
   when passing extra query options, the exact usage the documentation
@@ -7149,6 +7151,8 @@ CRAN.
   argument instead of the default global credentials.
 
 ## khisr 1.0.6
+
+CRAN release: 2024-10-06
 
 ### New Features
 - **Introduced `server` argument**: The `server` argument now accepts the server 
@@ -7169,17 +7173,23 @@ CRAN.
 
 ## khisr 1.0.5
 
+CRAN release: 2024-06-27
+
 * **Improved Authentication**: Now supports optional authentication for API calls using the `auth` argument. This strengthens security by allowing you to control access to your data.
 
 * **Clearer Error Messages**: Provides more informative error messages to help you identify and troubleshoot issues more efficiently.
 
 ## khisr 1.0.4
 
+CRAN release: 2024-06-10
+
 * Improved Credential Handling:
     - [`khis_has_cred()`](/reference/authorization-credentials/khis-has-cred): Now ensures credentials are valid before returning TRUE, preventing unauthorized access.
     - [`khis_cred()`](/reference/authorization-credentials/khis-cred): Includes validation to accept only valid credentials, reducing errors.
 
 ## khisr 1.0.3
+
+CRAN release: 2024-06-08
 
 ### New features
 
@@ -7201,10 +7211,14 @@ CRAN.
 
 ## khisr 1.0.2
 
+CRAN release: 2024-04-14
+
 * Updated the [`khis_cred_clear()`](/reference/authorization-credentials/khis-cred-clear) to reset the `base_url` back to KHIS API.
 
 * Updated the [`khis_cred()`](/reference/authorization-credentials/khis-cred) to allow `base_url` be set from the config file.
 
 ## khisr 1.0.1
+
+CRAN release: 2024-02-05
 
 * Initial CRAN submission.

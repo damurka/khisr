@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Retrieve the Configured Username</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/R/khis_cred.R" target="_blank" rel="noopener"><code>R/khis_cred.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/authorization-credentials/khis-username"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -143,7 +144,7 @@
 <h2 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true">#</a>See also</h2>
 <p>Other credential functions: <a href="/reference/authorization-credentials/khis-api-version/"><code>khis_api_version</code></a><code>()</code>, <a href="/reference/authorization-credentials/khis-base-url/"><code>khis_base_url</code></a><code>()</code>, <a href="/reference/authorization-credentials/khis-cred/"><code>khis_cred</code></a><code>()</code>, <a href="/reference/authorization-credentials/khis-cred-clear/"><code>khis_cred_clear</code></a><code>()</code>, <a href="/reference/authorization-credentials/khis-display-name/"><code>khis_display_name</code></a><code>()</code>, <a href="/reference/authorization-credentials/khis-has-cred/"><code>khis_has_cred</code></a><code>()</code></p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+<div class="code-card code-inline"><div class="code-head"><div class="title"><span class="file-name">Not run</span></div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -156,7 +157,7 @@
 11
 12
 13</div><pre class="code-body" data-copy >    <span class="tok-com"># Set the credentials using global .auth object</span>
-    khis_cred(username = <span class="tok-str">&#39;DHIS2 username&#39;</span>,
+    <a class="code-link" href="/reference/authorization-credentials/khis-cred/">khis_cred</a>(username = <span class="tok-str">&#39;DHIS2 username&#39;</span>,
               password = <span class="tok-str">&#39;DHIS2 password&#39;</span>,
               server = <span class="tok-str">&#39;https://&lt;dhis2-instance&gt;&#39;</span>)
 
@@ -164,7 +165,7 @@
     khis_username()
 
     <span class="tok-com"># Clear credentials</span>
-    khis_cred_clear()
+    <a class="code-link" href="/reference/authorization-credentials/khis-cred-clear/">khis_cred_clear</a>()
 
     <span class="tok-com"># View the username (expect &#39;NULL&#39;)</span>
     khis_username()</pre></div></div></div>
@@ -178,8 +179,8 @@
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#see-also" data-toc="see-also">See also</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

@@ -54,7 +54,7 @@ Requires either `data_elements` or `data_sets`. **Unlike the rest of this packag
 
 ## Examples
 
-```r
+```r title="Not run"
 get_analytics_outliers(data_elements = 'lYsfXxCw6Qi',
                        org_units = 'W6sNfkJcXGC',
                        start_date = '2023-01-01',

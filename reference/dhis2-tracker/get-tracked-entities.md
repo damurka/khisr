@@ -57,7 +57,7 @@ A tibble of tracked entities, or `NULL` if none were found.
 
 ## Details
 
-DHIS2 requires a tracked entities query to be scoped by at least one of `program`, `tracked_entity_type`, `tracked_entities`, or `org_units`; an unscoped query will be rejected by the server. Nested repeating data (e.g. `attributes`, `enrollments`) is returned as a list-column — use [`tidyr::unnest_wider()`](https://rdrr.io/cran/tidyr/man/unnest_wider.html)/[`tidyr::unnest_longer()`](https://rdrr.io/cran/tidyr/man/unnest_longer.html) to flatten it further.
+DHIS2 requires a tracked entities query to be scoped by at least one of `program`, `tracked_entity_type`, `tracked_entities`, or `org_units`; an unscoped query will be rejected by the server. Nested repeating data (e.g. `attributes`, `enrollments`) is returned as a list-column — use [`tidyr::unnest_wider()`](https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_wider)/[`tidyr::unnest_longer()`](https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_longer) to flatten it further.
 
 ## See also
 

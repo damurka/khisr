@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Check the data</h1>
           <p class="lead">Before you trust a number from DHIS2, check who reported, look for values that seem wrong, and see who changed them.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/vignettes/articles/check-data-quality.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/check-data-quality.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/guides/check-data-quality"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -131,7 +132,7 @@
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_data_sets_by_level(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/experimental-functions/get-data-sets-by-level/">get_data_sets_by_level</a>(
   dataset_ids = <span class="tok-str">&quot;VEM58nY22sO&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   level = <span class="tok-num">2</span>
@@ -151,7 +152,7 @@
 3
 4
 5
-6</div><pre class="code-body" data-copy >get_complete_data_set_registrations(
+6</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-complete-data-set-registrations/">get_complete_data_set_registrations</a>(
   data_sets = <span class="tok-str">&quot;VEM58nY22sO&quot;</span>,
   org_units = <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>,
   children = <span class="tok-kw">TRUE</span>,
@@ -171,7 +172,7 @@
 3
 4
 5
-6</div><pre class="code-body" data-copy >get_analytics_outliers(
+6</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics-outliers/">get_analytics_outliers</a>(
   data_elements = <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   org_units = <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
@@ -181,7 +182,7 @@
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_validation_results(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-validation-results/">get_validation_results</a>(
   org_units = <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   end_date = <span class="tok-str">&quot;2024-12-31&quot;</span>
@@ -191,7 +192,7 @@
 3
 4
 5
-6</div><pre class="code-body" data-copy >get_data_value_sets(
+6</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-data-value-sets/">get_data_value_sets</a>(
   data_elements = <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   org_units = <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>,
   children = <span class="tok-kw">TRUE</span>,
@@ -212,7 +213,7 @@
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_data_value_audits(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-system-utilities/get-data-value-audits/">get_data_value_audits</a>(
   data_elements = <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   org_units = <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>,
   periods = <span class="tok-str">&quot;202401&quot;</span>
@@ -262,8 +263,8 @@
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l3"><a href="#did-everyone-report" data-toc="did-everyone-report">Did everyone report?</a></li><li class="l3"><a href="#does-any-value-look-wrong" data-toc="does-any-value-look-wrong">Does any value look wrong?</a></li><li class="l3"><a href="#what-was-typed-in" data-toc="what-was-typed-in">What was typed in?</a></li><li class="l3"><a href="#who-changed-it" data-toc="who-changed-it">Who changed it?</a></li><li class="l2"><a href="#choose-how-outliers-are-found" data-toc="choose-how-outliers-are-found">Choose how outliers are found</a></li><li class="l2"><a href="#if-youre-not-allowed" data-toc="if-youre-not-allowed">If you&#39;re not allowed</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

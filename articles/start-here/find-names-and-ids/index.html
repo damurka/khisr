@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Find names and IDs</h1>
           <p class="lead">DHIS2 knows everything by an ID. Search for data elements, places and data sets by name, and get the IDs that khisr's other functions ask for.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/vignettes/articles/find-names-and-ids.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/find-names-and-ids.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/start-here/find-names-and-ids"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -127,7 +128,7 @@
 <p>There's one for each kind of thing: <a href="/reference/dhis2-metadata/metadata-helpers/"><code>get_data_elements()</code></a>, <a href="/reference/dhis2-metadata/metadata-helpers/"><code>get_organisation_units()</code></a>, <a href="/reference/dhis2-metadata/metadata-helpers/"><code>get_data_sets()</code></a>, and <a href="#every-search-function">about 25 more</a>.</p>
 </li><li class="step"><h3 id="say-what-youre-looking-for"><a class="anchor" href="#say-what-youre-looking-for" aria-hidden="true">#</a>Say what you're looking for</h3>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
-2</div><pre class="code-body" data-copy >malaria &lt;- get_data_elements(name %.like% <span class="tok-str">&quot;malaria&quot;</span>)
+2</div><pre class="code-body" data-copy >malaria &lt;- <a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_data_elements</a>(name %.like% <span class="tok-str">&quot;malaria&quot;</span>)
 malaria</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 100 × 2
   name                                                                     id   
   &lt;chr&gt;                                                                    &lt;chr&gt;
@@ -143,7 +144,7 @@ malaria</pre></div></div><div class="code-card code-inline code-output"><div cla
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_analytics(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% cases$id,
   pe %.d% <span class="tok-str">&quot;LAST_YEAR&quot;</span>,
   ou %.d% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>
@@ -200,7 +201,7 @@ malaria</pre></div></div><div class="code-card code-inline code-output"><div cla
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >get_organisation_units(
+4</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_organisation_units</a>(
   level %.eq% <span class="tok-num">2</span>,
   name %.like% <span class="tok-str">&quot;vien&quot;</span>
 )</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 2
@@ -209,7 +210,7 @@ malaria</pre></div></div><div class="code-card code-inline code-output"><div cla
 1 01 Vientiane Capital W6sNfkJcXGC
 2 10 Vientiane         quFXhkOJGB4</pre></div><h2 id="look-inside-something-else"><a class="anchor" href="#look-inside-something-else" aria-hidden="true">#</a>Look inside something else</h2>
 <p>A dot reaches into what something belongs to. Data elements in any group with &quot;malaria&quot; in its name:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_data_elements(dataElementGroups.name %.like% <span class="tok-str">&quot;malaria&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 316 × 2
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_data_elements</a>(dataElementGroups.name %.like% <span class="tok-str">&quot;malaria&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 316 × 2
   name                                                            id         
   &lt;chr&gt;                                                           &lt;chr&gt;      
 1 CH113a - Children (0-4 y) reporting fever in the last two weeks hzstN9blpky
@@ -218,7 +219,7 @@ malaria</pre></div></div><div class="code-card code-inline code-output"><div cla
 4 CH115b - Total individuals who live in the household            mn8VQbAjlFU
 5 CH116a - People sleeping under an ITN the previous night        UXCgJMwfQiG
 # ℹ 311 more rows</pre></div><p>The places inside one province:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_organisation_units(parent.id %.eq% <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 9 × 2
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_organisation_units</a>(parent.id %.eq% <span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 9 × 2
   name              id         
   &lt;chr&gt;             &lt;chr&gt;      
 1 0101 Chanthabouli J41dVMJoZF7
@@ -231,7 +232,7 @@ malaria</pre></div></div><div class="code-card code-inline code-output"><div cla
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >get_organisation_units(
+4</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_organisation_units</a>(
   level %.eq% <span class="tok-num">2</span>,
   fields = c(<span class="tok-str">&quot;id&quot;</span>, <span class="tok-str">&quot;name&quot;</span>, <span class="tok-str">&quot;code&quot;</span>, <span class="tok-str">&quot;openingDate&quot;</span>)
 )</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 18 × 4
@@ -330,7 +331,7 @@ $filter
 </tbody>
 </table></div>
 </div><div class="tab-panel" role="tabpanel" aria-label="Anything else" data-panel="Anything else" hidden><p><a href="/reference/dhis2-metadata/get-metadata/"><code>get_metadata()</code></a> takes the name DHIS2 uses for it:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_metadata(<span class="tok-str">&quot;dashboards&quot;</span>, name %.like% <span class="tok-str">&quot;malaria&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 9 × 2
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-metadata/get-metadata/">get_metadata</a>(<span class="tok-str">&quot;dashboards&quot;</span>, name %.like% <span class="tok-str">&quot;malaria&quot;</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 9 × 2
   name                                 id         
   &lt;chr&gt;                                &lt;chr&gt;      
 1 CCH - Climate and Malaria            nwZvNZUmL4Z
@@ -350,8 +351,8 @@ $filter
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l3"><a href="#choose-a-function" data-toc="choose-a-function">Choose a function</a></li><li class="l3"><a href="#say-what-youre-looking-for" data-toc="say-what-youre-looking-for">Say what you&#39;re looking for</a></li><li class="l3"><a href="#keep-the-ones-you-want" data-toc="keep-the-ones-you-want">Keep the ones you want</a></li><li class="l3"><a href="#use-the-ids" data-toc="use-the-ids">Use the IDs</a></li><li class="l2"><a href="#ways-to-match" data-toc="ways-to-match">Ways to match</a></li><li class="l2"><a href="#more-than-one-rule" data-toc="more-than-one-rule">More than one rule</a></li><li class="l2"><a href="#look-inside-something-else" data-toc="look-inside-something-else">Look inside something else</a></li><li class="l2"><a href="#get-more-columns" data-toc="get-more-columns">Get more columns</a></li><li class="l2"><a href="#every-search-function" data-toc="every-search-function">Every search function</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

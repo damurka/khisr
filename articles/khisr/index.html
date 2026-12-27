@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Get started</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/vignettes/khisr.Rmd" target="_blank" rel="noopener"><code>vignettes/khisr.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/khisr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -139,7 +140,7 @@
 }</pre></div></div><p>Then tell khisr where the file is:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2</div><pre class="code-body" data-copy ><span class="tok-kw">library</span>(khisr)
-khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</span>)</pre></div></div><p>You can use a token in place of a password. The help page of <a href="/reference/authorization-credentials/khis-cred/"><code>khis_cred()</code></a> shows how.</p>
+<a class="code-link" href="/reference/authorization-credentials/khis-cred/">khis_cred</a>(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</span>)</pre></div></div><p>You can use a token in place of a password. The help page of <a href="/reference/authorization-credentials/khis-cred/"><code>khis_cred()</code></a> shows how.</p>
 <h2 id="2-find-what-you-need"><a class="anchor" href="#2-find-what-you-need" aria-hidden="true">#</a>2. Find what you need</h2>
 <p>DHIS2 gives everything an ID. Search by name to find it:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
@@ -151,7 +152,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 7
 8
 9
-10</div><pre class="code-body" data-copy >get_data_elements(name %.like% <span class="tok-str">&quot;malaria&quot;</span>)
+10</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_data_elements</a>(name %.like% <span class="tok-str">&quot;malaria&quot;</span>)
 <span class="tok-com">#&gt; # A tibble: 100 × 2</span>
 <span class="tok-com">#&gt;   name                                                                     id   </span>
 <span class="tok-com">#&gt;   &lt;chr&gt;                                                                    &lt;chr&gt;</span>
@@ -171,7 +172,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 8
 9
 10
-11</div><pre class="code-body" data-copy >provinces &lt;- get_organisation_units(level %.eq% <span class="tok-num">2</span>)
+11</div><pre class="code-body" data-copy >provinces &lt;- <a class="code-link" href="/reference/dhis2-metadata/metadata-helpers/">get_organisation_units</a>(level %.eq% <span class="tok-num">2</span>)
 provinces
 <span class="tok-com">#&gt; # A tibble: 18 × 2</span>
 <span class="tok-com">#&gt;   name                 id         </span>
@@ -197,7 +198,7 @@ provinces
 11
 12
 13
-14</div><pre class="code-body" data-copy >get_analytics(
+14</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% c(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, <span class="tok-str">&quot;GxlrIgMyEf4&quot;</span>),
   pe %.d% <span class="tok-str">&quot;LAST_YEAR&quot;</span>,
   ou %.d% provinces$id
@@ -248,7 +249,7 @@ provinces
 7
 8
 9
-10</div><pre class="code-body" data-copy >get_analytics(
+10</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% c(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, <span class="tok-str">&quot;GxlrIgMyEf4&quot;</span>),
   pe %.f% <span class="tok-str">&quot;LAST_YEAR&quot;</span>,
   ou %.f% provinces$id
@@ -305,8 +306,8 @@ provinces
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#1-sign-in" data-toc="1-sign-in">1. Sign in</a></li><li class="l2"><a href="#2-find-what-you-need" data-toc="2-find-what-you-need">2. Find what you need</a></li><li class="l2"><a href="#3-ask-a-question" data-toc="3-ask-a-question">3. Ask a question</a></li><li class="l2"><a href="#4-choose-your-columns" data-toc="4-choose-your-columns">4. Choose your columns</a></li><li class="l2"><a href="#what-else-is-there" data-toc="what-else-is-there">What else is there?</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

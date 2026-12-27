@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Recipes</h1>
           <p class="lead">Ready-made khisr questions to copy. Totals by month, one county against another, rates, charts and files for Excel.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/vignettes/articles/recipes.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/recipes.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/guides/recipes"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -131,12 +132,12 @@
 <span class="tok-kw">library</span>(dplyr)
 <span class="tok-kw">library</span>(ggplot2)
 
-khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</span>)</pre></div></div><h2 id="one-number-for-each-month"><a class="anchor" href="#one-number-for-each-month" aria-hidden="true">#</a>One number for each month</h2>
+<a class="code-link" href="/reference/authorization-credentials/khis-cred/">khis_cred</a>(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</span>)</pre></div></div><h2 id="one-number-for-each-month"><a class="anchor" href="#one-number-for-each-month" aria-hidden="true">#</a>One number for each month</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_analytics(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   pe %.d% <span class="tok-str">&quot;LAST_12_MONTHS&quot;</span>,
   ou %.f% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>
@@ -154,7 +155,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_analytics(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   pe %.f% <span class="tok-str">&quot;LAST_YEAR&quot;</span>,
   ou %.d% <span class="tok-str">&quot;LEVEL-2&quot;</span>
@@ -173,7 +174,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_analytics(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   pe %.d% <span class="tok-str">&quot;2024&quot;</span>,
   ou %.d% c(<span class="tok-str">&quot;W6sNfkJcXGC&quot;</span>, <span class="tok-str">&quot;LEVEL-4&quot;</span>)
@@ -192,7 +193,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 4
 5
 6
-7</div><pre class="code-body" data-copy >get_analytics(
+7</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   ou %.d% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>,
   pe %.d% <span class="tok-str">&quot;all&quot;</span>,
@@ -213,7 +214,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 3
 4
 5
-6</div><pre class="code-body" data-copy >get_analytics(
+6</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   co %.d% <span class="tok-str">&quot;all&quot;</span>,
   pe %.f% <span class="tok-str">&quot;LAST_YEAR&quot;</span>,
@@ -230,7 +231,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 2
 3
 4
-5</div><pre class="code-body" data-copy >get_analytics(
+5</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/dhis2-analytics/get-analytics/">get_analytics</a>(
   dx %.d% <span class="tok-str">&quot;VEM58nY22sO.REPORTING_RATE&quot;</span>,
   pe %.d% <span class="tok-str">&quot;LAST_12_MONTHS&quot;</span>,
   ou %.d% <span class="tok-str">&quot;LEVEL-2&quot;</span>
@@ -280,7 +281,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 6
 7
 8
-9</div><pre class="code-body" data-copy >get_analytics_by_level(
+9</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/experimental-functions/get-analytics-by-level/">get_analytics_by_level</a>(
   <span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>,
   start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>,
   end_date = <span class="tok-str">&quot;2024-12-31&quot;</span>,
@@ -292,7 +293,7 @@ khis_cred(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</s
 </div></div><h2 id="save-it-for-excel"><a class="anchor" href="#save-it-for-excel" aria-hidden="true">#</a>Save it for Excel</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >cases &lt;- get_analytics_by_level(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>, level = <span class="tok-num">2</span>)
+3</div><pre class="code-body" data-copy >cases &lt;- <a class="code-link" href="/reference/experimental-functions/get-analytics-by-level/">get_analytics_by_level</a>(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, start_date = <span class="tok-str">&quot;2024-01-01&quot;</span>, level = <span class="tok-num">2</span>)
 
 write.csv(cases, <span class="tok-str">&quot;cases.csv&quot;</span>, row.names = <span class="tok-kw">FALSE</span>)</pre></div></div><h2 id="ask-once-use-it-all-day"><a class="anchor" href="#ask-once-use-it-all-day" aria-hidden="true">#</a>Ask once, use it all day</h2>
 <p>A big question can take minutes. Save the answer, and read it back next time:</p>
@@ -302,7 +303,7 @@ write.csv(cases, <span class="tok-str">&quot;cases.csv&quot;</span>, row.names =
 4
 5
 6</div><pre class="code-body" data-copy ><span class="tok-kw">if</span> (!file.exists(<span class="tok-str">&quot;cases.rds&quot;</span>)) {
-  cases &lt;- get_analytics_by_level(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, start_date = <span class="tok-str">&quot;2020-01-01&quot;</span>, level = <span class="tok-num">4</span>)
+  cases &lt;- <a class="code-link" href="/reference/experimental-functions/get-analytics-by-level/">get_analytics_by_level</a>(<span class="tok-str">&quot;lYsfXxCw6Qi&quot;</span>, start_date = <span class="tok-str">&quot;2020-01-01&quot;</span>, level = <span class="tok-num">4</span>)
   saveRDS(cases, <span class="tok-str">&quot;cases.rds&quot;</span>)
 }
 
@@ -318,8 +319,8 @@ cases &lt;- readRDS(<span class="tok-str">&quot;cases.rds&quot;</span>)</pre></d
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#one-number-for-each-month" data-toc="one-number-for-each-month">One number for each month</a></li><li class="l2"><a href="#one-number-for-each-province" data-toc="one-number-for-each-province">One number for each province</a></li><li class="l2"><a href="#the-clinics-in-one-province" data-toc="the-clinics-in-one-province">The clinics in one province</a></li><li class="l2"><a href="#between-two-dates" data-toc="between-two-dates">Between two dates</a></li><li class="l2"><a href="#split-by-age-or-sex" data-toc="split-by-age-or-sex">Split by age or sex</a></li><li class="l2"><a href="#who-has-sent-in-their-reports" data-toc="who-has-sent-in-their-reports">Who has sent in their reports</a></li><li class="l2"><a href="#turn-a-month-into-a-date" data-toc="turn-a-month-into-a-date">Turn a month into a date</a></li><li class="l2"><a href="#draw-a-line-for-each-province" data-toc="draw-a-line-for-each-province">Draw a line for each province</a></li><li class="l2"><a href="#save-it-for-excel" data-toc="save-it-for-excel">Save it for Excel</a></li><li class="l2"><a href="#ask-once-use-it-all-day" data-toc="ask-once-use-it-all-day">Ask once, use it all day</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

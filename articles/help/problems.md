@@ -61,7 +61,7 @@ DHIS2 works out its totals overnight. Today's numbers may only be in [`get_data_
 
 ## It's slow
 
-- Ask for one year at a time, then join them with `dplyr::bind_rows()`
+- Ask for one year at a time, then join them with [`dplyr::bind_rows()`](https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+bind_rows)
 - Ask for counties, not clinics
 - Use `%.f%` for anything you don't need a column for
 - Wait longer: add `timeout = 300`

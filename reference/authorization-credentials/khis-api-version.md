@@ -25,7 +25,7 @@ Other credential functions: [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cr
 
 ## Examples
 
-```r
+```r title="Not run"
     khis_cred(username = 'DHIS2 username',
               password = 'DHIS2 password',
               server = 'https://<dhis2-instance>',

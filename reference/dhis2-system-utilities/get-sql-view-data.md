@@ -45,7 +45,7 @@ A view of type `'QUERY'` (see [`get_sql_views()`](./get-sql-views.md)) is execut
 
 ## Examples
 
-```r
+```r title="Not run"
 views <- get_sql_views()
 get_sql_view_data(views$id[1])
 ```

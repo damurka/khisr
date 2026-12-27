@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
    What, when and where have a colour each, the same in the banner and below it. */
 :root {
@@ -114,6 +114,7 @@
           
           <h1>Get Events from a DHIS2 Instance</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/khisr/blob/HEAD/R/get_events.R" target="_blank" rel="noopener"><code>R/get_events.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/dhis2-tracker/get-events"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -231,7 +232,7 @@
 <h2 id="details"><a class="anchor" href="#details" aria-hidden="true">#</a>Details</h2>
 <p>DHIS2 requires an events query to be scoped by at least one of <code>program</code>, <code>program_stage</code>, or <code>org_unit</code>; an unscoped query will be rejected by the server.</p>
 <p>The <code>occurredAfter</code>/<code>occurredBefore</code> query parameter names used here (unprefixed, unlike the equivalent <a href="/reference/dhis2-tracker/get-tracked-entities/"><code>get_tracked_entities()</code></a> arguments) and the single-value <code>orgUnit</code> parameter were confirmed by testing live against a public DHIS2 demo instance.</p>
-<p>DHIS2's published Tracker API documentation does not describe a supported way to filter events by data element value (unlike <a href="/reference/dhis2-tracker/get-tracked-entities/"><code>get_tracked_entities()</code></a>, which supports attribute filtering via <a href="/reference/dhis2-tracker/tracked-entity-filter/"><code>tracked_entity_filter()</code></a>), so a <code>filter</code> argument raises an error here rather than being silently sent as an unsupported query parameter. Retrieve the broader event set and filter client-side instead. <code>dataValues</code> is returned as a list-column — use <a href="https://rdrr.io/cran/tidyr/man/unnest_wider.html" target="_blank" rel="noopener"><code>tidyr::unnest_wider()</code></a>/<a href="https://rdrr.io/cran/tidyr/man/unnest_longer.html" target="_blank" rel="noopener"><code>tidyr::unnest_longer()</code></a> to flatten it further.</p>
+<p>DHIS2's published Tracker API documentation does not describe a supported way to filter events by data element value (unlike <a href="/reference/dhis2-tracker/get-tracked-entities/"><code>get_tracked_entities()</code></a>, which supports attribute filtering via <a href="/reference/dhis2-tracker/tracked-entity-filter/"><code>tracked_entity_filter()</code></a>), so a <code>filter</code> argument raises an error here rather than being silently sent as an unsupported query parameter. Retrieve the broader event set and filter client-side instead. <code>dataValues</code> is returned as a list-column — use <a href="https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_wider" target="_blank" rel="noopener"><code>tidyr::unnest_wider()</code></a>/<a href="https://cran.r-project.org/web/packages/tidyr/refman/tidyr.html#rdfile+unnest_longer" target="_blank" rel="noopener"><code>tidyr::unnest_longer()</code></a> to flatten it further.</p>
 <h2 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true">#</a>See also</h2>
 <p><a href="/reference/dhis2-tracker/get-tracked-entities/"><code>get_tracked_entities()</code></a>, <a href="/reference/dhis2-tracker/get-enrollments/"><code>get_enrollments()</code></a></p>
 <p>Other tracker functions: <a href="/reference/dhis2-tracker/get-enrollments/"><code>get_enrollments</code></a><code>()</code>, <a href="/reference/dhis2-tracker/get-relationships/"><code>get_relationships</code></a><code>()</code>, <a href="/reference/dhis2-tracker/get-tracked-entities/"><code>get_tracked_entities</code></a><code>()</code>, <a href="/reference/dhis2-tracker/tracked-entity-filter/"><code>tracked_entity_filter</code></a><code>()</code></p>
@@ -256,8 +257,8 @@ get_events(program_stage = <span class="tok-str">&#39;mj1stImcUCi&#39;</span>,
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#details" data-toc="details">Details</a></li><li class="l2"><a href="#see-also" data-toc="see-also">See also</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
-  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
-  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

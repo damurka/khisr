@@ -11,6 +11,8 @@
 
 ## khisr 1.0.8
 
+CRAN release: 2026-09-16
+
 * Added a link to DHIS2 (`<https://dhis2.org>`) in `Description:`.
 
 ## khisr 1.0.7
@@ -68,7 +70,7 @@ CRAN.
 ### Bug fixes
 
 * **Fixed the CRAN check failure that got khisr archived**: a couple of
-  internal helpers relied on `dplyr::id()`, which was removed in dplyr
+  internal helpers relied on [`dplyr::id()`](https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+id), which was removed in dplyr
   1.2.0.
 * Fixed a crash in [`get_analytics_by_level()`](/reference/experimental-functions/get-analytics-by-level)/[`get_data_sets_by_level()`](/reference/experimental-functions/get-data-sets-by-level)
   when passing extra query options, the exact usage the documentation
@@ -87,6 +89,8 @@ CRAN.
   argument instead of the default global credentials.
 
 ## khisr 1.0.6
+
+CRAN release: 2024-10-06
 
 ### New Features
 - **Introduced `server` argument**: The `server` argument now accepts the server 
@@ -107,17 +111,23 @@ CRAN.
 
 ## khisr 1.0.5
 
+CRAN release: 2024-06-27
+
 * **Improved Authentication**: Now supports optional authentication for API calls using the `auth` argument. This strengthens security by allowing you to control access to your data.
 
 * **Clearer Error Messages**: Provides more informative error messages to help you identify and troubleshoot issues more efficiently.
 
 ## khisr 1.0.4
 
+CRAN release: 2024-06-10
+
 * Improved Credential Handling:
     - [`khis_has_cred()`](/reference/authorization-credentials/khis-has-cred): Now ensures credentials are valid before returning TRUE, preventing unauthorized access.
     - [`khis_cred()`](/reference/authorization-credentials/khis-cred): Includes validation to accept only valid credentials, reducing errors.
 
 ## khisr 1.0.3
+
+CRAN release: 2024-06-08
 
 ### New features
 
@@ -139,10 +149,14 @@ CRAN.
 
 ## khisr 1.0.2
 
+CRAN release: 2024-04-14
+
 * Updated the [`khis_cred_clear()`](/reference/authorization-credentials/khis-cred-clear) to reset the `base_url` back to KHIS API.
 
 * Updated the [`khis_cred()`](/reference/authorization-credentials/khis-cred) to allow `base_url` be set from the config file.
 
 ## khisr 1.0.1
+
+CRAN release: 2024-02-05
 
 * Initial CRAN submission.

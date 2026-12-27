@@ -43,7 +43,7 @@ Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`k
 
 ## Examples
 
-```r
+```r title="Not run"
     # Option 1: Using a configuration file (recommended)
     # Assuming a configuration file named "credentials.json":
     khis_cred(config_path = "path/to/credentials.json")
