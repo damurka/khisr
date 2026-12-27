@@ -16,7 +16,8 @@
 #'   dimensions via `%.d%`/`%.f%`), and/or other query parameters supported
 #'   by your DHIS2 instance's Tracker analytics query API.
 #' @param return_type Optional. `'uid'` (default) or `'name'` for the
-#'   identifier scheme used in the response.
+#'   identifier scheme used in the response. Either way, `ou` is the ID of the
+#'   place and `ouname` is its name.
 #' @param page_size Number of records to request per page (default 1000).
 #' @param retry Number of times to retry the API call in case of failure
 #'   (defaults to 2).

@@ -13,19 +13,18 @@ test_that("get_event_analytics function works", {
     )
 })
 
-test_that("get_event_analytics returns names", {
+test_that("get_event_analytics returns the ID and the name of each place", {
 
     skip_if_no_cred()
     skip_if_offline()
 
-    ask <- function(return_type) {
-        get_event_analytics(program = 'PREnRHSp3be',
-             ou %.d% 'IWp9dQGM0bS',
-             pe %.d% 'LAST_12_MONTHS',
-             return_type = return_type)
+    for (return_type in c('uid', 'name')) {
+        data <- get_event_analytics(program = 'PREnRHSp3be',
+                     ou %.d% 'IWp9dQGM0bS',
+                     pe %.d% 'LAST_12_MONTHS',
+                     return_type = return_type)
+        expect_gt(nrow(data), 0)
+        expect_match(data$ou, '^[A-Za-z][A-Za-z0-9]{10}$')
+        expect_false(any(data$ouname %in% data$ou))
     }
-    ids <- ask('uid')
-    named <- ask('name')
-    expect_gt(nrow(named), 0)
-    expect_false(any(named$ou %in% ids$ou))
 })
