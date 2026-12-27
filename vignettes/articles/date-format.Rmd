@@ -1,62 +1,111 @@
 ---
-title: "Date and Period Format"
+title: Dates and periods
+description: How to write a day, a month, a quarter or "last year" so that DHIS2 understands it, and how to make many at once in R.
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
+DHIS2 uses two ways to write time. Which one depends on the function.
+
+| Function | Write | Example |
+|---|---|---|
+| `get_analytics()` and other totals, in `pe` | A period | `"202403"` |
+| Anything with a `start_date` or `end_date` | A date | `"2024-03-20"` |
+| `get_events()` and data about people | A date | `occurred_after = "2024-03-20"` |
+
+## A fixed time
+
+| Time | Write | Example |
+|---|---|---|
+| Day | `yyyyMMdd` | `20240315` is 15 March 2024 |
+| Week | `yyyyWn` | `2024W10` is week 10 |
+| Month | `yyyyMM` | `202403` is March 2024 |
+| Quarter | `yyyyQn` | `2024Q1` is January to March |
+| Half a year | `yyyySn` | `2024S1` is January to June |
+| Year | `yyyy` | `2024` |
+| Financial year from July | `yyyyJuly` | `2024July` is July 2024 to June 2025 |
+
+:::details Less common ones
+| Time | Write | Example |
+|---|---|---|
+| Two weeks | `yyyyBiWn` | `2024BiW1` is weeks 1 and 2 |
+| Two months | `yyyyMMB` | `202401B` is January and February |
+| Half a year from April | `yyyyAprilSn` | `2024AprilS1` is April to September |
+| Financial year from April | `yyyyApril` | `2024April` |
+| Financial year from October | `yyyyOct` | `2024Oct` |
+| Week from Wednesday | `yyyyWedWn` | `2024WedW5` |
+| Week from Thursday | `yyyyThuWn` | `2024ThuW6` |
+| Week from Saturday | `yyyySatWn` | `2024SatW7` |
+| Week from Sunday | `yyyySunWn` | `2024SunW8` |
+:::
+
+To see what your server uses, run `get_period_types()`.
+
+## A time that moves
+
+These follow today's date, so a report that runs each month never needs changing.
+
+:::tabs
+@tab Months
+| Write | You get |
+|---|---|
+| `THIS_MONTH`, `LAST_MONTH` | One month |
+| `LAST_3_MONTHS`, `LAST_12_MONTHS` | One for each month |
+| `MONTHS_THIS_YEAR`, `MONTHS_LAST_YEAR` | One for each month of the year |
+| `LAST_6_BIMONTHS` | One for every two months |
+@tab Quarters
+| Write | You get |
+|---|---|
+| `THIS_QUARTER`, `LAST_QUARTER` | One quarter |
+| `LAST_4_QUARTERS` | One for each quarter |
+| `QUARTERS_THIS_YEAR`, `QUARTERS_LAST_YEAR` | One for each quarter of the year |
+| `THIS_SIX_MONTH`, `LAST_SIX_MONTH` | Half a year |
+@tab Years
+| Write | You get |
+|---|---|
+| `THIS_YEAR`, `LAST_YEAR` | One year |
+| `LAST_5_YEARS`, `LAST_10_YEARS` | One for each year |
+| `THIS_FINANCIAL_YEAR`, `LAST_FINANCIAL_YEAR` | One financial year |
+| `LAST_5_FINANCIAL_YEARS` | One for each financial year |
+@tab Weeks
+| Write | You get |
+|---|---|
+| `THIS_WEEK`, `LAST_WEEK` | One week |
+| `LAST_4_WEEKS`, `LAST_12_WEEKS`, `LAST_52_WEEKS` | One for each week |
+:::
+
+:::warning LAST_12_MONTHS isn't LAST_YEAR
+`LAST_12_MONTHS` ends last month, and gives a number for each one. `LAST_YEAR` is one number, for January to December.
+:::
+
+## Make many at once
+
+Every month of 2024:
+
+```{r}
+paste0("2024", sprintf("%02d", 1:12))
+```
+
+Every quarter of two years:
+
+```{r}
+paste0(rep(2023:2024, each = 4), "Q", 1:4)
+```
+
+Then give them all to `pe`:
+
+```r
+months <- paste0("2024", sprintf("%02d", 1:12))
+
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.d% months,
+  ou %.d% "USER_ORGUNIT"
 )
 ```
-This guide explains how to specify dates and periods for DHIS2's **aggregate**
-Analytics API (`get_analytics()`, `get_analytics_by_level()`,
-`get_data_sets_by_level()`) — the fixed/relative period codes below are for
-the `pe` dimension specifically. `khisr`'s Tracker functions
-(`get_tracked_entities()`, `get_events()`, `get_enrollments()`) use plain
-ISO-8601 date or datetime strings for their date-range arguments instead
-(e.g. `occurred_after = '2024-03-20'`), not the period codes described here —
-see [Tracker Data](https://khisr.damurka.com/articles/tracker.html).
 
-DHIS2 uses the `yyyy-MM-dd` format for dates. For instance, to represent March 20, 2024, you would use "2024-03-20".
+## Turn a period back into a date
 
-### Specifying Periods
+```{r}
+period <- c("202401", "202402", "202403")
 
-DHIS2 allows you to define periods in two ways:
-- **Fixed Periods:** Refer to specific calendar periods (e.g., January 2024, 2020 to 2024).
-- **Relative Periods:** Defined in relation to the current date (e.g., last year, last month, this quarter).
-
-
-
-## Fixed Periods
-
-The period format is described in the following table (also available on [get_period_types()]):
-
-| Interval             | Format       | Example     | Description                            |
-|:---------------------|:-------------|:------------|:---------------------------------------|
-| Day                  | yyyyMMdd     | 20040315    | March 15, 2004                         |
-| Week                 | yyyyWn       | 2004W10     | Week 10, 2004                          |
-| Week Wednesday       | yyyyWedWn    | 2015WedW5   | Week 5 with start on Wednesday         |
-| Week Thursday        | yyyyThuWn    | 2015ThuW6   | Week 6 with start on Thursday          |
-| Week Saturday        | yyyySatWn    | 2015SatW7   | Week 7 with start on Saturday          |
-| Week Sunday          | yyyySunWn    | 2015SunW8   | Week 8 with start on Sunday            |
-| Bi-week              | yyyyBiWn     | 2015BiW1    | Weeks 1-2, 2015                        |
-| Month                | yyyyMM       | 200403      | March 2004                             |
-| Bi-month             | yyyyMMB      | 200401B     | January-February 2004                  |
-| Quarter              | yyyyQn       | 2004Q1      | January-March 2004                     |
-| Six-month            | yyyySn       | 2004S1      | January-June 2004                      |
-| Six-month April      | yyyyAprilSn  | 2004AprilS1 | April-September 2004                   |
-| Year                 | yyyy         | 2004        | 2004                                   |
-| Financial Year April | yyyyApril    | 2004April   | April 2004 - March 2005                |
-| Financial Year July  | yyyyJuly     | 2004July    | July 2004 - June 2005                  |
-| Financial Year Oct   | yyyyOct      | 2004Oct     | October 2004 - September 2005          |
-
-## Relative Periods
-
-You can also utilize relative periods in addition to fixed periods (defined above). The available relative period values are:
-
-- THIS_WEEK, LAST_WEEK, LAST_4_WEEKS, LAST_12_WEEKS, LAST_52_WEEKS,
-- THIS_MONTH, LAST_MONTH, THIS_BIMONTH, LAST_BIMONTH, THIS_QUARTER, LAST_QUARTER,
-- THIS_SIX_MONTH, LAST_SIX_MONTH, MONTHS_THIS_YEAR, QUARTERS_THIS_YEAR,
-- THIS_YEAR, MONTHS_LAST_YEAR, QUARTERS_LAST_YEAR, LAST_YEAR, LAST_5_YEARS, LAST_10_YEARS, LAST_10_FINANCIAL_YEARS, LAST_12_MONTHS,
-- LAST_3_MONTHS, LAST_6_BIMONTHS, LAST_4_QUARTERS, LAST_2_SIXMONTHS, THIS_FINANCIAL_YEAR,
-- LAST_FINANCIAL_YEAR, LAST_5_FINANCIAL_YEARS
+as.Date(paste0(period, "01"), format = "%Y%m%d")
+```

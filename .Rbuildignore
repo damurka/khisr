@@ -15,3 +15,6 @@
 ^CRAN-SUBMISSION$
 ^doc$
 ^Meta$
+^_docly\.yml$
+^docly$
+^dist$

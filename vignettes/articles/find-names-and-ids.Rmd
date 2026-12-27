@@ -1,0 +1,132 @@
+---
+title: Find names and IDs
+description: DHIS2 knows everything by an ID. Search for data elements, places and data sets by name, and get the IDs that khisr's other functions ask for.
+---
+
+```{r, include = FALSE}
+library(khisr)
+knitr::opts_chunk$set(eval = FALSE)
+```
+
+DHIS2 gives everything an ID, such as `lYsfXxCw6Qi`. You find IDs by searching for names.
+
+:::steps
+### Choose a function
+There's one for each kind of thing: `get_data_elements()`, `get_organisation_units()`, `get_data_sets()`, and [about 25 more](#every-search-function).
+
+### Say what you're looking for
+```{r}
+malaria <- get_data_elements(name %.like% "malaria")
+```
+
+### Use the IDs
+You get a table with an `id` and a `name`:
+
+```{r}
+get_analytics(
+  dx %.d% malaria$id,
+  pe %.d% "LAST_YEAR",
+  ou %.d% "USER_ORGUNIT"
+)
+```
+:::
+
+:::tip Look before you use it all
+A search for "malaria" can find a hundred data elements. Look at the table first, and keep the rows you want.
+:::
+
+## Ways to match
+
+| You want | Write |
+|---|---|
+| Exactly this | `name %.eq% "Nairobi"` |
+| These letters, anywhere | `name %.like% "malaria"` |
+| The start | `name %.^like% "MAL"` |
+| The end | `name %.like$% "deaths"` |
+| One from a list | `id %.in% c("lYsfXxCw6Qi", "GxlrIgMyEf4")` |
+| Not this | `name %.ne% "Test"` |
+| More than, or less than | `level %.gt% 2`, `level %.lt% 4` |
+| Has nothing in it | `metadata_filter("code", "null", NULL)` |
+
+`%.like%` doesn't mind capital letters. For exact capitals, use `%.Like%`. [Every operator](../reference/metadata-filter.md)
+
+## More than one rule
+
+Separate them with commas. A result has to match all of them:
+
+```{r}
+get_organisation_units(
+  level %.eq% 2,
+  name %.like% "north"
+)
+```
+
+## Look inside something else
+
+A dot reaches into what something belongs to. Data elements in any group with "malaria" in its name:
+
+```{r}
+get_data_elements(dataElementGroups.name %.like% "malaria")
+```
+
+The places inside one county:
+
+```{r}
+get_organisation_units(parent.id %.eq% "W6sNfkJcXGC")
+```
+
+## Get more columns
+
+You get `id` and `name`. Ask for others with `fields`:
+
+```{r}
+get_organisation_units(
+  level %.eq% 2,
+  fields = c("id", "name", "code", "openingDate")
+)
+```
+
+Use `fields = ":all"` to see everything there is.
+
+:::details What does a filter look like to DHIS2?
+Each one becomes a small piece of text. You can see it without signing in:
+
+```{r, eval = TRUE}
+name %.like% "malaria"
+```
+:::
+
+## Every search function
+
+:::tabs
+@tab Data
+| You want | Use |
+|---|---|
+| Data elements | `get_data_elements()` |
+| Their groups | `get_data_element_groups()` |
+| Indicators | `get_indicators()` |
+| Data sets | `get_data_sets()` |
+| Age groups, sex and other splits | `get_category_option_combos()` |
+@tab Places
+| You want | Use |
+|---|---|
+| Counties, clinics and other places | `get_organisation_units()` |
+| Names of the levels | `get_organisation_unit_levels()` |
+| Groups, such as private clinics | `get_organisation_unit_groups()` |
+| Sets of groups | `get_organisation_unit_groupsets()` |
+@tab Programmes
+| You want | Use |
+|---|---|
+| Programmes | `get_programs()` |
+| Their stages | `get_program_stages()` |
+| Kinds of tracked things | `get_tracked_entity_types()` |
+| What's recorded about them | `get_tracked_entity_attributes()` |
+@tab Anything else
+`get_metadata()` takes the name DHIS2 uses for it:
+
+```{r}
+get_metadata("dashboards", name %.like% "malaria")
+```
+:::
+
+[See them all](../reference/metadata-helpers.md)
