@@ -55,6 +55,20 @@ jobs:
           file.create("_site/.nojekyll")
         shell: Rscript {0}
 
+      - name: Ask for names
+        run: |
+          library(khisr)
+          ask <- function(label, ...) {
+            cat("ASK", label, "\n")
+            r <- tryCatch(khisr:::api_get("analytics", dx %.d% "lYsfXxCw6Qi", pe %.f% "2024", ou %.d% "LEVEL-2", skipData = "false", ...), error = function(e) { cat(conditionMessage(e), "\n"); NULL })
+            if (!is.null(r)) { cat(names(r), "\n"); str(r$rows[1:2]) }
+          }
+          ask("NAME, no metadata", outputIdScheme = "NAME", skipMeta = "true")
+          ask("NAME, metadata", outputIdScheme = "NAME", skipMeta = "false")
+          ask("lower case", outputIdScheme = "name", skipMeta = "true")
+          ask("org unit scheme", outputOrgUnitIdScheme = "NAME", outputDataElementIdScheme = "NAME", skipMeta = "true")
+        shell: Rscript {0}
+
       - name: Print the guides
         run: for f in _site/articles/start-here/*.md _site/articles/guides/*.md; do echo "FILE $f"; cat "$f"; done
 
