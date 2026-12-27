@@ -5,7 +5,10 @@ description: Before you trust a number from DHIS2, check who reported, look for 
 
 ```{r, include = FALSE}
 library(khisr)
-knitr::opts_chunk$set(eval = FALSE)
+# The code runs where the site is built, signed in to DHIS2's demo server.
+# Anywhere else it is only shown.
+knitr::opts_chunk$set(eval = khis_has_cred())
+options(tibble.print_min = 5, tibble.print_max = 5)
 ```
 
 A number that suddenly falls can mean fewer sick people, or fewer reports. Check in this order:
@@ -16,6 +19,10 @@ flowchart LR
   B --> C[What was<br>typed in?]
   C --> D[Who<br>changed it?]
 ```
+
+:::note The results are from Laos
+They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+:::
 
 :::steps
 ### Did everyone report?
@@ -41,7 +48,7 @@ get_complete_data_set_registrations(
 ### Does any value look wrong?
 An outlier is a value far from the others for the same place:
 
-```{r}
+```{r, eval = FALSE}
 get_analytics_outliers(
   data_elements = "lYsfXxCw6Qi",
   org_units = "W6sNfkJcXGC",
@@ -52,7 +59,7 @@ get_analytics_outliers(
 
 DHIS2 can also have rules, such as "tests can't be fewer than positive tests". To see which were broken:
 
-```{r}
+```{r, eval = FALSE}
 get_validation_results(
   org_units = "W6sNfkJcXGC",
   start_date = "2024-01-01",
@@ -73,7 +80,7 @@ get_data_value_sets(
 You see each value, who entered it, when, and any comment.
 
 ### Who changed it?
-```{r}
+```{r, eval = FALSE}
 get_data_value_audits(
   data_elements = "lYsfXxCw6Qi",
   org_units = "W6sNfkJcXGC",

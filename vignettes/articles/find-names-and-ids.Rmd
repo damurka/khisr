@@ -5,10 +5,17 @@ description: DHIS2 knows everything by an ID. Search for data elements, places a
 
 ```{r, include = FALSE}
 library(khisr)
-knitr::opts_chunk$set(eval = FALSE)
+# The code runs where the site is built, signed in to DHIS2's demo server.
+# Anywhere else it is only shown.
+knitr::opts_chunk$set(eval = khis_has_cred())
+options(tibble.print_min = 5, tibble.print_max = 5)
 ```
 
 DHIS2 gives everything an ID, such as `lYsfXxCw6Qi`. You find IDs by searching for names.
+
+:::note The results are from Laos
+They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+:::
 
 :::steps
 ### Choose a function
@@ -17,14 +24,20 @@ There's one for each kind of thing: `get_data_elements()`, `get_organisation_uni
 ### Say what you're looking for
 ```{r}
 malaria <- get_data_elements(name %.like% "malaria")
+malaria
+```
+
+### Keep the ones you want
+You get a table with an `id` and a `name`. Keep the rows you need:
+
+```{r}
+cases <- subset(malaria, name == "MAL - Malaria confirmed cases reported")
 ```
 
 ### Use the IDs
-You get a table with an `id` and a `name`:
-
 ```{r}
 get_analytics(
-  dx %.d% malaria$id,
+  dx %.d% cases$id,
   pe %.d% "LAST_YEAR",
   ou %.d% "USER_ORGUNIT"
 )
@@ -32,7 +45,7 @@ get_analytics(
 :::
 
 :::tip Look before you use it all
-A search for "malaria" can find a hundred data elements. Look at the table first, and keep the rows you want.
+A search for "malaria" can find a hundred data elements. Some hold text or dates, and DHIS2 stops with an error if you ask it to add those up.
 :::
 
 ## Ways to match
@@ -57,7 +70,7 @@ Separate them with commas. A result has to match all of them:
 ```{r}
 get_organisation_units(
   level %.eq% 2,
-  name %.like% "north"
+  name %.like% "vien"
 )
 ```
 
@@ -69,7 +82,7 @@ A dot reaches into what something belongs to. Data elements in any group with "m
 get_data_elements(dataElementGroups.name %.like% "malaria")
 ```
 
-The places inside one county:
+The places inside one province:
 
 ```{r}
 get_organisation_units(parent.id %.eq% "W6sNfkJcXGC")
