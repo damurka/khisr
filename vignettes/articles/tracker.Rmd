@@ -42,9 +42,10 @@ flowchart LR
 
 :::steps
 ### Find the programme
+Search by its name, or by its ID as here:
 
 ```{r}
-get_programs(name %.like% "EBS")
+get_programs(id %.eq% "PREnRHSp3be")
 ```
 
 In the programme used here, the people are farmers.

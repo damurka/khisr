@@ -106,7 +106,7 @@ get_analytics(
 )
 ```
 
-To get names in place of IDs, add `return_type = "name"`.
+To get names in place of IDs, use `get_analytics_by_level()`.
 
 ## What else is there?
 

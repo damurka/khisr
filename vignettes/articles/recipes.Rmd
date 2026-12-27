@@ -45,12 +45,11 @@ get_analytics(
 get_analytics(
   dx %.d% "lYsfXxCw6Qi",
   pe %.f% "LAST_YEAR",
-  ou %.d% "LEVEL-2",
-  return_type = "name"
+  ou %.d% "LEVEL-2"
 )
 ```
 
-`LEVEL-2` means every place on the second level, such as provinces or counties. `return_type = "name"` gives names in place of IDs.
+`LEVEL-2` means every place on the second level, such as provinces or counties. For names in place of IDs, use [`get_analytics_by_level()`](by-level.Rmd).
 
 ## The clinics in one province
 
@@ -85,10 +84,11 @@ get_analytics(
   dx %.d% "lYsfXxCw6Qi",
   co %.d% "all",
   pe %.f% "LAST_YEAR",
-  ou %.f% "USER_ORGUNIT",
-  return_type = "name"
+  ou %.f% "USER_ORGUNIT"
 )
 ```
+
+`get_analytics_by_level()` gives you the names of the age groups too.
 
 ## Who has sent in their reports
 
