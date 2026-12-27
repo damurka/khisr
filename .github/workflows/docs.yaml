@@ -32,6 +32,8 @@ jobs:
       contents: write
     env:
       KHIS_KEY: ${{ secrets.KHIS_KEY }}
+      # khisr signs in to the DHIS2 demo server when it sees this, so the examples show results
+      IN_PKGDOWN: 'true'
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v6
