@@ -44,7 +44,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: github::damurka/docly-r, local::.
+          extra-packages: github::damurka/docly-r, any::ggplot2, local::.
 
       - name: Build site
         run: |
