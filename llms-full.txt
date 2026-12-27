@@ -1,0 +1,4408 @@
+# khisr
+
+Base URL: `https://khisr.damurka.com`
+
+
+# DHIS2 data in R
+
+khisr is an R package that gets data from any DHIS2 server. Ask for what, when and where, and get a tidy table.
+
+## Ask DHIS2 a question. Get a **tidy table**.
+
+khisr gets data from any DHIS2 server into R, ready for dplyr and ggplot2.
+
+- [Get started](https://khisr.damurka.com/articles/khisr.md)
+- [See the functions](https://khisr.damurka.com/reference.md)
+
+![A call to get_analytics() that names what, when and where, and the table it returns, with a column for each](https://khisr.damurka.com/images/question.svg)
+
+## Every question has three parts
+
+- **What** Data elements and indicators, such as malaria cases. In code: `dx`
+- **When** A month, a year, or words such as `LAST_YEAR`. In code: `pe`
+- **Where** A country, a province or one clinic. In code: `ou`
+
+Put a part after `%.d%` to get a column for it. Put it after `%.f%` to only filter by it.
+
+[More on what, when and where](https://khisr.damurka.com/articles/start-here/data-dimensions.md)
+
+## Your first table
+
+### 1. Install it
+```r
+install.packages("khisr")
+library(khisr)
+```
+
+### 2. Sign in to your server
+```r
+khis_cred(config_path = "path/to/secret.json")
+```
+
+The file keeps your password out of your scripts. You can also use [a token](https://khisr.damurka.com/articles/start-here/set-your-credentials.md).
+
+### 3. Find what you need
+```r
+provinces <- get_organisation_units(level %.eq% "2")
+
+malaria <- get_data_elements(name %.like% "malaria")
+```
+
+### 4. Ask
+```r
+get_analytics(
+  dx %.d% malaria$id,
+  pe %.d% "LAST_YEAR",
+  ou %.d% provinces$id
+)
+```
+
+## What do you want to get?
+
+| You want | Use |
+|---|---|
+| Totals by place and period | [`get_analytics()`](./reference/dhis2-analytics/get-analytics.md) |
+| The values as they were typed in | [`get_data_value_sets()`](./reference/dhis2-analytics/get-data-value-sets.md) |
+| People, their visits and programmes | [`get_tracked_entities()`](./reference/dhis2-tracker/get-tracked-entities.md), [`get_events()`](./reference/dhis2-tracker/get-events.md) |
+| Values that look wrong | [`get_analytics_outliers()`](./reference/dhis2-analytics/get-analytics-outliers.md) |
+| Which clinics have reported | [`get_complete_data_set_registrations()`](./reference/dhis2-analytics/get-complete-data-set-registrations.md) |
+| Names and IDs | [`get_metadata()`](./reference/dhis2-metadata/get-metadata.md) |
+
+## Read more
+
+- [Find names and IDs](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md): Search DHIS2 for what you need.
+- [Recipes](https://khisr.damurka.com/articles/guides/recipes.md): Ready-made questions to copy.
+- [Tables with names](https://khisr.damurka.com/articles/guides/by-level.md): Counties and clinics, named for you.
+- [Data about people](https://khisr.damurka.com/articles/guides/tracker.md): Patients, enrolments and visits.
+- [Check the data](https://khisr.damurka.com/articles/guides/check-data-quality.md): Who reported, and what looks wrong.
+- [Fix a problem](https://khisr.damurka.com/articles/help/problems.md): What the messages mean.
+
+
+# Articles
+
+
+- [Get started](https://khisr.damurka.com/articles/khisr.md)
+
+## Start here
+
+- [Sign in](https://khisr.damurka.com/articles/start-here/set-your-credentials.md): Sign in to a DHIS2 server from R with a file, a token or a password, and keep them out of your code.
+- [Find names and IDs](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md): DHIS2 knows everything by an ID. Search for data elements, places and data sets by name, and get the IDs that khisr's other functions ask for.
+- [What, when and where](https://khisr.damurka.com/articles/start-here/data-dimensions.md): DHIS2 describes every number by what it counts, when, and where. Learn how to ask khisr for each one, and when to use a filter.
+- [Dates and periods](https://khisr.damurka.com/articles/start-here/date-format.md): How to write a day, a month, a quarter or "last year" so that DHIS2 understands it, and how to make many at once in R.
+
+## Guides
+
+- [Recipes](https://khisr.damurka.com/articles/guides/recipes.md): Ready-made khisr questions to copy. Totals by month, one county against another, rates, charts and files for Excel.
+- [Get tables with names](https://khisr.damurka.com/articles/guides/by-level.md): Three khisr functions return tables that already have the names of places, data elements and months, so you don't join them yourself.
+- [Get data about people](https://khisr.damurka.com/articles/guides/tracker.md): Get patients, the programmes they joined and each of their visits from DHIS2 Tracker, and unpack them into ordinary tables.
+- [Check the data](https://khisr.damurka.com/articles/guides/check-data-quality.md): Before you trust a number from DHIS2, check who reported, look for values that seem wrong, and see who changed them.
+- [Maps, SQL views and settings](https://khisr.damurka.com/articles/guides/server-tools.md): Get boundaries for a map, run an SQL view, read the data store, and see which version of DHIS2 your server runs.
+
+## Help
+
+- [Fix a problem](https://khisr.damurka.com/articles/help/problems.md): What khisr's messages mean, why a table comes back empty, and how to make a slow question faster.
+
+
+# Get started
+
+
+khisr gets data from any DHIS2 server into R. You need an account on the server.
+
+## 1. Sign in
+
+Put your details in a file, so they stay out of your code:
+
+``` json
+{
+  "credentials": {
+    "username": "your-username",
+    "password": "your-password",
+    "server": "https://dhis2.example.org"
+  }
+}
+```
+
+Then tell khisr where the file is:
+
+``` r
+library(khisr)
+khis_cred(config_path = "path/to/secret.json")
+```
+
+You can use a token in place of a password. The help page of [`khis_cred()`](../reference/authorization-credentials/khis-cred.md) shows how.
+
+## 2. Find what you need
+
+DHIS2 gives everything an ID. Search by name to find it:
+
+``` r
+get_data_elements(name %.like% "malaria")
+#> # A tibble: 100 × 2
+#>   name                                                                     id   
+#>   <chr>                                                                    <chr>
+#> 1 AFI - Any antimicrobial medications (ex: antibiotics, antimalarials) ta… hdJq…
+#> 2 CH119b - Febrile cases of malaria                                        AJhP…
+#> 3 CH120b - Suspected cases of malaria                                      AWo1…
+#> 4 CH120b - Suspected cases of malaria atypique                             OUWs…
+#> 5 CH121 - Confirmed malaria cases                                          lYX5…
+#> # ℹ 95 more rows
+```
+
+Places work the same way. In Kenya, level 2 is the counties. Here it's the provinces:
+
+``` r
+provinces <- get_organisation_units(level %.eq% 2)
+provinces
+#> # A tibble: 18 × 2
+#>   name                 id         
+#>   <chr>                <chr>      
+#> 1 01 Vientiane Capital W6sNfkJcXGC
+#> 2 02 Phongsali         YvLOmtTQD6b
+#> 3 03 Louangnamtha      XKGgynPS1WZ
+#> 4 04 Oudomxai          rO2RVJWHpCe
+#> 5 05 Bokeo             FRmrFTE63D0
+#> # ℹ 13 more rows
+```
+
+Other ways to match are `%.eq%` for exactly this, `%.in%` for one from a list, and `%.^like%` for the start of a name.
+
+## 3. Ask a question
+
+A question says what, when and where:
+
+``` r
+get_analytics(
+  dx %.d% c("lYsfXxCw6Qi", "GxlrIgMyEf4"),
+  pe %.d% "LAST_YEAR",
+  ou %.d% provinces$id
+)
+#> # A tibble: 36 × 4
+#>   dx          pe    ou          value
+#>   <chr>       <chr> <chr>       <dbl>
+#> 1 GxlrIgMyEf4 2025  RdNV4tTRNEo   250
+#> 2 GxlrIgMyEf4 2025  VWGSudnonm5   269
+#> 3 lYsfXxCw6Qi 2025  vBWtCmNNnCG    64
+#> 4 GxlrIgMyEf4 2025  pFCZqWnXtoU   481
+#> 5 lYsfXxCw6Qi 2025  TOgZ99Jv0bN  1734
+#> # ℹ 31 more rows
+```
+
+The three parts are:
+
+| Part | Means | Examples |
+|:-----|:------|:---------|
+| `dx` | What | The ID of a data element or an indicator |
+| `pe` | When | `"202401"`, `"2024"`, `"LAST_12_MONTHS"` |
+| `ou` | Where | The ID of a place, `"LEVEL-2"`, `"USER_ORGUNIT"` |
+
+## 4. Choose your columns
+
+After `%.d%`, a part gets a column. After `%.f%`, it only says which data you want. This gives one total for each data element:
+
+``` r
+get_analytics(
+  dx %.d% c("lYsfXxCw6Qi", "GxlrIgMyEf4"),
+  pe %.f% "LAST_YEAR",
+  ou %.f% provinces$id
+)
+#> # A tibble: 2 × 2
+#>   dx          value
+#>   <chr>       <dbl>
+#> 1 lYsfXxCw6Qi  9653
+#> 2 GxlrIgMyEf4  4609
+```
+
+To get names in place of IDs, add `return_type = "name"`.
+
+## What else is there?
+
+| You want | Use |
+|:---------|:----|
+| A table with the names of places and months | [`get_analytics_by_level()`](../reference/experimental-functions/get-analytics-by-level.md) |
+| Which clinics have reported | [`get_data_sets_by_level()`](../reference/experimental-functions/get-data-sets-by-level.md) |
+| Values as they were typed in | [`get_data_value_sets()`](../reference/dhis2-analytics/get-data-value-sets.md) |
+| Values that look wrong | [`get_analytics_outliers()`](../reference/dhis2-analytics/get-analytics-outliers.md) |
+| People and their visits | [`get_tracked_entities()`](../reference/dhis2-tracker/get-tracked-entities.md), [`get_events()`](../reference/dhis2-tracker/get-events.md) |
+| Boundaries for a map | [`get_geo_features()`](../reference/dhis2-system-utilities/get-geo-features.md) |
+
+There's a guide for each of these at <https://khisr.damurka.com>.
+
+
+# Start here
+
+
+- [Sign in](https://khisr.damurka.com/articles/start-here/set-your-credentials.md)
+- [Find names and IDs](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md)
+- [What, when and where](https://khisr.damurka.com/articles/start-here/data-dimensions.md)
+- [Dates and periods](https://khisr.damurka.com/articles/start-here/date-format.md)
+
+
+# Sign in
+
+Sign in to a DHIS2 server from R with a file, a token or a password, and keep them out of your code.
+
+khisr signs in to DHIS2 as you, and sees what you can see. You need an account on the server.
+
+#### A file (best)
+
+Your password stays out of your code.
+
+### 1. Make a file called secret.json
+
+```json {secret.json}
+{
+  "credentials": {
+    "username": "your-username",
+    "password": "your-password",
+    "server": "https://dhis2.example.org"
+  }
+}
+```
+
+### 2. Tell khisr where it is
+
+```r
+library(khisr)
+khis_cred(config_path = "path/to/secret.json")
+```
+
+#### A token
+
+A token is a password for scripts. You can turn it off without changing your own, so it's best for anything that runs by itself.
+
+Make one in your DHIS2 account settings, then put it in the file:
+
+```json {secret.json}
+{
+  "credentials": {
+    "token": "d2pat_...",
+    "server": "https://dhis2.example.org"
+  }
+}
+```
+
+A token takes the place of the name and password. You can't use both.
+
+#### In the code
+
+Fine for a quick try. Take it out before you share the file.
+
+```r
+khis_cred(
+  username = "your-username",
+  password = "your-password",
+  server = "https://dhis2.example.org"
+)
+```
+
+> **Don't put secret.json on GitHub**
+>
+> Anyone who finds it can sign in as you. In a project that uses Git, add it to `.gitignore`:
+>
+> ```r
+> usethis::use_git_ignore("secret.json")
+> ```
+
+## Check that it worked
+
+[`khis_cred()`](../../reference/authorization-credentials/khis-cred.md) asks the server who you are. If the details are wrong, it stops and says why. To see who you're signed in as, and where:
+
+```r
+khis_display_name()
+khis_base_url()
+```
+
+## The address of the server
+
+Use the address you see before `/dhis-web-…` or `/apps`:
+
+| You see | Use |
+|---|---|
+| `https://dhis2.example.org/dhis-web-dashboard` | `https://dhis2.example.org` |
+| `https://example.org/hmis/dhis-web-login` | `https://example.org/hmis` |
+
+## On another computer
+
+For a report that runs by itself, keep the token in the computer's settings, and read it from there:
+
+```r
+khis_cred(
+  token = Sys.getenv("DHIS2_TOKEN"),
+  server = "https://dhis2.example.org"
+)
+```
+
+**On GitHub Actions**
+
+Add a repository secret called `DHIS2_TOKEN`, then pass it to the step that runs R:
+
+```yaml
+- name: Make the report
+  run: Rscript report.R
+  env:
+    DHIS2_TOKEN: ${{ secrets.DHIS2_TOKEN }}
+```
+
+## Change to another server
+
+khisr is signed in to one server at a time. To change, sign in again:
+
+```r
+khis_cred(config_path = "kenya.json")
+kenya <- get_organisation_units(level %.eq% 1)
+
+khis_cred(config_path = "laos.json")
+laos <- get_organisation_units(level %.eq% 1)
+```
+
+## Sign out
+
+```r
+khis_cred_clear()
+```
+
+khisr also forgets you when R closes.
+
+
+# Find names and IDs
+
+DHIS2 knows everything by an ID. Search for data elements, places and data sets by name, and get the IDs that khisr's other functions ask for.
+
+DHIS2 gives everything an ID, such as `lYsfXxCw6Qi`. You find IDs by searching for names.
+
+### 1. Choose a function
+There's one for each kind of thing: [`get_data_elements()`](../../reference/dhis2-metadata/metadata-helpers.md), [`get_organisation_units()`](../../reference/dhis2-metadata/metadata-helpers.md), [`get_data_sets()`](../../reference/dhis2-metadata/metadata-helpers.md), and [about 25 more](#every-search-function).
+
+### 2. Say what you're looking for
+
+``` r
+malaria <- get_data_elements(name %.like% "malaria")
+```
+
+### 3. Use the IDs
+You get a table with an `id` and a `name`:
+
+``` r
+get_analytics(
+  dx %.d% malaria$id,
+  pe %.d% "LAST_YEAR",
+  ou %.d% "USER_ORGUNIT"
+)
+```
+
+> **Look before you use it all**
+>
+> A search for "malaria" can find a hundred data elements. Look at the table first, and keep the rows you want.
+
+## Ways to match
+
+| You want | Write |
+|---|---|
+| Exactly this | `name %.eq% "Nairobi"` |
+| These letters, anywhere | `name %.like% "malaria"` |
+| The start | `name %.^like% "MAL"` |
+| The end | `name %.like$% "deaths"` |
+| One from a list | `id %.in% c("lYsfXxCw6Qi", "GxlrIgMyEf4")` |
+| Not this | `name %.ne% "Test"` |
+| More than, or less than | `level %.gt% 2`, `level %.lt% 4` |
+| Has nothing in it | `metadata_filter("code", "null", NULL)` |
+
+`%.like%` doesn't mind capital letters. For exact capitals, use `%.Like%`. [Every operator](https://khisr.damurka.com/reference/dhis2-metadata/metadata-filter.md)
+
+## More than one rule
+
+Separate them with commas. A result has to match all of them:
+
+``` r
+get_organisation_units(
+  level %.eq% 2,
+  name %.like% "north"
+)
+```
+
+## Look inside something else
+
+A dot reaches into what something belongs to. Data elements in any group with "malaria" in its name:
+
+``` r
+get_data_elements(dataElementGroups.name %.like% "malaria")
+```
+
+The places inside one county:
+
+``` r
+get_organisation_units(parent.id %.eq% "W6sNfkJcXGC")
+```
+
+## Get more columns
+
+You get `id` and `name`. Ask for others with `fields`:
+
+``` r
+get_organisation_units(
+  level %.eq% 2,
+  fields = c("id", "name", "code", "openingDate")
+)
+```
+
+Use `fields = ":all"` to see everything there is.
+
+**What does a filter look like to DHIS2?**
+
+Each one becomes a small piece of text. You can see it without signing in:
+
+``` r
+name %.like% "malaria"
+```
+
+```output
+<spliced>
+$filter
+[1] "name:ilike:malaria"
+```
+
+## Every search function
+
+#### Data
+
+| You want | Use |
+|---|---|
+| Data elements | [`get_data_elements()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Their groups | [`get_data_element_groups()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Indicators | [`get_indicators()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Data sets | [`get_data_sets()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Age groups, sex and other splits | [`get_category_option_combos()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+
+#### Places
+
+| You want | Use |
+|---|---|
+| Counties, clinics and other places | [`get_organisation_units()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Names of the levels | [`get_organisation_unit_levels()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Groups, such as private clinics | [`get_organisation_unit_groups()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Sets of groups | [`get_organisation_unit_groupsets()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+
+#### Programmes
+
+| You want | Use |
+|---|---|
+| Programmes | [`get_programs()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Their stages | [`get_program_stages()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| Kinds of tracked things | [`get_tracked_entity_types()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+| What's recorded about them | [`get_tracked_entity_attributes()`](../../reference/dhis2-metadata/metadata-helpers.md) |
+
+#### Anything else
+
+[`get_metadata()`](../../reference/dhis2-metadata/get-metadata.md) takes the name DHIS2 uses for it:
+
+``` r
+get_metadata("dashboards", name %.like% "malaria")
+```
+
+[See them all](https://khisr.damurka.com/reference/dhis2-metadata/metadata-helpers.md)
+
+
+# What, when and where
+
+DHIS2 describes every number by what it counts, when, and where. Learn how to ask khisr for each one, and when to use a filter.
+
+Every number in DHIS2 answers three things. DHIS2 calls them dimensions.
+
+- **What** was counted: `dx`
+- **When** it happened: `pe`
+- **Where** it happened: `ou`
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.d% "LAST_12_MONTHS",
+  ou %.d% "W6sNfkJcXGC"
+)
+```
+
+## A column, or only a filter?
+
+#### %.d% gives a column
+
+You get a row for each month:
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.d% "LAST_12_MONTHS",
+  ou %.d% "W6sNfkJcXGC"
+)
+```
+
+#### %.f% only filters
+
+The twelve months are added up, and there's no column for them:
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.f% "LAST_12_MONTHS",
+  ou %.d% "W6sNfkJcXGC"
+)
+```
+
+> **Which one?**
+>
+> If you'd put it on a chart, use `%.d%`. If it only says which data you want, use `%.f%`.
+
+## What: dx
+
+| You want | Write |
+|---|---|
+| A data element, such as cases | Its ID: `"lYsfXxCw6Qi"` |
+| An indicator, such as a rate | Its ID |
+| How many reports came in | The data set's ID and what you want: `"VEM58nY22sO.REPORTING_RATE"` |
+| Everything in a group | `"DE_GROUP-<group ID>"` |
+
+[Find an ID](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md)
+
+## When: pe
+
+| You want | Write |
+|---|---|
+| January 2024 | `"202401"` |
+| All of 2024 | `"2024"` |
+| Last year | `"LAST_YEAR"` |
+| Each of the last 12 months | `"LAST_12_MONTHS"` |
+
+[Every way to write a period](https://khisr.damurka.com/articles/start-here/date-format.md)
+
+## Where: ou
+
+| You want | Write |
+|---|---|
+| One place | Its ID: `"W6sNfkJcXGC"` |
+| Every county | `"LEVEL-2"` |
+| The clinics in one county | `c("W6sNfkJcXGC", "LEVEL-5")` |
+| Your own place | `"USER_ORGUNIT"` |
+| The places just under yours | `"USER_ORGUNIT_CHILDREN"` |
+| A group of places | `"OU_GROUP-<group ID>"` |
+
+Levels have different names in each country. [More on levels](https://khisr.damurka.com/articles/guides/by-level.md#what-is-a-level)
+
+## Split it further
+
+| You want | Use |
+|---|---|
+| Age, sex and other splits | `co %.d% "all"` |
+| Who paid for it, or which project | `ao %.d% "all"` |
+| Public or private clinics | The ID of a group set, such as `J5jldMd8OHv %.d% c("group-1", "group-2")` |
+
+To find a group set and its groups:
+
+``` r
+get_organisation_unit_groupsets()
+get_organisation_unit_groups(groupSets.name %.eq% "Facility Ownership")
+```
+
+> **These are totals**
+>
+> [`get_analytics()`](../../reference/dhis2-analytics/get-analytics.md) gives numbers for places. For data about each person, see [Get data about people](https://khisr.damurka.com/articles/guides/tracker.md).
+
+
+# Dates and periods
+
+How to write a day, a month, a quarter or "last year" so that DHIS2 understands it, and how to make many at once in R.
+
+DHIS2 uses two ways to write time. Which one depends on the function.
+
+| Function | Write | Example |
+|---|---|---|
+| [`get_analytics()`](../../reference/dhis2-analytics/get-analytics.md) and other totals, in `pe` | A period | `"202403"` |
+| Anything with a `start_date` or `end_date` | A date | `"2024-03-20"` |
+| [`get_events()`](../../reference/dhis2-tracker/get-events.md) and data about people | A date | `occurred_after = "2024-03-20"` |
+
+## A fixed time
+
+| Time | Write | Example |
+|---|---|---|
+| Day | `yyyyMMdd` | `20240315` is 15 March 2024 |
+| Week | `yyyyWn` | `2024W10` is week 10 |
+| Month | `yyyyMM` | `202403` is March 2024 |
+| Quarter | `yyyyQn` | `2024Q1` is January to March |
+| Half a year | `yyyySn` | `2024S1` is January to June |
+| Year | `yyyy` | `2024` |
+| Financial year from July | `yyyyJuly` | `2024July` is July 2024 to June 2025 |
+
+**Less common ones**
+
+| Time | Write | Example |
+|---|---|---|
+| Two weeks | `yyyyBiWn` | `2024BiW1` is weeks 1 and 2 |
+| Two months | `yyyyMMB` | `202401B` is January and February |
+| Half a year from April | `yyyyAprilSn` | `2024AprilS1` is April to September |
+| Financial year from April | `yyyyApril` | `2024April` |
+| Financial year from October | `yyyyOct` | `2024Oct` |
+| Week from Wednesday | `yyyyWedWn` | `2024WedW5` |
+| Week from Thursday | `yyyyThuWn` | `2024ThuW6` |
+| Week from Saturday | `yyyySatWn` | `2024SatW7` |
+| Week from Sunday | `yyyySunWn` | `2024SunW8` |
+
+To see what your server uses, run [`get_period_types()`](../../reference/dhis2-metadata/metadata-helpers.md).
+
+## A time that moves
+
+These follow today's date, so a report that runs each month never needs changing.
+
+#### Months
+
+| Write | You get |
+|---|---|
+| `THIS_MONTH`, `LAST_MONTH` | One month |
+| `LAST_3_MONTHS`, `LAST_12_MONTHS` | One for each month |
+| `MONTHS_THIS_YEAR`, `MONTHS_LAST_YEAR` | One for each month of the year |
+| `LAST_6_BIMONTHS` | One for every two months |
+
+#### Quarters
+
+| Write | You get |
+|---|---|
+| `THIS_QUARTER`, `LAST_QUARTER` | One quarter |
+| `LAST_4_QUARTERS` | One for each quarter |
+| `QUARTERS_THIS_YEAR`, `QUARTERS_LAST_YEAR` | One for each quarter of the year |
+| `THIS_SIX_MONTH`, `LAST_SIX_MONTH` | Half a year |
+
+#### Years
+
+| Write | You get |
+|---|---|
+| `THIS_YEAR`, `LAST_YEAR` | One year |
+| `LAST_5_YEARS`, `LAST_10_YEARS` | One for each year |
+| `THIS_FINANCIAL_YEAR`, `LAST_FINANCIAL_YEAR` | One financial year |
+| `LAST_5_FINANCIAL_YEARS` | One for each financial year |
+
+#### Weeks
+
+| Write | You get |
+|---|---|
+| `THIS_WEEK`, `LAST_WEEK` | One week |
+| `LAST_4_WEEKS`, `LAST_12_WEEKS`, `LAST_52_WEEKS` | One for each week |
+
+> **LAST_12_MONTHS isn't LAST_YEAR**
+>
+> `LAST_12_MONTHS` ends last month, and gives a number for each one. `LAST_YEAR` is one number, for January to December.
+
+## Make many at once
+
+Every month of 2024:
+
+``` r
+paste0("2024", sprintf("%02d", 1:12))
+```
+
+```output
+ [1] "202401" "202402" "202403" "202404" "202405" "202406" "202407" "202408"
+ [9] "202409" "202410" "202411" "202412"
+```
+
+Every quarter of two years:
+
+``` r
+paste0(rep(2023:2024, each = 4), "Q", 1:4)
+```
+
+```output
+[1] "2023Q1" "2023Q2" "2023Q3" "2023Q4" "2024Q1" "2024Q2" "2024Q3" "2024Q4"
+```
+
+Then give them all to `pe`:
+
+```r
+months <- paste0("2024", sprintf("%02d", 1:12))
+
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.d% months,
+  ou %.d% "USER_ORGUNIT"
+)
+```
+
+## Turn a period back into a date
+
+``` r
+period <- c("202401", "202402", "202403")
+
+as.Date(paste0(period, "01"), format = "%Y%m%d")
+```
+
+```output
+[1] "2024-01-01" "2024-02-01" "2024-03-01"
+```
+
+
+# Guides
+
+
+- [Recipes](https://khisr.damurka.com/articles/guides/recipes.md)
+- [Get tables with names](https://khisr.damurka.com/articles/guides/by-level.md)
+- [Get data about people](https://khisr.damurka.com/articles/guides/tracker.md)
+- [Check the data](https://khisr.damurka.com/articles/guides/check-data-quality.md)
+- [Maps, SQL views and settings](https://khisr.damurka.com/articles/guides/server-tools.md)
+
+
+# Recipes
+
+Ready-made khisr questions to copy. Totals by month, one county against another, rates, charts and files for Excel.
+
+Copy one, then change the IDs. The IDs here are examples, and yours will be different. [Find yours](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md)
+
+``` r
+library(khisr)
+library(dplyr)
+library(ggplot2)
+
+khis_cred(config_path = "path/to/secret.json")
+```
+
+## One number for each month
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.d% "LAST_12_MONTHS",
+  ou %.f% "USER_ORGUNIT"
+)
+```
+
+`ou` has `%.f%`, so you get no column for the place. The numbers are for all the places you can see.
+
+## One number for each county
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.f% "LAST_YEAR",
+  ou %.d% "LEVEL-2",
+  return_type = "name"
+)
+```
+
+`LEVEL-2` means every place on the second level. `return_type = "name"` gives names in place of IDs.
+
+## The clinics in one county
+
+Give the county and the level together:
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.d% "2024",
+  ou %.d% c("W6sNfkJcXGC", "LEVEL-5")
+)
+```
+
+## Between two dates
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  ou %.d% "USER_ORGUNIT",
+  pe %.d% "all",
+  startDate = "2024-03-01",
+  endDate = "2024-08-31"
+)
+```
+
+## Split by age or sex
+
+`co` is how DHIS2 splits a number:
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  co %.d% "all",
+  pe %.f% "LAST_YEAR",
+  ou %.f% "USER_ORGUNIT",
+  return_type = "name"
+)
+```
+
+## Who has sent in their reports
+
+Put the kind of number after the data set's ID:
+
+``` r
+get_analytics(
+  dx %.d% "VEM58nY22sO.REPORTING_RATE",
+  pe %.d% "LAST_12_MONTHS",
+  ou %.d% "LEVEL-2"
+)
+```
+
+**The other numbers you can ask for**
+
+| Write | You get |
+|---|---|
+| `REPORTING_RATE` | Reports sent, as a percentage |
+| `REPORTING_RATE_ON_TIME` | Reports sent on time, as a percentage |
+| `ACTUAL_REPORTS` | How many were sent |
+| `EXPECTED_REPORTS` | How many there should be |
+
+## Turn a month into a date
+
+DHIS2 writes March 2024 as `202403`. For a chart, make it a date:
+
+``` r
+as.Date(paste0("202403", "01"), format = "%Y%m%d")
+```
+
+```output
+[1] "2024-03-01"
+```
+
+## Draw a line for each county
+
+``` r
+get_analytics(
+  dx %.f% "lYsfXxCw6Qi",
+  pe %.d% "LAST_12_MONTHS",
+  ou %.d% "LEVEL-2"
+) |>
+  mutate(month = as.Date(paste0(pe, "01"), format = "%Y%m%d")) |>
+  ggplot(aes(month, value, colour = ou)) +
+  geom_line()
+```
+
+## Save it for Excel
+
+``` r
+cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2024-01-01", level = 2)
+
+write.csv(cases, "cases.csv", row.names = FALSE)
+```
+
+## Ask once, use it all day
+
+A big question can take minutes. Save the answer, and read it back next time:
+
+``` r
+if (!file.exists("cases.rds")) {
+  cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2020-01-01", level = 5)
+  saveRDS(cases, "cases.rds")
+}
+
+cases <- readRDS("cases.rds")
+```
+
+Delete `cases.rds` when you want fresh numbers.
+
+
+# Get tables with names
+
+Three khisr functions return tables that already have the names of places, data elements and months, so you don't join them yourself.
+
+[`get_analytics()`](../../reference/dhis2-analytics/get-analytics.md) gives you IDs or names, just as DHIS2 sends them. These three do more of the work, and give you a column for each level of place.
+
+- [Numbers](#numbers): [`get_analytics_by_level()`](../../reference/experimental-functions/get-analytics-by-level.md)
+- [Reporting rates](#reporting-rates): [`get_data_sets_by_level()`](../../reference/experimental-functions/get-data-sets-by-level.md)
+- [Places](#places): [`get_organisations_by_level()`](../../reference/experimental-functions/get-organisations-by-level.md)
+
+> **These are experimental**
+>
+> They work, but their arguments may still change in a later version.
+
+## What is a level?
+
+DHIS2 keeps places in a tree. In Kenya it goes like this:
+
+```mermaid
+flowchart TD
+  A[1. Country] --> B[2. County]
+  B --> C[3. Sub-county]
+  C --> D[4. Ward]
+  D --> E[5. Health facility]
+```
+
+Other countries have other levels. See yours:
+
+``` r
+get_organisation_unit_levels(fields = c("level", "name"))
+```
+
+## Numbers
+
+``` r
+cases <- get_analytics_by_level(
+  element_ids = c("lYsfXxCw6Qi", "GxlrIgMyEf4"),
+  start_date = "2024-01-01",
+  end_date = "2024-12-31",
+  level = 3
+)
+```
+
+Your table has:
+
+| Columns | What's in them |
+|---|---|
+| One for each level, down to yours | Such as `country`, `county` and `subcounty` |
+| `element` | The data element's name |
+| `category` | The split, such as an age group |
+| `period`, `month`, `year` | When |
+| `value` | The number |
+
+You get a row for every month. Add them up yourself:
+
+``` r
+cases |>
+  dplyr::summarise(cases = sum(value), .by = c(county, year))
+```
+
+## Reporting rates
+
+How many clinics sent in their reports:
+
+``` r
+get_data_sets_by_level(
+  dataset_ids = "VEM58nY22sO",
+  start_date = "2024-01-01",
+  level = 2
+)
+```
+
+Each month has reports expected, reports sent, and the rate. It also says how many were on time.
+
+## Places
+
+Every sub-county, with its county and country beside it:
+
+``` r
+get_organisations_by_level(level = 3)
+```
+
+There's an ID next to each name, such as `county_id`. Join on the ID: two places can share a name.
+
+## Only some places
+
+Give their IDs in `org_ids`:
+
+``` r
+get_analytics_by_level(
+  element_ids = "lYsfXxCw6Qi",
+  start_date = "2024-01-01",
+  level = 5,
+  org_ids = "W6sNfkJcXGC"
+)
+```
+
+> **Level 5 can be very big**
+>
+> Every clinic, every month and every age group is a lot of rows. Start with one month and one county.
+
+
+# Get data about people
+
+Get patients, the programmes they joined and each of their visits from DHIS2 Tracker, and unpack them into ordinary tables.
+
+[`get_analytics()`](../../reference/dhis2-analytics/get-analytics.md) gives totals. DHIS2 Tracker keeps a record for each person, and these functions read it.
+
+> **These are patients' records**
+>
+> They can have names, phone numbers and test results. Only take what you need, keep it safe, and never put it on GitHub.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  A[Person<br>tracked entity] --> B[Joins a programme<br>enrolment]
+  B --> C[First visit<br>event]
+  B --> D[Next visit<br>event]
+  A -.- E[Mother, or a contact<br>relationship]
+```
+
+| You want | Use |
+|---|---|
+| The people | [`get_tracked_entities()`](../../reference/dhis2-tracker/get-tracked-entities.md) |
+| When each one joined | [`get_enrollments()`](../../reference/dhis2-tracker/get-enrollments.md) |
+| Their visits, and what was recorded | [`get_events()`](../../reference/dhis2-tracker/get-events.md) |
+| Who is linked to whom | [`get_relationships()`](../../reference/dhis2-tracker/get-relationships.md) |
+
+## Get the people
+
+### 1. Find the programme
+
+``` r
+get_programs(name %.like% "antenatal")
+```
+
+### 2. Say where
+
+``` r
+people <- get_tracked_entities(
+  program = "PREnRHSp3be",
+  org_units = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  fields = c("trackedEntity", "orgUnit", "attributes")
+)
+```
+
+`DESCENDANTS` means this place and everything under it. Without `attributes` in `fields`, you get the people but not what's recorded about them.
+
+### 3. Unpack what's recorded
+`attributes` holds a small list for each person. This makes a row for each thing recorded:
+
+``` r
+people |>
+  dplyr::select(trackedEntity, attributes) |>
+  tidyr::unnest_longer(attributes) |>
+  tidyr::unnest_wider(attributes, names_sep = "_")
+```
+
+## Choose the places
+
+| `org_unit_mode` | Which places |
+|---|---|
+| `SELECTED` | Only the one you name |
+| `CHILDREN` | That one, and those just under it |
+| `DESCENDANTS` | That one, and everything under it |
+| `ACCESSIBLE` | Everything you can see |
+| `CAPTURE` | Everywhere you can enter data |
+| `ALL` | The whole server, if you're allowed |
+
+[`get_events()`](../../reference/dhis2-tracker/get-events.md) takes one place, in `org_unit`. The others take several, in `org_units`.
+
+## Find some of the people
+
+Put the ID of what's recorded on the left. These have a `t` in them, for tracker:
+
+``` r
+get_tracked_entities(
+  program = "PREnRHSp3be",
+  org_units = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  mTYYajEhlPY %.tsw% "Jo"
+)
+```
+
+The ways to match are:
+
+| You want | Write |
+|---|---|
+| Exactly this, or not this | `%.teq%`, `%.tne%` |
+| The start, or the end | `%.tsw%`, `%.tew%` |
+| Anywhere | `%.tlike%` |
+| One from a list | `%.tin%` |
+| More than, or at least | `%.tgt%`, `%.tge%` |
+| Less than, or at most | `%.tlt%`, `%.tle%` |
+| Has nothing in it | `tracked_entity_filter("mTYYajEhlPY", "null", NULL)` |
+
+> **Not the same as %.like%**
+>
+> `%.like%` and `%.eq%` are for [names and IDs](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md). Here you need the ones with a `t`.
+
+To find the IDs, use [`get_tracked_entity_attributes()`](../../reference/dhis2-metadata/metadata-helpers.md).
+
+## Get their visits
+
+``` r
+visits <- get_events(
+  program = "PREnRHSp3be",
+  org_unit = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  occurred_after = "2024-01-01",
+  occurred_before = "2024-06-30"
+)
+```
+
+What was recorded at each visit is in `dataValues`. Unpack it the same way:
+
+``` r
+visits |>
+  dplyr::select(event, occurredAt, dataValues) |>
+  tidyr::unnest_longer(dataValues) |>
+  tidyr::unnest_wider(dataValues, names_sep = "_")
+```
+
+## Get when they joined
+
+``` r
+get_enrollments(
+  program = "PREnRHSp3be",
+  org_units = "IWp9dQGM0bS",
+  org_unit_mode = "DESCENDANTS",
+  enrolled_after = "2024-01-01"
+)
+```
+
+## See who is linked
+
+Give one person, one enrolment or one event:
+
+``` r
+get_relationships(tracked_entity = "qkU5JI6SQcd")
+```
+
+## Only need a count?
+
+Then don't download people at all. Let DHIS2 count:
+
+``` r
+get_event_analytics_aggregate(
+  program = "PREnRHSp3be",
+  stage = "mj1stImcUCi",
+  pe %.d% "LAST_12_MONTHS",
+  ou %.d% "USER_ORGUNIT"
+)
+```
+
+There are four of these:
+
+| You want | Visits | Joined |
+|---|---|---|
+| Totals | [`get_event_analytics_aggregate()`](../../reference/dhis2-analytics/get-event-analytics-aggregate.md) | [`get_enrollment_analytics_aggregate()`](../../reference/dhis2-analytics/get-enrollment-analytics-aggregate.md) |
+| A row for each one | [`get_event_analytics()`](../../reference/dhis2-analytics/get-event-analytics.md) | [`get_enrollment_analytics()`](../../reference/dhis2-analytics/get-enrollment-analytics.md) |
+
+> **You get everything**
+>
+> DHIS2 sends its answers in pages. khisr asks for all of them and joins them, so there's nothing to do. `page_size` only changes how many come at a time.
+
+
+# Check the data
+
+Before you trust a number from DHIS2, check who reported, look for values that seem wrong, and see who changed them.
+
+A number that suddenly falls can mean fewer sick people, or fewer reports. Check in this order:
+
+```mermaid
+flowchart LR
+  A[Did everyone<br>report?] --> B[Does any value<br>look wrong?]
+  B --> C[What was<br>typed in?]
+  C --> D[Who<br>changed it?]
+```
+
+### 1. Did everyone report?
+
+``` r
+get_data_sets_by_level(
+  dataset_ids = "VEM58nY22sO",
+  start_date = "2024-01-01",
+  level = 2
+)
+```
+
+To see who marked a report as complete, and when:
+
+``` r
+get_complete_data_set_registrations(
+  data_sets = "VEM58nY22sO",
+  org_units = "W6sNfkJcXGC",
+  children = TRUE,
+  periods = "202401"
+)
+```
+
+### 2. Does any value look wrong?
+An outlier is a value far from the others for the same place:
+
+``` r
+get_analytics_outliers(
+  data_elements = "lYsfXxCw6Qi",
+  org_units = "W6sNfkJcXGC",
+  start_date = "2024-01-01",
+  end_date = "2024-12-31"
+)
+```
+
+DHIS2 can also have rules, such as "tests can't be fewer than positive tests". To see which were broken:
+
+``` r
+get_validation_results(
+  org_units = "W6sNfkJcXGC",
+  start_date = "2024-01-01",
+  end_date = "2024-12-31"
+)
+```
+
+### 3. What was typed in?
+
+``` r
+get_data_value_sets(
+  data_elements = "lYsfXxCw6Qi",
+  org_units = "W6sNfkJcXGC",
+  children = TRUE,
+  periods = "202401"
+)
+```
+
+You see each value, who entered it, when, and any comment.
+
+### 4. Who changed it?
+
+``` r
+get_data_value_audits(
+  data_elements = "lYsfXxCw6Qi",
+  org_units = "W6sNfkJcXGC",
+  periods = "202401"
+)
+```
+
+> **Use children = TRUE**
+>
+> Values are usually typed in at a clinic. Without `children = TRUE`, you ask only about the place you named, and often get nothing.
+
+## Choose how outliers are found
+
+| `algorithm` | Compares each value to | Good for |
+|---|---|---|
+| `"Z_SCORE"` | The average | A quick look. This is the default |
+| `"MOD_Z_SCORE"` | The middle value | Data that already has a few wild values |
+| `"MIN_MAX"` | Limits set in DHIS2 | Data with agreed limits |
+
+A higher `threshold` finds fewer.
+
+## If you're not allowed
+
+Outliers and validation results need extra rights in DHIS2. If you see `403` or "not authorised", ask the people who run your server for:
+
+- Outlier detection
+- Validation analysis
+
+
+# Maps, SQL views and settings
+
+Get boundaries for a map, run an SQL view, read the data store, and see which version of DHIS2 your server runs.
+
+## Which version is it?
+
+``` r
+get_system_info()$version
+```
+
+If your code must keep working after an upgrade, stay on one version of the API:
+
+``` r
+khis_cred(config_path = "path/to/secret.json", api_version = "40")
+```
+
+## Get places for a map
+
+``` r
+counties <- get_geo_features(org_units = "LEVEL-2")
+```
+
+Each place has a `name` and its `coordinates`: a point for a clinic, and a boundary for a county.
+
+### 1. Keep the clinics
+
+``` r
+clinics <- get_geo_features(org_units = c("W6sNfkJcXGC", "LEVEL-5"))
+```
+
+### 2. Split the point in two
+The coordinates are text, such as `[36.82,-1.29]`. The first number is east to west, the second is north to south:
+
+``` r
+point <- "[36.82,-1.29]"
+
+as.numeric(strsplit(gsub("\\[|\\]", "", point), ",")[[1]])
+```
+
+```output
+[1] 36.82 -1.29
+```
+
+### 3. Draw them
+Use [leaflet](https://rstudio.github.io/leaflet/) for a map you can move, or [sf](https://r-spatial.github.io/sf/) for one to print.
+
+## Run an SQL view
+
+An SQL view is a question that somebody saved on the server.
+
+``` r
+get_sql_views(name %.like% "facility")
+
+get_sql_view_data("the-view-id")
+```
+
+If the view asks for something, give it by name:
+
+``` r
+get_sql_view_data("the-view-id", variables = c(orgUnit = "W6sNfkJcXGC"))
+```
+
+You can only run the views that are shared with you.
+
+## Read the data store
+
+Apps on DHIS2 keep their settings here, in a drawer (a namespace) with labels (keys).
+
+``` r
+get_data_store_namespaces()
+get_data_store_keys("a-namespace")
+get_data_store_value("a-namespace", "a-key")
+```
+
+For the settings that only you can see, add `store = "user"`.
+
+## Look at files
+
+``` r
+get_file_resources(contentType %.like% "image")
+```
+
+This gives each file's name, type and size. It doesn't download the file.
+
+## Who am I?
+
+``` r
+khis_display_name()
+get_user_profile()
+```
+
+
+# Help
+
+
+- [Fix a problem](https://khisr.damurka.com/articles/help/problems.md)
+
+
+# Fix a problem
+
+What khisr's messages mean, why a table comes back empty, and how to make a slow question faster.
+
+## Messages
+
+**Missing credentials**
+
+You haven't signed in since R started. Run [`khis_cred()`](../../reference/authorization-credentials/khis-cred.md) again. [Sign in](https://khisr.damurka.com/articles/start-here/set-your-credentials.md)
+
+**Failed to retrieve user profile, or 401**
+
+khisr couldn't sign in. DHIS2 doesn't accept your name, password or token. Check:
+
+- That you can sign in to the website with them
+- That your account isn't locked
+- That a token hasn't run out
+- The `server` address
+
+**403, or not authorised**
+
+You're signed in, but not allowed to see this. Ask the people who run your server.
+
+**409, or Conflict**
+
+Something in the question is wrong or missing. It's often an ID that isn't on this server, or a question with no place or period.
+
+**Unsupported content type 'text/html'**
+
+A web page came back in place of data. Usually the `server` address is wrong. Use the address before `/api` or `/dhis-web-…`:
+
+```r
+khis_cred(config_path = "path/to/secret.json")
+khis_base_url()
+```
+
+**502 or 504, or a timeout**
+
+The question was too big for the server. [Make it smaller](#its-slow)
+
+## The table is empty
+
+Change one thing at a time:
+
+### 1. Try a time you know has data
+Use a whole year, such as `pe %.d% "2023"`.
+
+### 2. Try the top of the tree
+Use `ou %.d% "USER_ORGUNIT"`. If that works, the place is the problem.
+
+### 3. Check the ID
+
+``` r
+get_data_elements(id %.eq% "lYsfXxCw6Qi")
+```
+
+An ID from one country's server doesn't work on another's.
+
+### 4. Look at what was typed in
+DHIS2 works out its totals overnight. Today's numbers may only be in [`get_data_value_sets()`](../../reference/dhis2-analytics/get-data-value-sets.md).
+
+## It's slow
+
+- Ask for one year at a time, then join them with `dplyr::bind_rows()`
+- Ask for counties, not clinics
+- Use `%.f%` for anything you don't need a column for
+- Wait longer: add `timeout = 300`
+- Try more times: add `retry = 5`
+- [Save the answer](https://khisr.damurka.com/articles/guides/recipes.md#ask-once-use-it-all-day), and read it back
+
+One year at a time looks like this:
+
+``` r
+years <- 2020:2024
+
+cases <- lapply(years, function(year) {
+  get_analytics(
+    dx %.d% "lYsfXxCw6Qi",
+    pe %.d% paste0(year, sprintf("%02d", 1:12)),
+    ou %.d% "LEVEL-3"
+  )
+}) |>
+  dplyr::bind_rows()
+```
+
+## See what's being sent
+
+``` r
+get_analytics(
+  dx %.d% "lYsfXxCw6Qi",
+  pe %.d% "LAST_YEAR",
+  ou %.d% "USER_ORGUNIT",
+  verbosity = 1
+)
+```
+
+Your password and token aren't shown.
+
+## Too many messages
+
+``` r
+options(khis_quiet = TRUE)
+```
+
+For one piece of code only, use [`with_khis_quiet()`](../../reference/authorization-credentials/khisr-configuration.md):
+
+``` r
+with_khis_quiet(
+  khis_cred(config_path = "path/to/secret.json")
+)
+```
+
+## Still stuck?
+
+[Open an issue](https://github.com/damurka/khisr/issues) with the message and your code. Leave out your password, your token, and anything about patients.
+
+
+# Reference
+
+
+## Authorization Credentials
+
+Set and securely store the DHIS2 authorization credentials
+
+| Topic | Description |
+|---|---|
+| [`khis_cred()`](./authorization-credentials/khis-cred.md) | Sets DHIS2 Credentials |
+| [`khis_has_cred()`](./authorization-credentials/khis-has-cred.md) | Check if DHIS2 Credentials are Available |
+| [`khis_cred_clear()`](./authorization-credentials/khis-cred-clear.md) | Clear the Credentials from Memory |
+| [`khis_username()`](./authorization-credentials/khis-username.md) | Retrieve the Configured Username |
+| [`khis_display_name()`](./authorization-credentials/khis-display-name.md) | Retrieve the Configured Display Name |
+| [`khis_base_url()`](./authorization-credentials/khis-base-url.md) | Retrieve the Configured DHIS2 API Base URL |
+| [`khis_api_version()`](./authorization-credentials/khis-api-version.md) | Retrieve the Configured DHIS2 API Version |
+| [`khisr-configuration`](./authorization-credentials/khisr-configuration.md) | khisr Configuration |
+
+## DHIS2 Metadata
+
+Download metadata information from DHIS2
+
+| Topic | Description |
+|---|---|
+| [`get_metadata()`](./dhis2-metadata/get-metadata.md) | Get Metadata from a DHIS2 Instance |
+| [`metadata-helpers`](./dhis2-metadata/metadata-helpers.md) | DHIS2 Metadata Helper Functions |
+| [`metadata-filter`](./dhis2-metadata/metadata-filter.md) | Metadata Filter |
+
+## DHIS2 Analytics
+
+To access analytical, aggregated data in DHIS2, the raw data values behind it, and data-quality checks
+
+| Topic | Description |
+|---|---|
+| [`get_analytics()`](./dhis2-analytics/get-analytics.md) | Retrieves Disaggregated Analytics Data from DHIS2 |
+| [`analytics-dimension`](./dhis2-analytics/analytics-dimension.md) | Analytics Data Dimensions |
+| [`get_data_value_sets()`](./dhis2-analytics/get-data-value-sets.md) | Get Raw Data Values from a DHIS2 Instance |
+| [`get_event_analytics()`](./dhis2-analytics/get-event-analytics.md) | Retrieves Aggregated Event Analytics Data from DHIS2 |
+| [`get_enrollment_analytics()`](./dhis2-analytics/get-enrollment-analytics.md) | Retrieves Aggregated Enrollment Analytics Data from DHIS2 |
+| [`get_event_analytics_aggregate()`](./dhis2-analytics/get-event-analytics-aggregate.md) | Get Aggregated (Pivot-Style) Event Analytics from DHIS2 |
+| [`get_enrollment_analytics_aggregate()`](./dhis2-analytics/get-enrollment-analytics-aggregate.md) | Get Aggregated (Pivot-Style) Enrollment Analytics from DHIS2 |
+| [`get_analytics_outliers()`](./dhis2-analytics/get-analytics-outliers.md) | Get Statistical Outliers from DHIS2 Analytics |
+| [`get_validation_results()`](./dhis2-analytics/get-validation-results.md) | Get Validation Rule Results from DHIS2 |
+| [`get_complete_data_set_registrations()`](./dhis2-analytics/get-complete-data-set-registrations.md) | Get Raw Data Set Completeness Registrations from a DHIS2 Instance |
+
+## DHIS2 Tracker
+
+Retrieve tracked entities, events, enrollments, and relationships from DHIS2's Tracker API
+
+| Topic | Description |
+|---|---|
+| [`get_tracked_entities()`](./dhis2-tracker/get-tracked-entities.md) | Get Tracked Entities from a DHIS2 Instance |
+| [`get_events()`](./dhis2-tracker/get-events.md) | Get Events from a DHIS2 Instance |
+| [`get_enrollments()`](./dhis2-tracker/get-enrollments.md) | Get Enrollments from a DHIS2 Instance |
+| [`get_relationships()`](./dhis2-tracker/get-relationships.md) | Get Relationships from a DHIS2 Instance |
+| [`tracked_entity_filter()`](./dhis2-tracker/tracked-entity-filter.md) | Tracked Entity Attribute Filter |
+
+## DHIS2 System & Utilities
+
+Instance information, mapping, SQL views, the key/value data store, audit history, and file resources
+
+| Topic | Description |
+|---|---|
+| [`get_system_info()`](./dhis2-system-utilities/get-system-info.md) | Get DHIS2 Instance System Information |
+| [`get_geo_features()`](./dhis2-system-utilities/get-geo-features.md) | Get Organisation Unit Geographic Features |
+| [`get_sql_views()`](./dhis2-system-utilities/get-sql-views.md) | Get SQL Views Metadata from a DHIS2 Instance |
+| [`get_sql_view_data()`](./dhis2-system-utilities/get-sql-view-data.md) | Get Data from a DHIS2 SQL View |
+| [`get_data_store_namespaces()`](./dhis2-system-utilities/get-data-store-namespaces.md) | Get DHIS2 Data Store Namespaces |
+| [`get_data_store_keys()`](./dhis2-system-utilities/get-data-store-keys.md) | Get the Keys in a DHIS2 Data Store Namespace |
+| [`get_data_store_value()`](./dhis2-system-utilities/get-data-store-value.md) | Get a Value from a DHIS2 Data Store |
+| [`get_data_value_audits()`](./dhis2-system-utilities/get-data-value-audits.md) | Get Data Value Change History from a DHIS2 Instance |
+| [`get_file_resources()`](./dhis2-system-utilities/get-file-resources.md) | Get File Resources Metadata from a DHIS2 Instance |
+
+## Experimental Functions
+
+Experimental functions that formats the data in logical manner
+
+| Topic | Description |
+|---|---|
+| [`get_analytics_by_level()`](./experimental-functions/get-analytics-by-level.md) | Retrieves Analytics Table Data |
+| [`get_data_elements_with_category_options()`](./experimental-functions/get-data-elements-with-category-options.md) | Get Data Elements with Category Options |
+| [`get_data_sets_by_level()`](./experimental-functions/get-data-sets-by-level.md) | Retrieves Data Set Reporting Rate Metrics |
+| [`get_organisations_by_level()`](./experimental-functions/get-organisations-by-level.md) | Get Organisations by Level |
+
+
+# Authorization Credentials
+
+
+Set and securely store the DHIS2 authorization credentials
+
+| Topic | Description |
+|---|---|
+| [`khis_cred()`](./khis-cred.md) | Sets DHIS2 Credentials |
+| [`khis_has_cred()`](./khis-has-cred.md) | Check if DHIS2 Credentials are Available |
+| [`khis_cred_clear()`](./khis-cred-clear.md) | Clear the Credentials from Memory |
+| [`khis_username()`](./khis-username.md) | Retrieve the Configured Username |
+| [`khis_display_name()`](./khis-display-name.md) | Retrieve the Configured Display Name |
+| [`khis_base_url()`](./khis-base-url.md) | Retrieve the Configured DHIS2 API Base URL |
+| [`khis_api_version()`](./khis-api-version.md) | Retrieve the Configured DHIS2 API Version |
+| [`khisr-configuration`](./khisr-configuration.md) | khisr Configuration |
+
+
+# Sets DHIS2 Credentials
+
+
+`khis_cred()` sets the credentials for accessing a DHIS2 instance.
+
+## Usage
+
+```r
+khis_cred(
+  username = NULL,
+  password = NULL,
+  token = NULL,
+  server,
+  api_version = NULL,
+  config_path = NULL
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `username` | The DHIS2 username. Only required if neither `config_path` nor `token` is provided. |
+| `password` | The DHIS2 password. Only required if neither `config_path` nor `token` is provided. |
+| `token` | A DHIS2 [Personal Access Token](<https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/working-with-your-account/personal-access-tokens.html>), as an alternative to `username`/`password`. DHIS2 recommends tokens over Basic Authentication for scripts and integrations. Cannot be combined with `username`/`password` or `config_path`. |
+| `server` | The server URL of the DHIS2 instance. Only required if configuration file not provided. |
+| `api_version` | Optional. Pins requests to a specific DHIS2 API version (e.g. `"40"`), so calls hit `<server>/api/40/<endpoint>` instead of `<server>/api/<endpoint>`. Useful for guarding against behavioural differences between DHIS2 core versions across instances. Defaults to the server's own default API version when not set. |
+| `config_path` | An optional path to a configuration file containing either `username`/`password` or a `token`. This is considered more secure than providing credentials directly in code. |
+
+## Value
+
+Auth object
+
+## Details
+
+This function allows you to set the credentials for interacting with a DHIS2 server. You can provide `username`/`password` directly, a `token` directly, or specify a path to a configuration file containing either. Using a configuration file is recommended for improved security as it prevents credentials from being stored directly in your code.
+
+Token authentication sends `Authorization: ApiToken <token>`, confirmed by generating a real token (`POST /api/apiToken`) against a live public DHIS2 demo instance and using it to authenticate and retrieve real data; like Basic Authentication's username/password, the token is redacted and never printed in verbose/debug request output.
+
+## See also
+
+Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cred_clear`](./khis-cred-clear.md)`()`, [`khis_display_name`](./khis-display-name.md)`()`, [`khis_has_cred`](./khis-has-cred.md)`()`, [`khis_username`](./khis-username.md)`()`
+
+## Examples
+
+```r
+    # Option 1: Using a configuration file (recommended)
+    # Assuming a configuration file named "credentials.json":
+    khis_cred(config_path = "path/to/credentials.json")
+
+    # Option 2: Providing username/password directly (less secure)
+    khis_cred(username = "your_username",
+              password = "your_password",
+              server='https://<dhis2-instance>')
+
+    # Option 3: Providing a Personal Access Token directly (less secure)
+    khis_cred(token = "d2pat_...",
+              server = 'https://<dhis2-instance>')
+```
+
+
+# Check if DHIS2 Credentials are Available
+
+
+This function checks whether valid credentials are available either in the provided auth object or in the global auth credentials object.
+
+## Usage
+
+```r
+khis_has_cred(auth = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `auth` | (Optional) An auth object containing DHIS2 credentials. If not provided, the function will check the global auth object for credentials. |
+
+## Value
+
+A boolean value indicating whether valid credentials are available.
+
+## See also
+
+Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cred`](./khis-cred.md)`()`, [`khis_cred_clear`](./khis-cred-clear.md)`()`, [`khis_display_name`](./khis-display-name.md)`()`, [`khis_username`](./khis-username.md)`()`
+
+## Examples
+
+```r
+    # Set the credentials using global .auth object
+    khis_cred(username = 'DHIS2 username',
+              password = 'DHIS2 password',
+              server = 'https://<dhis2-instance>')
+
+    # Check if credentials are available. Should return TRUE
+    khis_has_cred()
+
+    # Clear global credentials
+    khis_cred_clear()
+
+    # Check if credentials are available. Should return FALSE
+    khis_has_cred()
+```
+
+
+# Clear the Credentials from Memory
+
+
+This function clears the DHIS2 credentials from memory. If an auth object is provided, it clears the credentials from that object. If no `auth` object is provided, it clears the global auth credentials.
+
+## Usage
+
+```r
+khis_cred_clear(auth = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `auth` | (Optional) An authentication object from which to clear credentials. If not provided, the credentials in the global auth object will be cleared. |
+
+## Value
+
+No return value, called for side effects.
+
+## See also
+
+Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cred`](./khis-cred.md)`()`, [`khis_display_name`](./khis-display-name.md)`()`, [`khis_has_cred`](./khis-has-cred.md)`()`, [`khis_username`](./khis-username.md)`()`
+
+## Examples
+
+``` r
+# Clear credentials from the global .auth object
+khis_cred_clear()
+```
+
+
+# Retrieve the Configured Username
+
+
+This function returns the username from the configured credentials. If an auth object is provided, it retrieves the username from that object. Otherwise, it retrieves the username from the global auth object.
+
+## Usage
+
+```r
+khis_username(auth = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `auth` | (Optional) An auth object. If not provided, the function will retrieve the username from the global auth credentials. |
+
+## Value
+
+The username as a string, or `NULL` if no credentials are available, or if the credentials were set with `token` rather than `username`/`password` (see [`khis_cred()`](./khis-cred.md)).
+
+## See also
+
+Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cred`](./khis-cred.md)`()`, [`khis_cred_clear`](./khis-cred-clear.md)`()`, [`khis_display_name`](./khis-display-name.md)`()`, [`khis_has_cred`](./khis-has-cred.md)`()`
+
+## Examples
+
+```r
+    # Set the credentials using global .auth object
+    khis_cred(username = 'DHIS2 username',
+              password = 'DHIS2 password',
+              server = 'https://<dhis2-instance>')
+
+    # View the username (expect 'DHIS2 username')
+    khis_username()
+
+    # Clear credentials
+    khis_cred_clear()
+
+    # View the username (expect 'NULL')
+    khis_username()
+```
+
+
+# Retrieve the Configured Display Name
+
+
+This function returns the display name from the configured profile in the provided auth object. If `auth` is not provided, it falls back to the global auth credentials.
+
+## Usage
+
+```r
+khis_display_name(auth = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `auth` | (Optional) An auth object containing DHIS2 credentials. If not provided, the function retrieves the display name from the global auth object. |
+
+## Value
+
+The display name as a string, or `NULL` if no profile or display name is available.
+
+## See also
+
+Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cred`](./khis-cred.md)`()`, [`khis_cred_clear`](./khis-cred-clear.md)`()`, [`khis_has_cred`](./khis-has-cred.md)`()`, [`khis_username`](./khis-username.md)`()`
+
+## Examples
+
+```r
+    # Set the credentials using global .auth object
+    khis_cred(username = 'DHIS2 username',
+              password = 'DHIS2 password',
+              server = 'https://<dhis2-instance>')
+
+    # Retrieve the display name from the global .auth profile
+    khis_display_name()
+
+    # Clear credentials
+    khis_cred_clear()
+
+    # Retrieve the display name again (expect 'NULL')
+    khis_display_name()
+```
+
+
+# Retrieve the Configured DHIS2 API Base URL
+
+
+This function returns the base URL for the DHIS2 API from the provided auth object, or falls back to the global auth credentials if `auth` is not provided.
+
+## Usage
+
+```r
+khis_base_url(auth = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `auth` | (Optional) An auth object containing the DHIS2 credentials. If not provided, the function retrieves the base URL from the global auth object. |
+
+## Value
+
+The DHIS2 base URL as a string, or `NULL` if no credentials are available.
+
+## See also
+
+Other credential functions: [`khis_api_version`](./khis-api-version.md)`()`, [`khis_cred`](./khis-cred.md)`()`, [`khis_cred_clear`](./khis-cred-clear.md)`()`, [`khis_display_name`](./khis-display-name.md)`()`, [`khis_has_cred`](./khis-has-cred.md)`()`, [`khis_username`](./khis-username.md)`()`
+
+## Examples
+
+```r
+    # Set the credentials using the global .auth object
+    khis_cred(username = 'DHIS2 username',
+              password = 'DHIS2 password',
+              server = 'https://<dhis2-instance>')
+
+    # Retrieve the DHIS2 instance API base URL (expect 'https://<dhis2-instance>')
+    khis_base_url()
+
+    # Clear credentials
+    khis_cred_clear()
+
+    # Retrieve the base URL again (expect 'NULL')
+    khis_base_url()
+```
+
+
+# Retrieve the Configured DHIS2 API Version
+
+
+This function returns the API version requests are pinned to, as set via the `api_version` argument of [`khis_cred()`](./khis-cred.md). Returns `NULL` when no version is pinned, meaning requests use the server's own default version.
+
+## Usage
+
+```r
+khis_api_version(auth = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `auth` | (Optional) An auth object containing the DHIS2 credentials. If not provided, the function retrieves the API version from the global auth object. |
+
+## Value
+
+The pinned DHIS2 API version as a string, or `NULL` if not set.
+
+## See also
+
+Other credential functions: [`khis_base_url`](./khis-base-url.md)`()`, [`khis_cred`](./khis-cred.md)`()`, [`khis_cred_clear`](./khis-cred-clear.md)`()`, [`khis_display_name`](./khis-display-name.md)`()`, [`khis_has_cred`](./khis-has-cred.md)`()`, [`khis_username`](./khis-username.md)`()`
+
+## Examples
+
+```r
+    khis_cred(username = 'DHIS2 username',
+              password = 'DHIS2 password',
+              server = 'https://<dhis2-instance>',
+              api_version = '40')
+
+    # Retrieve the pinned API version (expect '40')
+    khis_api_version()
+```
+
+
+# khisr Configuration
+
+
+Some aspects of khisr behaviour can be controlled via an option.
+
+Temporarily suppress messages by enabling quiet mode within the provided code block.
+
+Temporarily suppress messages within the specified environment.
+
+## Usage
+
+```r
+with_khis_quiet(code)
+
+local_khis_quiet(env = parent.frame())
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `code` | Code to execute quietly |
+| `env` | The environment to use for scoping. |
+
+## Value
+
+No return value, called for side effects
+
+No return value, called for side effects
+
+No return value, called for side effects.
+
+## Messages
+
+The `khis_quiet` option can be used to suppress messages form khisr. By default, khisr always messages, i.e. it is *not* quiet.
+
+set `khis_quiet` to `TRUE` to suppress message, by one of these means, in order of decreasing scope:
+
+- Put `options(khis_quiet = TRUE)` in the start-up file, such as `.Rprofile`, or in your R script.
+- Use `local_khis_quiet()` to silence khisr in a specific scope.
+- Use `with_khis_quiet` to run small bit of code silently.
+
+`local_khis_quiet` and `with_khis_quiet` follow the conventions of the [withr](<https://withr.r-lib.org>) package.
+
+## Examples
+
+```r
+    # message: "The credentials have been set."
+    khis_cred(username = 'username',
+              password = 'password',
+              server = 'https://<dhis2-instance>')
+
+    # suppress messages for a small amount of code
+    with_khis_quiet(
+        khis_cred(username = 'username',
+                  password = 'password',
+                  server = 'https://<dhis2-instance>')
+    )
+
+    # message: "The credentials have been set."
+    khis_cred(username = 'username',
+              password = 'password',
+              server = 'https://<dhis2-instance>')
+
+    # suppress messages in a specific scope
+    local_khis_quiet()
+
+    # no message
+    khis_cred(username = 'username',
+              password = 'password',
+              server = 'https://<dhis2-instance>')
+
+    # clear credentials
+    khis_cred_clear()
+```
+
+
+# DHIS2 Metadata
+
+
+Download metadata information from DHIS2
+
+| Topic | Description |
+|---|---|
+| [`get_metadata()`](./get-metadata.md) | Get Metadata from a DHIS2 Instance |
+| [`metadata-helpers`](./metadata-helpers.md) | DHIS2 Metadata Helper Functions |
+| [`metadata-filter`](./metadata-filter.md) | Metadata Filter |
+
+
+# Get Metadata from a DHIS2 Instance
+
+
+`get_metadata` retrieves metadata for a specified endpoint of a DHIS2 instance.
+
+## Usage
+
+```r
+get_metadata(
+  endpoint,
+  ...,
+  fields = c("id", "name"),
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+- `endpoint`: The DHIS2 API endpoint for the metadata of interest (e.g., `dataElements`, `organisationUnits` endpoints).
+- `...`: One or more [`metadata_filter()`](./metadata-filter.md) parameters in key-value pairs.
+- `fields`: The specific columns to be returned in the data frame.
+- `retry`: Number of times to retry the API call in case of failure (defaults to 2).
+- `verbosity`: Level of HTTP information to print during the call:
+
+  - 0: No output
+  - 1: Show headers
+  - 2: Show headers and bodies
+  - 3: Show headers, bodies, and CURL status message.
+- `timeout`: Maximum number of seconds to wait for the DHIS2 API response.
+- `call`: The caller environment
+
+## Value
+
+A tibble containing the DHIS2 metadata response.
+
+## Examples
+
+``` r
+# Get the categories metadata
+get_metadata('categories')
+
+# Get the datasets metadata with fields 'id,name,organisationUnits' and filter
+# only the datasets with id 'VEM58nY22sO'
+get_metadata('dataSets',
+             fields = 'id,name,organisationUnits[id,name,path]',
+             id %.eq% 'VEM58nY22sO')
+
+# Get data elements filtered by dataElementGroups id
+get_metadata('dataElements',
+             dataElementGroups.id %.eq% 'WdtYaV7o8QV',
+             fields = ':all')
+```
+
+
+# DHIS2 Metadata Helper Functions
+
+
+These functions simplify retrieving data from specific DHIS2 API endpoints using [`get_metadata()`](./get-metadata.md).
+
+## Usage
+
+```r
+get_categories(...)
+
+get_category_combos(...)
+
+get_category_option_combos(...)
+
+get_category_option_group_sets(...)
+
+get_category_option_groups(...)
+
+get_category_options(...)
+
+get_data_element_group_sets(...)
+
+get_data_element_groups(...)
+
+get_data_elements(...)
+
+get_data_sets(...)
+
+get_user_groups(...)
+
+get_indicator_group_sets(...)
+
+get_indicator_groups(...)
+
+get_indicators(...)
+
+get_option_group_sets(...)
+
+get_option_groups(...)
+
+get_option_sets(...)
+
+get_options(...)
+
+get_organisation_unit_groupsets(...)
+
+get_organisation_unit_groups(...)
+
+get_organisation_units(...)
+
+get_organisation_unit_levels(...)
+
+get_dimensions(...)
+
+get_period_types(...)
+
+get_programs(...)
+
+get_program_stages(...)
+
+get_tracked_entity_types(...)
+
+get_tracked_entity_attributes(...)
+
+get_relationship_types(...)
+
+get_user_profile()
+```
+
+## Arguments
+
+- `...`: Arguments passed on to [`get_metadata`](./get-metadata.md)
+
+  - `fields`: The specific columns to be returned in the data frame.
+  - `retry`: Number of times to retry the API call in case of failure (defaults to 2).
+  - `verbosity`: Level of HTTP information to print during the call:
+
+    - 0: No output
+    - 1: Show headers
+    - 2: Show headers and bodies
+    - 3: Show headers, bodies, and CURL status message.
+  - `timeout`: Maximum number of seconds to wait for the DHIS2 API response.
+  - `call`: The caller environment
+
+## Value
+
+A tibble containing the DHIS2 metadata response.
+
+## See also
+
+[`get_tracked_entities()`](../dhis2-tracker/get-tracked-entities.md), [`get_events()`](../dhis2-tracker/get-events.md), [`get_enrollments()`](../dhis2-tracker/get-enrollments.md) for retrieving tracker data (as opposed to the metadata describing programs, program stages, and tracked entity types/attributes retrieved here).
+
+## Examples
+
+``` r
+# Get all organisation units
+get_organisation_units()
+
+# Get all data elements
+get_data_elements()
+
+# Get data elements by element ids
+get_data_elements(id %.in% c('lYsfXxCw6Qi', 'GxlrIgMyEf4'))
+
+# Get datasets by name with the word 'malaria'
+get_data_sets(name %.like% 'malaria')
+
+# Get all tracker programs
+get_programs()
+```
+
+
+# Metadata Filter
+
+
+Formats a metadata filter to DHIS 2 comparison operators.
+
+## Usage
+
+```r
+metadata_filter(property, operator, values, call = caller_env())
+
+property %.eq% values
+
+property %.ieq% values
+
+property %.~eq% values
+
+property %.ne% values
+
+property %.Like% values
+
+property %.~Like% values
+
+property %.^Like% values
+
+property %.~^Like% values
+
+property %.Like$% values
+
+property %.~Like$% values
+
+property %.like% values
+
+property %.~like% values
+
+property %.^like% values
+
+property %.~^like% values
+
+property %.like$% values
+
+property %.~like$% values
+
+property %.gt% values
+
+property %.ge% values
+
+property %.lt% values
+
+property %.le% values
+
+property %.token% values
+
+property %.~token% values
+
+property %.in% values
+
+property %.~in% values
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `property` | The property on the metadata you want to filter on |
+| `operator` | The comparison operator you want to perform |
+| `values` | The value to check against |
+| `call` | The caller environment. |
+
+## Value
+
+A spliced list with filter in the format property:operator:value
+
+## Details
+
+To filter the metadata there are several filter operations that can be applied to the returned list of metadata. The format of the filter itself is straight-forward and follows the pattern property:operator:value, where property is the property on the metadata you want to filter on, operator is the comparison operator you want to perform and value is the value to check against (not all operators require value). To view the operator see [DHIS 2 Operator](<https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-master/metadata.html#webapi_metadata_object_filter>)
+
+- `%.eq%` - Equality
+- `%.ieq%` - Case insensitive string, match exact
+- `%.~eq%` - Inequality
+- `%.ne%` - Inequality
+- `%.Like%` - Case sensitive string, match anywhere
+- `%.~Like%` - Case sensitive string, not match anywhere
+- `%.^Like%` - Case sensitive string, match start
+- `%.~^Like%` - Case sensitive string, not match start
+- `%.Like$%` - Case sensitive string, match end
+- `%.~Like$%` - Case sensitive string, not match end
+- `%.like%` - Case insensitive string, match anywhere
+- `%.~like%` - Case insensitive string, not match anywhere
+- ` %.^like%` - Case insensitive string, match start
+- `%.~^like%` - Case insensitive string, not match start
+- `%.like$%` - Case insensitive string, match end
+- `%.~like$%` - Case insensitive string, not match end
+- `%.gt%` - Greater than
+- `%.ge%` - Greater than or equal
+- `%.lt%` - Less than
+- `%.le%` - Less than or equal
+- `%.token%` - Match on multiple tokens in search property
+- `%.~token%` - Not match on multiple tokens in search property
+- `%.in%` - Find objects matching 1 or more values
+- `%.~in%` - Find objects not matching 1 or more values
+
+## Examples
+
+``` r
+# Generate an equality filter
+id %.eq% 'element_id'
+```
+
+```output
+<spliced>
+$filter
+[1] "id:eq:element_id"
+```
+
+``` r
+# Finding multiple ids
+'id' %.in% c('id1', 'id2', 'id3')
+```
+
+```output
+<spliced>
+$filter
+[1] "id:in:[id1,id2,id3]"
+```
+
+``` r
+# Get all data elements which have a data set with id ID1
+'dataSetElements.dataSet.id' %.eq% 'ID1'
+```
+
+```output
+<spliced>
+$filter
+[1] "dataSetElements.dataSet.id:eq:ID1"
+```
+
+``` r
+# get data elements which are members of the ANC data element group
+'dataElementGroups.id' %.eq% 'qfxEYY9xAl6'
+```
+
+```output
+<spliced>
+$filter
+[1] "dataElementGroups.id:eq:qfxEYY9xAl6"
+```
+
+``` r
+# Get data elements which have any option set
+metadata_filter('optionSet', '!null', NULL)
+```
+
+```output
+<spliced>
+$filter
+[1] "optionSet:!null"
+```
+
+
+# DHIS2 Analytics
+
+
+To access analytical, aggregated data in DHIS2, the raw data values behind it, and data-quality checks
+
+| Topic | Description |
+|---|---|
+| [`get_analytics()`](./get-analytics.md) | Retrieves Disaggregated Analytics Data from DHIS2 |
+| [`analytics-dimension`](./analytics-dimension.md) | Analytics Data Dimensions |
+| [`get_data_value_sets()`](./get-data-value-sets.md) | Get Raw Data Values from a DHIS2 Instance |
+| [`get_event_analytics()`](./get-event-analytics.md) | Retrieves Aggregated Event Analytics Data from DHIS2 |
+| [`get_enrollment_analytics()`](./get-enrollment-analytics.md) | Retrieves Aggregated Enrollment Analytics Data from DHIS2 |
+| [`get_event_analytics_aggregate()`](./get-event-analytics-aggregate.md) | Get Aggregated (Pivot-Style) Event Analytics from DHIS2 |
+| [`get_enrollment_analytics_aggregate()`](./get-enrollment-analytics-aggregate.md) | Get Aggregated (Pivot-Style) Enrollment Analytics from DHIS2 |
+| [`get_analytics_outliers()`](./get-analytics-outliers.md) | Get Statistical Outliers from DHIS2 Analytics |
+| [`get_validation_results()`](./get-validation-results.md) | Get Validation Rule Results from DHIS2 |
+| [`get_complete_data_set_registrations()`](./get-complete-data-set-registrations.md) | Get Raw Data Set Completeness Registrations from a DHIS2 Instance |
+
+
+# Retrieves Disaggregated Analytics Data from DHIS2
+
+
+`get_analytics()` retrieves disaggregated data from DHIS2 analytics tables for a specified period and data element(s), without performing any aggregation.
+
+## Usage
+
+```r
+get_analytics(
+  ...,
+  return_type = c("uid", "name"),
+  retry = 2,
+  verbosity = 0,
+  timeout = 60
+)
+```
+
+## Arguments
+
+- `...`: One or more [`analytics_dimension()`](./analytics-dimension.md) parameters in key-value pairs. These define the analytics query, including data elements, periods, and organization units.
+- `return_type`: Optional argument specifying the return format for identifiers. defaults to `'uid'`. Choose `'name'` for human readable labels.
+- `retry`: Number of times to retry the API call in case of failure (defaults to 2).
+- `verbosity`: Level of HTTP information to print during the call:
+
+  - 0: No output
+  - 1: Show headers
+  - 2: Show headers and bodies
+  - 3: Show headers, bodies, and CURL status message.
+- `timeout`: Maximum number of seconds to wait for the API response.
+
+## Value
+
+A tibble containing the disaggregated analytics data, or `NULL` if no data is retrieved.
+
+## Details
+
+- Retrieves data directly from DHIS2 analytics tables.
+- Allows specifying analytics dimensions, return format for identifiers, retry attempts, and logging verbosity.
+
+## Examples
+
+``` r
+# Malaria data elements
+# lYsfXxCw6Qi = MAL - Malaria confirmed cases reported
+# GxlrIgMyEf4 = MAL - Malaria deaths
+element_id <- c('lYsfXxCw6Qi', 'GxlrIgMyEf4')
+
+# Download data for the last year
+data <- get_analytics(dx %.d% element_id, pe %.d% 'LAST_YEAR')
+data
+```
+
+
+# Analytics Data Dimensions
+
+
+Constructs a dimensions expression for analytics queries based on specified property, operator, and values.
+
+## Usage
+
+```r
+analytics_dimension(property, operator, values)
+
+operator %.d% values
+
+operator %.f% values
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `property` | A character string representing whether its dimension or filter. It only accepts `'dimension'`, `'filter'`. |
+| `operator` | A character string representing the property to filter on (e.g., `'dx'`, `'pe'`, `'ou'`). |
+| `values` | A vector of values or semi-colon separated string items. |
+
+## Value
+
+A spliced list with filter in the format property=operator:value
+
+## Details
+
+DHIS2 organizes data using multiple dimensions, each with a unique identifier and a set of items that represent specific data points within that dimension.
+
+- Data elements (dx): Indicators, data set reporting rate metrics, data element operands, program indicators, program data elements, program attributes, validation rules.
+- Periods (pe): ISO periods (e.g., 202401) and relative periods (e.g., LAST_WEEK).
+- Organisation unit hierarchy (ou): Specific health facilities, districts, countries, and keywords for user location or its sub-units.
+- Category option combinations (co): Category option combo identifiers.
+- Attribute option combinations (ao): Attribute option combo identifiers.
+- Categories: Category option identifiers.
+- Data element group sets: Data element group identifiers.
+- Organisation unit group sets: Organisation unit group identifiers.
+
+The infix operator used for filter and dimension includes:
+
+- `%.d%`: Infix operator for constructing dimension filters. Equivalent to calling `analytics_dimension("dimension", ...)`.
+- `%.f%`: Infix operator for constructing filter filters. Equivalent to calling `analytics_dimension("filter", ...)`.
+
+## Examples
+
+``` r
+# Create a dimension for data element "DE_1234"
+analytics_dimension('dimension', "dx", "DE_1234")
+```
+
+```output
+<spliced>
+$dimension
+[1] "dx:DE_1234"
+```
+
+``` r
+# Equivalent to the expression above
+dx %.d% "DE_1234"
+```
+
+```output
+<spliced>
+$dimension
+[1] "dx:DE_1234"
+```
+
+``` r
+# Create a filter dimension for the period of January 2024
+pe %.f% "202401"
+```
+
+```output
+<spliced>
+$filter
+[1] "pe:202401"
+```
+
+``` r
+# Create filter dimension for periods "202401" and "202402":
+analytics_dimension("filter", "pe", c("202401", "202402"))
+```
+
+```output
+<spliced>
+$filter
+[1] "pe:202401;202402"
+```
+
+
+# Get Raw Data Values from a DHIS2 Instance
+
+
+(Experimental) `get_data_value_sets()` retrieves individually entered aggregate data values from DHIS2's `dataValueSets` endpoint — as opposed to [`get_analytics()`](./get-analytics.md), which returns pre-aggregated, computed values from the analytics tables. Useful for data-quality auditing, or when you need the raw entered values (including who entered them and when) rather than an aggregated view.
+
+## Usage
+
+```r
+get_data_value_sets(
+  data_elements = NULL,
+  data_sets = NULL,
+  data_element_groups = NULL,
+  org_units = NULL,
+  org_unit_group = NULL,
+  children = NULL,
+  periods = NULL,
+  start_date = NULL,
+  end_date = NULL,
+  last_updated = NULL,
+  id_scheme = NULL,
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data_elements` | Optional. A vector of data element ids to scope the query to. |
+| `data_sets` | Optional. A vector of data set ids to scope the query to. |
+| `data_element_groups` | Optional. A vector of data element group ids to scope the query to. |
+| `org_units` | Optional. A vector of organisation unit ids to scope the query to. |
+| `org_unit_group` | Optional. An organisation unit group id to scope the query to. |
+| `children` | Optional. If `TRUE`, also includes data for the descendants of `org_units`, not just `org_units` itself. DHIS2 defaults to `FALSE` (exact org units only) when not set. |
+| `periods` | Optional. A vector of ISO period strings (e.g. `'202501'`). Required unless `start_date`/`end_date` are given instead. |
+| `start_date`, `end_date` | Optional. ISO-8601 dates bounding the query, as an alternative to `periods`. |
+| `last_updated` | Optional. ISO-8601 date or datetime string; only returns data values updated after this point. |
+| `id_scheme` | Optional. Remaps identifiers in the response (e.g. `'code'`) instead of the default DHIS2 UIDs. |
+| `...` | Other query parameters supported by your DHIS2 instance's `dataValueSets` endpoint. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the DHIS2 API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of data values (`dataElement`, `period`, `orgUnit`, `categoryOptionCombo`, `attributeOptionCombo`, `value`, `storedBy`, `created`, `lastUpdated`, `comment`, `followup`), or `NULL` if none were found.
+
+## Details
+
+DHIS2 requires this query to be scoped by at least one of `data_elements`, `data_sets`, or `data_element_groups`; by at least one of `org_units` or `org_unit_group`; and by either `periods` or `start_date`/`end_date`. An unscoped query will be rejected by the server. Confirmed live against a public DHIS2 demo instance: without `children = TRUE`, `org_units` matches only that exact organisation unit, not its descendants — a query that returned 0 values with `org_units` alone returned real data once `children = TRUE` was added.
+
+Unlike the metadata and Tracker endpoints, `dataValueSets` is not paginated — it returns the full matching result set in a single response.
+
+## See also
+
+[`get_analytics()`](./get-analytics.md) for pre-aggregated analytics values, [`get_data_sets_by_level()`](../experimental-functions/get-data-sets-by-level.md) for data set reporting-rate metrics.
+
+## Examples
+
+``` r
+# Raw data values for a data set at an org unit and everything below it,
+# for a single period
+get_data_value_sets(data_sets = 'VEM58nY22sO',
+                    org_units = 'W6sNfkJcXGC',
+                    children = TRUE,
+                    periods = '202401')
+```
+
+
+# Retrieves Aggregated Event Analytics Data from DHIS2
+
+
+(Experimental) `get_event_analytics()` retrieves aggregated, dimensional analytics over Tracker events from DHIS2's `analytics/events/query/{program}` endpoint — as opposed to [`get_events()`](../dhis2-tracker/get-events.md), which returns raw individual event records from the Tracker API. Use this when you want counts/aggregates across dimensions (e.g. events by org unit and period), not the underlying records themselves.
+
+## Usage
+
+```r
+get_event_analytics(
+  program,
+  ...,
+  return_type = c("uid", "name"),
+  page_size = 1000,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | A program id. Used as a URL path segment, not a query parameter. |
+| `...` | One or more [`analytics_dimension()`](./analytics-dimension.md) parameters (e.g. `ou`/`pe` dimensions via `%.d%`/`%.f%`), and/or other query parameters supported by your DHIS2 instance's Tracker analytics query API. |
+| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. |
+| `page_size` | Number of records to request per page (default 1000). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of aggregated event analytics data, or `NULL` if none was retrieved.
+
+## Details
+
+The response shares the same `headers`/`rows` shape as [`get_analytics()`](./get-analytics.md), confirmed live against a public DHIS2 demo instance. Pagination is automatic, but confirmed live to work differently from every other paginated function in this package: without an explicit page size, this endpoint silently returns only the first 50 rows, with no error or warning — a real risk if you call the underlying DHIS2 endpoint directly instead of through this function.
+
+## See also
+
+[`get_events()`](../dhis2-tracker/get-events.md) for raw individual event records, [`get_enrollment_analytics()`](./get-enrollment-analytics.md) for the enrollment equivalent, [`get_analytics()`](./get-analytics.md) for aggregate (non-Tracker) analytics.
+
+## Examples
+
+``` r
+# Events for a program, by org unit, over the last 12 months
+get_event_analytics(program = 'PREnRHSp3be',
+                    ou %.d% 'USER_ORGUNIT',
+                    pe %.d% 'LAST_12_MONTHS')
+```
+
+
+# Retrieves Aggregated Enrollment Analytics Data from DHIS2
+
+
+(Experimental) `get_enrollment_analytics()` retrieves aggregated, dimensional analytics over Tracker enrollments from DHIS2's `analytics/enrollments/query/{program}` endpoint — as opposed to [`get_enrollments()`](../dhis2-tracker/get-enrollments.md), which returns raw individual enrollment records from the Tracker API. Use this when you want counts/aggregates across dimensions (e.g. enrollments by org unit and period), not the underlying records themselves.
+
+## Usage
+
+```r
+get_enrollment_analytics(
+  program,
+  ...,
+  return_type = c("uid", "name"),
+  page_size = 1000,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | A program id. Used as a URL path segment, not a query parameter. |
+| `...` | One or more [`analytics_dimension()`](./analytics-dimension.md) parameters (e.g. `ou`/`pe` dimensions via `%.d%`/`%.f%`), and/or other query parameters supported by your DHIS2 instance's Tracker analytics query API. |
+| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. |
+| `page_size` | Number of records to request per page (default 1000). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of aggregated enrollment analytics data, or `NULL` if none was retrieved.
+
+## Details
+
+The response shares the same `headers`/`rows` shape as [`get_analytics()`](./get-analytics.md). Pagination is automatic; see [`get_event_analytics()`](./get-event-analytics.md)'s details for a note on this endpoint family's pagination behaviour (a different, silently truncating shape confirmed live against a public DHIS2 demo instance for the `events` variant, which this function shares the same underlying engine with).
+
+## See also
+
+[`get_enrollments()`](../dhis2-tracker/get-enrollments.md) for raw individual enrollment records, [`get_event_analytics()`](./get-event-analytics.md) for the event equivalent, [`get_analytics()`](./get-analytics.md) for aggregate (non-Tracker) analytics.
+
+## Examples
+
+``` r
+# Enrollments for a program, by org unit, over the last 12 months
+get_enrollment_analytics(program = 'PREnRHSp3be',
+                         ou %.d% 'USER_ORGUNIT',
+                         pe %.d% 'LAST_12_MONTHS')
+```
+
+
+# Get Aggregated (Pivot-Style) Event Analytics from DHIS2
+
+
+(Experimental) `get_event_analytics_aggregate()` retrieves totals over Tracker events from DHIS2's `analytics/events/aggregate/{program}` endpoint. This is a genuinely different endpoint from [`get_event_analytics()`](./get-event-analytics.md)'s `analytics/events/query/{program}`: `query` returns line-list style rows (one row per matched dimension combination, event-count driven), while `aggregate` returns pivot-table style totals, and supports a `stage` parameter to scope to one program stage.
+
+## Usage
+
+```r
+get_event_analytics_aggregate(
+  program,
+  stage = NULL,
+  ...,
+  return_type = c("uid", "name"),
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | A program id. Used as a URL path segment, not a query parameter. |
+| `stage` | Optional. A program stage id to scope the query to. |
+| `...` | One or more [`analytics_dimension()`](./analytics-dimension.md) parameters (e.g. `ou`/`pe` dimensions via `%.d%`/`%.f%`), and/or other query parameters supported by your DHIS2 instance's Tracker analytics aggregate API. |
+| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of aggregated event totals, or `NULL` if none was retrieved.
+
+## Details
+
+The response shares the same `headers`/`rows` shape as [`get_analytics()`](./get-analytics.md). Unlike [`get_event_analytics()`](./get-event-analytics.md)'s `query` endpoint, this endpoint is confirmed live to be unpaginated (no `metaData.pager`, like `/api/analytics` itself) — it returns the full result set in one request.
+
+## See also
+
+[`get_event_analytics()`](./get-event-analytics.md) for the line-list `query` equivalent, [`get_enrollment_analytics_aggregate()`](./get-enrollment-analytics-aggregate.md) for the enrollment equivalent.
+
+## Examples
+
+``` r
+get_event_analytics_aggregate(program = 'PREnRHSp3be',
+                              stage = 'mj1stImcUCi',
+                              ou %.d% 'USER_ORGUNIT',
+                              pe %.d% 'LAST_12_MONTHS')
+```
+
+
+# Get Aggregated (Pivot-Style) Enrollment Analytics from DHIS2
+
+
+(Experimental) `get_enrollment_analytics_aggregate()` retrieves totals over Tracker enrollments from DHIS2's `analytics/enrollments/aggregate/{program}` endpoint. This is a genuinely different endpoint from [`get_enrollment_analytics()`](./get-enrollment-analytics.md)'s `analytics/enrollments/query/{program}`: `query` returns line-list style rows, while `aggregate` returns pivot-table style totals.
+
+## Usage
+
+```r
+get_enrollment_analytics_aggregate(
+  program,
+  ...,
+  return_type = c("uid", "name"),
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | A program id. Used as a URL path segment, not a query parameter. |
+| `...` | One or more [`analytics_dimension()`](./analytics-dimension.md) parameters (e.g. `ou`/`pe` dimensions via `%.d%`/`%.f%`), and/or other query parameters supported by your DHIS2 instance's Tracker analytics aggregate API. |
+| `return_type` | Optional. `'uid'` (default) or `'name'` for the identifier scheme used in the response. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of aggregated enrollment totals, or `NULL` if none was retrieved.
+
+## Details
+
+The response shares the same `headers`/`rows` shape as [`get_analytics()`](./get-analytics.md). Confirmed live to be unpaginated, like [`get_event_analytics_aggregate()`](./get-event-analytics-aggregate.md).
+
+## See also
+
+[`get_enrollment_analytics()`](./get-enrollment-analytics.md) for the line-list `query` equivalent, [`get_event_analytics_aggregate()`](./get-event-analytics-aggregate.md) for the event equivalent.
+
+## Examples
+
+``` r
+get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
+                                   ou %.d% 'USER_ORGUNIT',
+                                   pe %.d% 'LAST_12_MONTHS')
+```
+
+
+# Get Statistical Outliers from DHIS2 Analytics
+
+
+(Experimental) `get_analytics_outliers()` retrieves data values flagged as statistical outliers by DHIS2's `analytics/outlierDetection` endpoint — useful for data-quality review.
+
+## Usage
+
+```r
+get_analytics_outliers(
+  data_elements = NULL,
+  data_sets = NULL,
+  org_units,
+  start_date,
+  end_date,
+  algorithm = NULL,
+  threshold = NULL,
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data_elements` | Optional. A vector of data element ids to check. Provide this or `data_sets`. |
+| `data_sets` | Optional. A vector of data set ids to check. Provide this or `data_elements`. |
+| `org_units` | A vector of organisation unit ids to scope the query to. |
+| `start_date`, `end_date` | ISO-8601 dates bounding the query. |
+| `algorithm` | Optional. The detection algorithm: `'Z_SCORE'` (default), `'MOD_Z_SCORE'`, or `'MIN_MAX'`. |
+| `threshold` | Optional. The sensitivity threshold for the chosen algorithm; higher values flag fewer outliers. |
+| `...` | Other query parameters supported by your DHIS2 instance's `analytics/outlierDetection` endpoint (e.g. `maxResults`, `orderBy`). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of outlier values as returned by DHIS2 (typically including the data element, org unit, period, value, and statistical bounds that flagged it), or `NULL` if none were found.
+
+## Details
+
+Requires either `data_elements` or `data_sets`. **Unlike the rest of this package, this endpoint's response shape has not been independently verified live**: the public demo instance used to verify khisr's other Tracker/analytics functions returned `403 Forbidden` for this endpoint regardless of parameters, which appears to be an account-authority restriction rather than a request error. The field names below follow DHIS2's published API documentation; confirm them against your own instance before relying on this function in production.
+
+## See also
+
+[`get_analytics()`](./get-analytics.md) for the underlying aggregated values.
+
+## Examples
+
+```r
+get_analytics_outliers(data_elements = 'lYsfXxCw6Qi',
+                       org_units = 'W6sNfkJcXGC',
+                       start_date = '2023-01-01',
+                       end_date = '2023-12-31')
+```
+
+
+# Get Validation Rule Results from DHIS2
+
+
+(Experimental) `get_validation_results()` retrieves violated validation rules for an organisation unit and period range from DHIS2's `validationResults` endpoint — useful for data-quality review.
+
+## Usage
+
+```r
+get_validation_results(
+  org_units,
+  start_date,
+  end_date,
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `org_units` | A vector of organisation unit ids to scope the query to. |
+| `start_date`, `end_date` | ISO-8601 dates bounding the query. |
+| `...` | Other query parameters supported by your DHIS2 instance's `validationResults` endpoint (e.g. `vrg` to scope to a validation rule group). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of validation results (organisation unit, period, validation rule, and the left/right side values that violated it), or `NULL` if none were found.
+
+## Details
+
+Confirmed live against a public DHIS2 demo instance that this endpoint (`/api/validationResults`, not `/api/analytics/validationResults`, which 404s) accepts these parameters and returns a valid, empty result — the instance tested had no stored validation violations for the org units and periods tried, so the shape of a populated result is not independently verified.
+
+## Examples
+
+``` r
+get_validation_results(org_units = 'IWp9dQGM0bS',
+                       start_date = '2023-01-01',
+                       end_date = '2023-12-31')
+```
+
+
+# Get Raw Data Set Completeness Registrations from a DHIS2 Instance
+
+
+(Experimental) `get_complete_data_set_registrations()` retrieves the raw completeness-registration records (who marked a data set complete, and when) from DHIS2's `completeDataSetRegistrations` endpoint — the raw counterpart to [`get_data_sets_by_level()`](../experimental-functions/get-data-sets-by-level.md)'s aggregated reporting-rate view, the same way [`get_data_value_sets()`](./get-data-value-sets.md) complements [`get_analytics()`](./get-analytics.md).
+
+## Usage
+
+```r
+get_complete_data_set_registrations(
+  data_sets,
+  org_units,
+  children = NULL,
+  periods,
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data_sets` | A vector of data set ids to scope the query to. |
+| `org_units` | A vector of organisation unit ids to scope the query to. |
+| `children` | Optional. If `TRUE`, also includes registrations for the descendants of `org_units`, not just `org_units` itself. DHIS2 defaults to `FALSE` (exact org units only) when not set. |
+| `periods` | A vector of ISO period strings (e.g. `'202501'`). |
+| `...` | Other query parameters supported by your DHIS2 instance's `completeDataSetRegistrations` endpoint. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of registrations (`period`, `dataSet`, `organisationUnit`, `attributeOptionCombo`, `date`, `storedBy`, `completed`), or `NULL` if none were found.
+
+## Details
+
+Like `dataValueSets`, this endpoint is not paginated — it returns the full matching result set in a single response. Confirmed live against a public DHIS2 demo instance.
+
+## See also
+
+[`get_data_sets_by_level()`](../experimental-functions/get-data-sets-by-level.md) for aggregated reporting-rate metrics, [`get_data_value_sets()`](./get-data-value-sets.md) for the raw data-value equivalent.
+
+## Examples
+
+``` r
+get_complete_data_set_registrations(data_sets = 'VEM58nY22sO',
+                                    org_units = 'W6sNfkJcXGC',
+                                    children = TRUE,
+                                    periods = '202301')
+```
+
+
+# DHIS2 Tracker
+
+
+Retrieve tracked entities, events, enrollments, and relationships from DHIS2's Tracker API
+
+| Topic | Description |
+|---|---|
+| [`get_tracked_entities()`](./get-tracked-entities.md) | Get Tracked Entities from a DHIS2 Instance |
+| [`get_events()`](./get-events.md) | Get Events from a DHIS2 Instance |
+| [`get_enrollments()`](./get-enrollments.md) | Get Enrollments from a DHIS2 Instance |
+| [`get_relationships()`](./get-relationships.md) | Get Relationships from a DHIS2 Instance |
+| [`tracked_entity_filter()`](./tracked-entity-filter.md) | Tracked Entity Attribute Filter |
+
+
+# Get Tracked Entities from a DHIS2 Instance
+
+
+(Experimental) `get_tracked_entities()` retrieves tracked entity instances (e.g. patients, clients) from the DHIS2 Tracker API.
+
+## Usage
+
+```r
+get_tracked_entities(
+  program = NULL,
+  ...,
+  tracked_entity_type = NULL,
+  tracked_entities = NULL,
+  org_units = NULL,
+  org_unit_mode = NULL,
+  updated_after = NULL,
+  updated_before = NULL,
+  enrolled_after = NULL,
+  enrolled_before = NULL,
+  occurred_after = NULL,
+  occurred_before = NULL,
+  fields = c("trackedEntity", "trackedEntityType", "orgUnit", "createdAt", "updatedAt",
+    "inactive"),
+  page_size = 500,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | Optional. A program id to scope the query to. |
+| `...` | One or more [`tracked_entity_filter()`](./tracked-entity-filter.md) attribute filters (or its infix operators, e.g. `w75KJ2mc4zz %.teq% 'John'`), and/or other query parameters supported by your DHIS2 instance's Tracker API. Build filters with [`tracked_entity_filter()`](./tracked-entity-filter.md) and its own infix operators, not [`metadata_filter()`](../dhis2-metadata/metadata-filter.md) or its infix operators (`%.eq%`, `%.in%`, etc.) — those target the DHIS2 metadata API's larger operator set and, for `in`/`!in`, a different value-joining convention; using them here raises an error rather than silently sending malformed filter syntax. |
+| `tracked_entity_type` | Optional. A tracked entity type id to scope the query to. |
+| `tracked_entities` | Optional. A vector of specific tracked entity ids to retrieve. |
+| `org_units` | Optional. A vector of organisation unit ids to scope the query to. |
+| `org_unit_mode` | Optional. One of `"SELECTED"`, `"CHILDREN"`, `"DESCENDANTS"`, `"ACCESSIBLE"`, `"CAPTURE"`, `"ALL"`, controlling how `org_units` is interpreted. DHIS2 defaults to `"ACCESSIBLE"` when `org_units` is not provided, and `"SELECTED"` when it is. |
+| `updated_after`, `updated_before` | Optional. ISO-8601 date or datetime strings bounding the tracked entity's last-updated timestamp. |
+| `enrolled_after`, `enrolled_before` | Optional. ISO-8601 date or datetime strings bounding the tracked entity's enrollment date. |
+| `occurred_after`, `occurred_before` | Optional. ISO-8601 date or datetime strings bounding the tracked entity's enrollment incident/occurred date. |
+| `fields` | The DHIS2 field-selector for the columns to return. |
+| `page_size` | Number of records to request per page (default 500). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the DHIS2 API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of tracked entities, or `NULL` if none were found.
+
+## Details
+
+DHIS2 requires a tracked entities query to be scoped by at least one of `program`, `tracked_entity_type`, `tracked_entities`, or `org_units`; an unscoped query will be rejected by the server. Nested repeating data (e.g. `attributes`, `enrollments`) is returned as a list-column — use [`tidyr::unnest_wider()`](https://rdrr.io/cran/tidyr/man/unnest_wider.html)/[`tidyr::unnest_longer()`](https://rdrr.io/cran/tidyr/man/unnest_longer.html) to flatten it further.
+
+## See also
+
+[`tracked_entity_filter()`](./tracked-entity-filter.md) for filtering on attribute values.
+
+Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_events`](./get-events.md)`()`, [`get_relationships`](./get-relationships.md)`()`, [`tracked_entity_filter`](./tracked-entity-filter.md)`()`
+
+## Examples
+
+``` r
+# All tracked entities enrolled in a program at a given org unit
+get_tracked_entities(program = 'PREnRHSp3be',
+                     org_units = 'IWp9dQGM0bS',
+                     org_unit_mode = 'DESCENDANTS')
+
+# Tracked entities whose attribute mTYYajEhlPY contains "John"
+get_tracked_entities(program = 'PREnRHSp3be',
+                     org_units = 'IWp9dQGM0bS',
+                     tracked_entity_filter('mTYYajEhlPY', 'like', 'John'))
+```
+
+
+# Get Events from a DHIS2 Instance
+
+
+(Experimental) `get_events()` retrieves tracker program-stage events from the DHIS2 Tracker API.
+
+## Usage
+
+```r
+get_events(
+  program = NULL,
+  program_stage = NULL,
+  org_unit = NULL,
+  org_unit_mode = NULL,
+  updated_after = NULL,
+  updated_before = NULL,
+  occurred_after = NULL,
+  occurred_before = NULL,
+  ...,
+  fields = c("event", "program", "programStage", "orgUnit", "status", "occurredAt",
+    "scheduledAt", "dataValues"),
+  page_size = 500,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | Optional. A program id to scope the query to. |
+| `program_stage` | Optional. A program stage id to scope the query to. |
+| `org_unit` | Optional. A single organisation unit id to scope the query to. Unlike [`get_tracked_entities()`](./get-tracked-entities.md)/[`get_enrollments()`](./get-enrollments.md), the `events` endpoint accepts exactly one org unit (sent as the singular `orgUnit` query param, confirmed live against a DHIS2 demo instance — passing more than one is rejected by the server with a "UID must be..." error, not silently truncated). |
+| `org_unit_mode` | Optional. One of `"SELECTED"`, `"CHILDREN"`, `"DESCENDANTS"`, `"ACCESSIBLE"`, `"CAPTURE"`, `"ALL"`, controlling how `org_unit` is interpreted. DHIS2 defaults to `"ACCESSIBLE"` when `org_unit` is not provided, and `"SELECTED"` when it is. |
+| `updated_after`, `updated_before` | Optional. ISO-8601 date or datetime strings bounding the event's last-updated timestamp. |
+| `occurred_after`, `occurred_before` | Optional. ISO-8601 date or datetime strings bounding the event's occurred date (sent as the unprefixed `occurredAfter`/`occurredBefore` query params — the corresponding [`get_tracked_entities()`](./get-tracked-entities.md) arguments use `eventOccurredAfter`/ `eventOccurredBefore` instead, to disambiguate from a tracked entity's other nested dates). |
+| `...` | Other query parameters supported by your DHIS2 instance's Tracker API (e.g. `status`, `assignedUserMode`). |
+| `fields` | The DHIS2 field-selector for the columns to return. |
+| `page_size` | Number of records to request per page (default 500). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the DHIS2 API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of events, or `NULL` if none were found.
+
+## Details
+
+DHIS2 requires an events query to be scoped by at least one of `program`, `program_stage`, or `org_unit`; an unscoped query will be rejected by the server.
+
+The `occurredAfter`/`occurredBefore` query parameter names used here (unprefixed, unlike the equivalent [`get_tracked_entities()`](./get-tracked-entities.md) arguments) and the single-value `orgUnit` parameter were confirmed by testing live against a public DHIS2 demo instance.
+
+DHIS2's published Tracker API documentation does not describe a supported way to filter events by data element value (unlike [`get_tracked_entities()`](./get-tracked-entities.md), which supports attribute filtering via [`tracked_entity_filter()`](./tracked-entity-filter.md)), so a `filter` argument raises an error here rather than being silently sent as an unsupported query parameter. Retrieve the broader event set and filter client-side instead. `dataValues` is returned as a list-column — use [`tidyr::unnest_wider()`](https://rdrr.io/cran/tidyr/man/unnest_wider.html)/[`tidyr::unnest_longer()`](https://rdrr.io/cran/tidyr/man/unnest_longer.html) to flatten it further.
+
+## See also
+
+[`get_tracked_entities()`](./get-tracked-entities.md), [`get_enrollments()`](./get-enrollments.md)
+
+Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_relationships`](./get-relationships.md)`()`, [`get_tracked_entities`](./get-tracked-entities.md)`()`, [`tracked_entity_filter`](./tracked-entity-filter.md)`()`
+
+## Examples
+
+``` r
+# All events for a program stage at a given org unit
+get_events(program_stage = 'mj1stImcUCi',
+           org_unit = 'NRcrkSgDX5G',
+           org_unit_mode = 'DESCENDANTS')
+```
+
+
+# Get Enrollments from a DHIS2 Instance
+
+
+(Experimental) `get_enrollments()` retrieves program enrollments from the DHIS2 Tracker API.
+
+## Usage
+
+```r
+get_enrollments(
+  program = NULL,
+  org_units = NULL,
+  org_unit_mode = NULL,
+  updated_after = NULL,
+  updated_before = NULL,
+  enrolled_after = NULL,
+  enrolled_before = NULL,
+  occurred_after = NULL,
+  occurred_before = NULL,
+  ...,
+  fields = c("enrollment", "program", "trackedEntity", "orgUnit", "status", "enrolledAt",
+    "occurredAt"),
+  page_size = 500,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | Optional. A program id to scope the query to. |
+| `org_units` | Optional. A vector of organisation unit ids to scope the query to. |
+| `org_unit_mode` | Optional. One of `"SELECTED"`, `"CHILDREN"`, `"DESCENDANTS"`, `"ACCESSIBLE"`, `"CAPTURE"`, `"ALL"`, controlling how `org_units` is interpreted. DHIS2 defaults to `"ACCESSIBLE"` when `org_units` is not provided, and `"SELECTED"` when it is. |
+| `updated_after`, `updated_before` | Optional. ISO-8601 date or datetime strings bounding the enrollment's last-updated timestamp. |
+| `enrolled_after`, `enrolled_before` | Optional. ISO-8601 date or datetime strings bounding the enrollment date (sent as the unprefixed `enrolledAfter`/`enrolledBefore` query params — the corresponding [`get_tracked_entities()`](./get-tracked-entities.md) arguments use `enrollmentEnrolledAfter`/ `enrollmentEnrolledBefore` instead, to disambiguate from a tracked entity's other nested dates). |
+| `occurred_after`, `occurred_before` | Optional. ISO-8601 date or datetime strings bounding the enrollment's incident/occurred date (sent as the unprefixed `occurredAfter`/`occurredBefore` query params — the corresponding [`get_tracked_entities()`](./get-tracked-entities.md) arguments use `enrollmentOccurredAfter`/`enrollmentOccurredBefore` instead). |
+| `...` | Other query parameters supported by your DHIS2 instance's Tracker API (e.g. `status`). |
+| `fields` | The DHIS2 field-selector for the columns to return. |
+| `page_size` | Number of records to request per page (default 500). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the DHIS2 API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of enrollments, or `NULL` if none were found.
+
+## Details
+
+DHIS2 requires an enrollments query to be scoped by at least one of `program` or `org_units`; an unscoped query will be rejected by the server. DHIS2's Tracker API does not document filter support for this endpoint, so a `filter` argument raises an error rather than being silently sent as an unsupported query parameter; use [`get_tracked_entities()`](./get-tracked-entities.md) with [`tracked_entity_filter()`](./tracked-entity-filter.md) to filter by attribute value instead.
+
+The `enrolledAfter`/`enrolledBefore`/`occurredAfter`/`occurredBefore` query parameter names used here (unprefixed, unlike the equivalent [`get_tracked_entities()`](./get-tracked-entities.md) arguments) were confirmed by testing live against a public DHIS2 demo instance — `enrolledAfter` measurably narrowed the result set, and `orgUnits`/`orgUnit` both work for this endpoint (unlike `events`, which only accepts the singular form).
+
+## See also
+
+[`get_tracked_entities()`](./get-tracked-entities.md), [`get_events()`](./get-events.md)
+
+Other tracker functions: [`get_events`](./get-events.md)`()`, [`get_relationships`](./get-relationships.md)`()`, [`get_tracked_entities`](./get-tracked-entities.md)`()`, [`tracked_entity_filter`](./tracked-entity-filter.md)`()`
+
+## Examples
+
+``` r
+# All enrollments in a program at a given org unit
+get_enrollments(program = 'PREnRHSp3be',
+                org_units = 'IWp9dQGM0bS',
+                org_unit_mode = 'DESCENDANTS')
+```
+
+
+# Get Relationships from a DHIS2 Instance
+
+
+(Experimental) `get_relationships()` retrieves Tracker relationships — links between two tracker objects (tracked entities, enrollments, or events), such as an index case and a household contact — from DHIS2's Tracker API.
+
+## Usage
+
+```r
+get_relationships(
+  tracked_entity = NULL,
+  enrollment = NULL,
+  event = NULL,
+  ...,
+  fields = c("relationship", "relationshipType", "from", "to", "createdAt"),
+  page_size = 500,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `tracked_entity`, `enrollment`, `event` | Exactly one of these three must be provided: a tracked entity, enrollment, or event id to retrieve relationships for. |
+| `...` | Other query parameters supported by your DHIS2 instance's Tracker API. |
+| `fields` | The DHIS2 field-selector for the columns to return. |
+| `page_size` | Number of records to request per page (default 500). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the DHIS2 API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of relationships, or `NULL` if none were found.
+
+## Details
+
+DHIS2 requires a relationships query to be scoped by exactly one of `tracked_entity`, `enrollment`, or `event` — confirmed live against a public DHIS2 demo instance, where omitting all three returns the exact error `"Missing required parameter 'trackedEntity', 'enrollment' or 'event'."`. Pagination (nested `pager`, same as [`get_tracked_entities()`](./get-tracked-entities.md)/ [`get_events()`](./get-events.md)/[`get_enrollments()`](./get-enrollments.md)) was also confirmed live, but the demo instance tested had no relationship data configured on any program, so the shape of a populated relationship's `from`/`to` fields is not independently verified here — inspect the result and adjust `fields` as needed for your instance.
+
+## See also
+
+[`get_tracked_entities()`](./get-tracked-entities.md), [`get_events()`](./get-events.md), [`get_enrollments()`](./get-enrollments.md)
+
+Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_events`](./get-events.md)`()`, [`get_tracked_entities`](./get-tracked-entities.md)`()`, [`tracked_entity_filter`](./tracked-entity-filter.md)`()`
+
+## Examples
+
+``` r
+# Relationships for a specific tracked entity
+get_relationships(tracked_entity = 'qkU5JI6SQcd')
+```
+
+
+# Tracked Entity Attribute Filter
+
+
+Formats a filter on a tracked entity attribute for the DHIS2 Tracker API's `trackedEntities` endpoint, in the `attribute:operator:value` form it expects. This is a separate, smaller operator set from [`metadata_filter()`](../dhis2-metadata/metadata-filter.md) — the two are not interchangeable, and the `in` operator uses a different value-joining convention (semicolons, no brackets).
+
+## Usage
+
+```r
+tracked_entity_filter(attribute, operator, values, call = caller_env())
+
+attribute %.teq% values
+
+attribute %.tne% values
+
+attribute %.tgt% values
+
+attribute %.tge% values
+
+attribute %.tlt% values
+
+attribute %.tle% values
+
+attribute %.tlike% values
+
+attribute %.tsw% values
+
+attribute %.tew% values
+
+attribute %.tin% values
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `attribute` | The tracked entity attribute id to filter on. |
+| `operator` | The comparison operator to apply. |
+| `values` | The value(s) to compare against. Not required for `null` and `!null`. |
+| `call` | The caller environment. |
+
+## Value
+
+A spliced list with `filter` in the format `attribute:operator:value`, suitable for passing straight into [`get_tracked_entities()`](./get-tracked-entities.md).
+
+## Details
+
+As documented for the DHIS2 Tracker API, the supported operators are:
+
+- `eq` - `%.teq%` - Equality
+- `ge` - `%.tge%` - Greater than or equal
+- `gt` - `%.tgt%` - Greater than
+- `le` - `%.tle%` - Less than or equal
+- `lt` - `%.tlt%` - Less than
+- `ne` - `%.tne%` - Inequality
+- `like` - `%.tlike%` - Match anywhere
+- `sw` - `%.tsw%` - Starts with
+- `ew` - `%.tew%` - Ends with
+- `in` - `%.tin%` - Match one or more values
+- `null` - (no infix form; call `tracked_entity_filter(attr, 'null', NULL)`) - Attribute has no value
+- `!null` - (no infix form; call `tracked_entity_filter(attr, '!null', NULL)`) - Attribute has a value
+
+The infix operators are shorthand for the equivalent `tracked_entity_filter()` call, e.g. `mTYYajEhlPY %.teq% 'John'` is equivalent to `tracked_entity_filter('mTYYajEhlPY', 'eq', 'John')`. `null`/`!null` have no infix form since an infix operator needs a right-hand value.
+
+This filter is only documented for the `trackedEntities` endpoint. DHIS2's published Tracker API docs do not describe an equivalent way to filter `events` or `enrollments`, so [`get_events()`](./get-events.md) and [`get_enrollments()`](./get-enrollments.md) reject a `filter` argument outright rather than silently sending it as unsupported query syntax.
+
+[`metadata_filter()`](../dhis2-metadata/metadata-filter.md) and its infix operators (`%.eq%`, `%.in%`, etc.) are for a different DHIS2 API and are not interchangeable with this function — passing one to [`get_tracked_entities()`](./get-tracked-entities.md) raises an error, since several metadata operators (e.g. `ieq`, `token`, the anchored `like` variants) and the `in`/`!in` value-joining convention (comma-bracketed vs semicolon) don't match what the Tracker API expects.
+
+## See also
+
+Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_events`](./get-events.md)`()`, [`get_relationships`](./get-relationships.md)`()`, [`get_tracked_entities`](./get-tracked-entities.md)`()`
+
+## Examples
+
+``` r
+# Tracked entities where attribute mTYYajEhlPY equals "John"
+tracked_entity_filter('mTYYajEhlPY', 'eq', 'John')
+```
+
+```output
+<spliced>
+$filter
+[1] "mTYYajEhlPY:eq:John"
+```
+
+``` r
+# Tracked entities where attribute mTYYajEhlPY is one of several values
+tracked_entity_filter('mTYYajEhlPY', 'in', c('John', 'Jane'))
+```
+
+```output
+<spliced>
+$filter
+[1] "mTYYajEhlPY:in:John;Jane"
+```
+
+``` r
+# Equivalent, using the infix operator
+mTYYajEhlPY %.teq% 'John'
+```
+
+```output
+<spliced>
+$filter
+[1] "mTYYajEhlPY:eq:John"
+```
+
+
+# DHIS2 System & Utilities
+
+
+Instance information, mapping, SQL views, the key/value data store, audit history, and file resources
+
+| Topic | Description |
+|---|---|
+| [`get_system_info()`](./get-system-info.md) | Get DHIS2 Instance System Information |
+| [`get_geo_features()`](./get-geo-features.md) | Get Organisation Unit Geographic Features |
+| [`get_sql_views()`](./get-sql-views.md) | Get SQL Views Metadata from a DHIS2 Instance |
+| [`get_sql_view_data()`](./get-sql-view-data.md) | Get Data from a DHIS2 SQL View |
+| [`get_data_store_namespaces()`](./get-data-store-namespaces.md) | Get DHIS2 Data Store Namespaces |
+| [`get_data_store_keys()`](./get-data-store-keys.md) | Get the Keys in a DHIS2 Data Store Namespace |
+| [`get_data_store_value()`](./get-data-store-value.md) | Get a Value from a DHIS2 Data Store |
+| [`get_data_value_audits()`](./get-data-value-audits.md) | Get Data Value Change History from a DHIS2 Instance |
+| [`get_file_resources()`](./get-file-resources.md) | Get File Resources Metadata from a DHIS2 Instance |
+
+
+# Get DHIS2 Instance System Information
+
+
+(Experimental) `get_system_info()` retrieves information about the connected DHIS2 instance itself — version, revision, build time, server date/time zone, and similar — from the `system/info` endpoint. Useful for checking compatibility before relying on version-specific behaviour.
+
+## Usage
+
+```r
+get_system_info(auth = NULL, call = caller_env())
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A named list of system information fields (e.g. `version`, `revision`, `buildTime`, `serverDate`, `contextPath`), as returned by DHIS2. Confirmed live against a public DHIS2 demo instance.
+
+## See also
+
+[`khis_api_version()`](../authorization-credentials/khis-api-version.md) for the API version pinned on the current credentials.
+
+## Examples
+
+``` r
+get_system_info()
+```
+
+
+# Get Organisation Unit Geographic Features
+
+
+(Experimental) `get_geo_features()` retrieves the geographic features (coordinates/ boundaries) of organisation units from the `geoFeatures` endpoint — useful for mapping. Confirmed live against a public DHIS2 demo instance.
+
+## Usage
+
+```r
+get_geo_features(
+  org_units,
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `org_units` | A vector of organisation unit ids, or a DHIS2 org-unit keyword such as `'LEVEL-2'` or `'USER_ORGUNIT'`. |
+| `...` | Other query parameters supported by your DHIS2 instance's `geoFeatures` endpoint. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble with one row per organisation unit: `id`, `name`, `code`, `level`, `type` (point or polygon), `parent_id`, `parent_name`, `parent_graph`, `coordinates` (a GeoJSON-style coordinate string), `has_coordinates_down`, and `has_coordinates_up`. `NULL` if none were found.
+
+## Details
+
+Confirmed live that `org_units` must be sent as a `ou:`-prefixed dimension value (e.g. `ou:LEVEL-2` or `ou:<uid1>;<uid2>`) — a bare comma/semicolon-separated list of ids, without the `ou:` prefix, is rejected. A `dimensions` field in the raw response (category-dimension filters applied to the query; empty in every case tested) is dropped before returning, since an empty list-column in every row otherwise collapses the whole result to 0 rows.
+
+## Examples
+
+``` r
+get_geo_features(org_units = 'LEVEL-2')
+```
+
+
+# Get SQL Views Metadata from a DHIS2 Instance
+
+
+(Experimental) `get_sql_views()` lists the SQL views configured on a DHIS2 instance — predefined, admin-authored SQL queries exposed as a data endpoint. Use [`get_sql_view_data()`](./get-sql-view-data.md) to retrieve the actual data for one of them.
+
+## Usage
+
+```r
+get_sql_views(
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `...` | [`metadata_filter()`](../dhis2-metadata/metadata-filter.md) parameters, or their infix-operator shorthand, to filter the results, and/or other query parameters supported by your DHIS2 instance's `sqlViews` endpoint. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of SQL views (`id`, `name`, `type` — `'VIEW'` for a materialized view queryable directly, or `'QUERY'` for one that must be executed first), or `NULL` if none were found. Confirmed live against a public DHIS2 demo instance.
+
+## See also
+
+[`get_sql_view_data()`](./get-sql-view-data.md) for retrieving a view's data.
+
+## Examples
+
+``` r
+get_sql_views()
+```
+
+
+# Get Data from a DHIS2 SQL View
+
+
+(Experimental) `get_sql_view_data()` retrieves the data produced by a SQL view identified by [`get_sql_views()`](./get-sql-views.md) — a predefined, admin-authored SQL query exposed as a data endpoint.
+
+## Usage
+
+```r
+get_sql_view_data(
+  sql_view,
+  variables = NULL,
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `sql_view` | A SQL view id. |
+| `variables` | Optional. A named character vector of variable substitutions for a parameterised SQL view, e.g. `c(orgUnit = 'ImspTQPwCqd')`. |
+| `...` | Other query parameters supported by your DHIS2 instance's `sqlViews` data endpoint. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of the SQL view's result rows, or `NULL` if none were retrieved.
+
+## Details
+
+A view of type `'QUERY'` (see [`get_sql_views()`](./get-sql-views.md)) is executed on demand; a `'VIEW'` is queried directly. **This function's response shape has not been independently verified live**: every SQL view on the public demo instance used to verify khisr's other functions returned `403 Forbidden` ("not authorised") or `409 Conflict` (referencing an analytics table this particular demo hadn't built) for this account — both account/instance issues rather than request errors. The shape below follows DHIS2's documented `listGrid` structure (shared with a few other legacy DHIS2 endpoints), reusing the same `headers`/`rows` parsing as [`get_analytics()`](../dhis2-analytics/get-analytics.md); confirm it against your own instance before relying on this function in production.
+
+## See also
+
+[`get_sql_views()`](./get-sql-views.md) for listing available SQL views.
+
+## Examples
+
+```r
+views <- get_sql_views()
+get_sql_view_data(views$id[1])
+```
+
+
+# Get DHIS2 Data Store Namespaces
+
+
+(Experimental) `get_data_store_namespaces()` lists the namespaces in a DHIS2 instance's key/value data store — arbitrary JSON configuration used by DHIS2 apps (e.g. the Maps app, Tracker Capture). Use [`get_data_store_keys()`](./get-data-store-keys.md) and [`get_data_store_value()`](./get-data-store-value.md) to read a namespace's contents.
+
+## Usage
+
+```r
+get_data_store_namespaces(
+  store = c("system", "user"),
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `store` | Optional. `'system'` (default), the shared instance-wide store, or `'user'`, the store private to the authenticated user. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A character vector of namespaces, or `NULL` if none exist. Confirmed live against a public DHIS2 demo instance.
+
+## See also
+
+[`get_data_store_keys()`](./get-data-store-keys.md), [`get_data_store_value()`](./get-data-store-value.md).
+
+## Examples
+
+``` r
+get_data_store_namespaces()
+```
+
+
+# Get the Keys in a DHIS2 Data Store Namespace
+
+
+(Experimental) `get_data_store_keys()` lists the keys stored under a namespace in a DHIS2 instance's key/value data store. See [`get_data_store_namespaces()`](./get-data-store-namespaces.md).
+
+## Usage
+
+```r
+get_data_store_keys(
+  namespace,
+  store = c("system", "user"),
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `namespace` | A data store namespace, as returned by [`get_data_store_namespaces()`](./get-data-store-namespaces.md). |
+| `store` | Optional. `'system'` (default) or `'user'`; see [`get_data_store_namespaces()`](./get-data-store-namespaces.md). |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A character vector of keys, or `NULL` if the namespace has none. Confirmed live against a public DHIS2 demo instance.
+
+## See also
+
+[`get_data_store_namespaces()`](./get-data-store-namespaces.md), [`get_data_store_value()`](./get-data-store-value.md).
+
+## Examples
+
+``` r
+namespaces <- get_data_store_namespaces()
+get_data_store_keys(namespaces[1])
+```
+
+
+# Get a Value from a DHIS2 Data Store
+
+
+(Experimental) `get_data_store_value()` retrieves the JSON value stored under a namespace/key pair in a DHIS2 instance's key/value data store. See [`get_data_store_namespaces()`](./get-data-store-namespaces.md).
+
+## Usage
+
+```r
+get_data_store_value(
+  namespace,
+  key,
+  store = c("system", "user"),
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `namespace` | A data store namespace, as returned by [`get_data_store_namespaces()`](./get-data-store-namespaces.md). |
+| `key` | A key within `namespace`, as returned by [`get_data_store_keys()`](./get-data-store-keys.md). |
+| `store` | Optional. `'system'` (default) or `'user'`; see [`get_data_store_namespaces()`](./get-data-store-namespaces.md). |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+The stored value, parsed from JSON — typically a named list, but shape varies entirely by what the namespace/key holds. Confirmed live against a public DHIS2 demo instance.
+
+## See also
+
+[`get_data_store_namespaces()`](./get-data-store-namespaces.md), [`get_data_store_keys()`](./get-data-store-keys.md).
+
+## Examples
+
+``` r
+namespaces <- get_data_store_namespaces()
+keys <- get_data_store_keys(namespaces[1])
+get_data_store_value(namespaces[1], keys[1])
+```
+
+
+# Get Data Value Change History from a DHIS2 Instance
+
+
+(Experimental) `get_data_value_audits()` retrieves the audit trail (who changed a data value, when, and to what) from DHIS2's `audits/dataValue` endpoint.
+
+## Usage
+
+```r
+get_data_value_audits(
+  data_elements = NULL,
+  org_units = NULL,
+  periods = NULL,
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data_elements` | Optional. A vector of data element ids to scope the query to. |
+| `org_units` | Optional. A vector of organisation unit ids to scope the query to. |
+| `periods` | Optional. A vector of ISO period strings to scope the query to. |
+| `...` | Other query parameters supported by your DHIS2 instance's `audits/dataValue` endpoint (e.g. `categoryOptionCombo`, `attributeOptionCombo`). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of data value audit records (data element, period, org unit, category/attribute option combos, value, modified date, audit type), or `NULL` if none were found.
+
+## Details
+
+Confirmed live against a public DHIS2 demo instance that this endpoint accepts these parameters and returns a valid, empty result — the data value tried had no recorded edit history, so the shape of a populated result is not independently verified.
+
+## Examples
+
+``` r
+get_data_value_audits(data_elements = 'lYsfXxCw6Qi',
+                      org_units = 'W6sNfkJcXGC',
+                      periods = '202301')
+```
+
+
+# Get File Resources Metadata from a DHIS2 Instance
+
+
+(Experimental) `get_file_resources()` lists the metadata of files stored in a DHIS2 instance — icons, and files/images attached to tracker attribute values or data values — from the `fileResources` endpoint. This retrieves metadata only (name, content type, size); it does not download file contents.
+
+## Usage
+
+```r
+get_file_resources(
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `...` | [`metadata_filter()`](../dhis2-metadata/metadata-filter.md) parameters, or their infix-operator shorthand, to filter the results, and/or other query parameters supported by your DHIS2 instance's `fileResources` endpoint. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of file resources (`id`, `name`, `contentType`, `contentLength`), or `NULL` if none were found. Confirmed live against a public DHIS2 demo instance.
+
+## Examples
+
+``` r
+get_file_resources(contentType %.like% 'image')
+```
+
+
+# Experimental Functions
+
+
+Experimental functions that formats the data in logical manner
+
+| Topic | Description |
+|---|---|
+| [`get_analytics_by_level()`](./get-analytics-by-level.md) | Retrieves Analytics Table Data |
+| [`get_data_elements_with_category_options()`](./get-data-elements-with-category-options.md) | Get Data Elements with Category Options |
+| [`get_data_sets_by_level()`](./get-data-sets-by-level.md) | Retrieves Data Set Reporting Rate Metrics |
+| [`get_organisations_by_level()`](./get-organisations-by-level.md) | Get Organisations by Level |
+
+
+# Retrieves Analytics Table Data
+
+
+(Experimental) `get_analytics_by_level()` fetches data from the DHIS2 analytics tables for a given period and data element(s), without performing any aggregation.
+
+## Usage
+
+```r
+get_analytics_by_level(
+  element_ids,
+  start_date,
+  end_date = NULL,
+  level = 1,
+  org_ids = NULL,
+  ...,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `element_ids` | Required vector of data element IDs for which to retrieve data. |
+| `start_date` | Required start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | Optional ending date for data retrieval (default is the current date). |
+| `level` | The desired organisation level of data (default: level 1) |
+| `org_ids` | Optional list of organization units IDs to be filtered. |
+| `...` | Other analytics query options passed onto the DHIS2 `analytics` endpoint (e.g. additional dimension/filter arguments). Not forwarded to the organisation unit or data element metadata lookups this function also performs. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble with detailed information, including:
+
+- Geographical identifiers (country, subnational, district, facility, depending on level)
+- Reporting period (month, year, fiscal year)
+- Data element names
+- Category options
+- Reported values
+
+## Details
+
+- Retrieves data directly from DHIS2 analytics tables.
+- Supports optional arguments for providing organization lists, data elements, and categories.
+- Allows specifying DHIS2 session objects, retry attempts, and logging verbosity.
+
+## See also
+
+- [`get_organisations_by_level()`](./get-organisations-by-level.md) for getting the organisations units
+- [`get_data_elements_with_category_options()`](./get-data-elements-with-category-options.md) for retrieving the data elements
+
+## Examples
+
+``` r
+# Malaria data elements
+# lYsfXxCw6Qi = MAL - Malaria confirmed cases reported
+# GxlrIgMyEf4 = MAL - Malaria deaths
+element_id = c('lYsfXxCw6Qi', 'GxlrIgMyEf4')
+
+# Download data from February 2023 to current date
+data <- get_analytics_by_level(element_ids = element_id,
+                               start_date = '2023-02-01')
+data
+```
+
+
+# Get Data Elements with Category Options
+
+
+(Experimental) `get_data_elements_with_category_options()` fetches data elements metadata with the category options from the DHIS2 API server.
+
+## Usage
+
+```r
+get_data_elements_with_category_options(
+  element_ids,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `element_ids` | The data element identifiers whose details being retrieved |
+| `auth` | The authentication object |
+| `call` | The caller environment |
+
+## Value
+
+A tibble containing the following columns:
+
+- element_id - The unique identifier for the data element.
+- element - The name of the data element.
+- category - The category options for the elements
+- category_id - The unique identifier for the category options
+
+## Examples
+
+``` r
+# Fetch the data element metadata for particular element id
+elements <- get_data_elements_with_category_options('lYsfXxCw6Qi')
+elements
+```
+
+
+# Retrieves Data Set Reporting Rate Metrics
+
+
+(Experimental) `get_data_sets_by_level()` fetches the data set reporting metrics. The metric can be REPORTING_RATE, REPORTING_RATE_ON_TIME, ACTUAL_REPORTS, ACTUAL_REPORTS_ON_TIME, EXPECTED_REPORTS.
+
+## Usage
+
+```r
+get_data_sets_by_level(
+  dataset_ids,
+  start_date,
+  end_date = NULL,
+  level = 1,
+  org_ids = NULL,
+  ...,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `dataset_ids` | Required vector of data sets IDs for which to retrieve data. Required. |
+| `start_date` | Optional start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | Optional ending date for data retrieval (default is the current date). |
+| `level` | Required desired organisation level of data (default: level 1) . |
+| `org_ids` | Optional list of organization units IDs to be filtered. |
+| `...` | Other analytics query options passed onto the DHIS2 `analytics` endpoint (e.g. additional dimension/filter arguments). Not forwarded to the organisation unit or data set metadata lookups this function also performs. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble with detailed information, including:
+
+- Geographical identifiers (country, subnational, district, facility, depending on level)
+- Reporting period (month, year, fiscal year)
+- The reporting metric can be REPORTING_RATE, REPORTING_RATE_ON_TIME, ACTUAL_REPORTS, ACTUAL_REPORTS_ON_TIME, EXPECTED_REPORTS.
+
+## See also
+
+- [`get_organisations_by_level()`](./get-organisations-by-level.md) for getting the organisations units
+- [`get_data_sets()`](../dhis2-metadata/metadata-helpers.md) for retrieving the data sets
+
+## Examples
+
+``` r
+# The Malaria elimination dataset
+dataset_id = c('VEM58nY22sO')
+
+# Download data from February 2023 to current date
+data <- get_data_sets_by_level(dataset_ids = dataset_id,
+                               start_date = '2023-02-01')
+data
+```
+
+
+# Get Organisations by Level
+
+
+(Experimental) `get_organisations_by_level()` is an experimental function that retrieves the organisation units along with their parent units.
+
+## Usage
+
+```r
+get_organisations_by_level(
+  level = 1,
+  org_ids = NULL,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `level` | An integer specifying the desired organisation level (default level 1). |
+| `org_ids` | Optional. A vector of organisation identifiers whose details are being retrieved. |
+| `auth` | Optional. The authentication object |
+| `call` | The call environment. |
+
+## Value
+
+A tibble containing the organisation units and their parent units up to the specified level. For each ancestor level, both a name column (e.g. `county`) and an id column (e.g. `county_id`) are included, so results can be joined back to other org-unit-keyed data by id rather than name — two different org units at the same level can share a name, a real, known DHIS2 data-quality issue.
+
+## Examples
+
+``` r
+# Fetch all the organisation units metadata
+organisations <- get_organisations_by_level(level = 2)
+organisations
+```
+
+
+# About
+
+
+Provides a user-friendly interface for interacting with the District Health Information Software 2 ('DHIS2', <https://dhis2.org>) instance. It streamlines data retrieval, empowering researchers, analysts, and healthcare professionals to obtain and utilize data efficiently.
+
+|  |  |
+| --- | --- |
+| **Version** | 1.0.8.9000 |
+| **License** | [MIT](<https://www.r-project.org/Licenses/MIT>) |
+| **Needs** | R 3.3 or later |
+| **Maintainer** | David Kariuki |
+
+## Links
+
+- [Source code](<https://github.com/damurka/khisr>)
+- [Report a problem](<https://github.com/damurka/khisr/issues>)
+- [View on CRAN](<https://CRAN.R-project.org/package=khisr>)
+
+## Pages
+
+- [Authors](https://khisr.damurka.com/about/authors.md)
+- [Citation](https://khisr.damurka.com/about/citation.md)
+- [License](https://khisr.damurka.com/about/license.md)
+- [Code of conduct](https://khisr.damurka.com/about/code-of-conduct.md)
+
+
+# Authors
+
+
+| Name | Role | More |
+| --- | --- | --- |
+| David Kariuki | Author, maintainer, copyright holder | [ORCID](<https://orcid.org/0009-0003-6159-1107>) |
+
+
+# Citation
+
+How to cite khisr in your work.
+
+Kariuki D (2026). *khisr: An R Client to Retrieve Data from DHIS2*. R package version 1.0.8.9000. [https://khisr.damurka.com](<https://khisr.damurka.com>).
+
+```bibtex
+@Manual{,
+  title = {khisr: An R Client to Retrieve Data from DHIS2},
+  author = {David Kariuki},
+  year = {2026},
+  note = {R package version 1.0.8.9000},
+  url = {https://khisr.damurka.com},
+}
+```
+
+In R, get it with:
+
+```r
+citation("khisr")
+```
+
+
+# License
+
+
+khisr is under the [MIT](<https://www.r-project.org/Licenses/MIT>) license.
+
+Copyright (c) 2024 khisr authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+# Contributor Covenant Code of Conduct
+
+
+## Our Pledge
+
+We as members, contributors, and leaders pledge to make participation in our
+community a harassment-free experience for everyone, regardless of age, body
+size, visible or invisible disability, ethnicity, sex characteristics, gender
+identity and expression, level of experience, education, socio-economic status,
+nationality, personal appearance, race, caste, color, religion, or sexual
+identity and orientation.
+
+We pledge to act and interact in ways that contribute to an open, welcoming,
+diverse, inclusive, and healthy community.
+
+## Our Standards
+
+Examples of behavior that contributes to a positive environment for our
+community include:
+
+* Demonstrating empathy and kindness toward other people
+* Being respectful of differing opinions, viewpoints, and experiences
+* Giving and gracefully accepting constructive feedback
+* Accepting responsibility and apologizing to those affected by our mistakes,
+  and learning from the experience
+* Focusing on what is best not just for us as individuals, but for the overall
+  community
+
+Examples of unacceptable behavior include:
+
+* The use of sexualized language or imagery, and sexual attention or advances of
+  any kind
+* Trolling, insulting or derogatory comments, and personal or political attacks
+* Public or private harassment
+* Publishing others' private information, such as a physical or email address,
+  without their explicit permission
+* Other conduct which could reasonably be considered inappropriate in a
+  professional setting
+
+## Enforcement Responsibilities
+
+Community leaders are responsible for clarifying and enforcing our standards of
+acceptable behavior and will take appropriate and fair corrective action in
+response to any behavior that they deem inappropriate, threatening, offensive,
+or harmful.
+
+Community leaders have the right and responsibility to remove, edit, or reject
+comments, commits, code, wiki edits, issues, and other contributions that are
+not aligned to this Code of Conduct, and will communicate reasons for moderation
+decisions when appropriate.
+
+## Scope
+
+This Code of Conduct applies within all community spaces, and also applies when
+an individual is officially representing the community in public spaces.
+Examples of representing our community include using an official e-mail address,
+posting via an official social media account, or acting as an appointed
+representative at an online or offline event.
+
+## Enforcement
+
+Instances of abusive, harassing, or otherwise unacceptable behavior may be
+reported to the community leaders responsible for enforcement at codeofconduct@damurka.com. 
+All complaints will be reviewed and investigated promptly and fairly.
+
+All community leaders are obligated to respect the privacy and security of the
+reporter of any incident.
+
+## Enforcement Guidelines
+
+Community leaders will follow these Community Impact Guidelines in determining
+the consequences for any action they deem in violation of this Code of Conduct:
+
+### 1. Correction
+
+**Community Impact**: Use of inappropriate language or other behavior deemed
+unprofessional or unwelcome in the community.
+
+**Consequence**: A private, written warning from community leaders, providing
+clarity around the nature of the violation and an explanation of why the
+behavior was inappropriate. A public apology may be requested.
+
+### 2. Warning
+
+**Community Impact**: A violation through a single incident or series of
+actions.
+
+**Consequence**: A warning with consequences for continued behavior. No
+interaction with the people involved, including unsolicited interaction with
+those enforcing the Code of Conduct, for a specified period of time. This
+includes avoiding interactions in community spaces as well as external channels
+like social media. Violating these terms may lead to a temporary or permanent
+ban.
+
+### 3. Temporary Ban
+
+**Community Impact**: A serious violation of community standards, including
+sustained inappropriate behavior.
+
+**Consequence**: A temporary ban from any sort of interaction or public
+communication with the community for a specified period of time. No public or
+private interaction with the people involved, including unsolicited interaction
+with those enforcing the Code of Conduct, is allowed during this period.
+Violating these terms may lead to a permanent ban.
+
+### 4. Permanent Ban
+
+**Community Impact**: Demonstrating a pattern of violation of community
+standards, including sustained inappropriate behavior, harassment of an
+individual, or aggression toward or disparagement of classes of individuals.
+
+**Consequence**: A permanent ban from any sort of public interaction within the
+community.
+
+## Attribution
+
+This Code of Conduct is adapted from the [Contributor Covenant][homepage],
+version 2.1, available at
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
+
+Community Impact Guidelines were inspired by
+[Mozilla's code of conduct enforcement ladder][https://github.com/mozilla/inclusion].
+
+For answers to common questions about this code of conduct, see the FAQ at
+<https://www.contributor-covenant.org/faq>. Translations are available at <https://www.contributor-covenant.org/translations>.
+
+[homepage]: https://www.contributor-covenant.org
+
+
+# Glossary
+
+What DHIS2's words mean, in a sentence or two each.
+
+DHIS2 has its own words for things. These are the ones you meet in khisr.
+
+## Data element
+
+Something that is counted, such as "confirmed malaria cases". In code: `dx`.
+
+## Indicator
+
+A number worked out from data elements, such as a rate or a percentage.
+
+## Data set
+
+A form that clinics fill in, usually each month. It holds many data elements.
+
+## Organisation unit
+
+A place: a country, a county or one clinic. In code: `ou`.
+
+## Period
+
+A time, such as `202401` for January 2024, or `LAST_YEAR`. In code: `pe`.
+
+## Dimension
+
+A way to look at the data: what, when or where. You get a column for each one.
+
+## Filter
+
+A rule that limits the data, without giving you a column.
+
+## Category option combination
+
+A split of a data element, such as "Female, under 5". In code: `co`.
+
+## UID
+
+The ID that DHIS2 gives everything: 11 letters and numbers, such as `lYsfXxCw6Qi`.
+
+## Programme
+
+A set of visits or steps that people follow, such as antenatal care.
+
+## Tracked entity
+
+One person or thing that's followed over time, usually a patient.
+
+## Enrolment
+
+One person joining one programme.
+
+## Event
+
+One visit, or one record.
+
+## Token
+
+A long password for scripts. You can turn it off without changing your own password.
+
+
+# Changelog
+
+## khisr (development version)
+
+* **Breaking change**: [`khis_cred()`](/reference/authorization-credentials/khis-cred)'s `server` argument no longer has a
+  default (nor an implicit fallback to `https://hiskenya.org`), and its
+  deprecated `base_url` argument has been removed entirely. Provide
+  `server` explicitly, or via `config_path`.
+
+## khisr 1.0.8
+
+* Added a link to DHIS2 (`<https://dhis2.org>`) in `Description:`.
+
+## khisr 1.0.7
+
+This release adds support for DHIS2's Tracker API, Personal Access Token
+authentication, and a wide range of new endpoints for analytics, data
+quality, and instance metadata — alongside the fix that restores khisr to
+CRAN.
+
+### New features
+
+* **Tracker API support**: [`get_tracked_entities()`](/reference/dhis2-tracker/get-tracked-entities), [`get_events()`](/reference/dhis2-tracker/get-events), and
+  [`get_enrollments()`](/reference/dhis2-tracker/get-enrollments) retrieve tracked entities, program-stage events, and
+  program enrollments, with automatic pagination and attribute-value
+  filtering via [`tracked_entity_filter()`](/reference/dhis2-tracker/tracked-entity-filter) (and infix operators like
+  `%.teq%`, `%.tin%`, `%.tsw%`). [`get_relationships()`](/reference/dhis2-tracker/get-relationships) retrieves links
+  between tracker records. Note that [`get_events()`](/reference/dhis2-tracker/get-events) takes a single
+  `org_unit` (DHIS2's Tracker API only accepts one), while
+  [`get_tracked_entities()`](/reference/dhis2-tracker/get-tracked-entities)/[`get_enrollments()`](/reference/dhis2-tracker/get-enrollments) take `org_units` (one or
+  more). See the new
+  [Tracker Data](/articles/guides/tracker) article.
+* **Personal Access Token authentication**: `khis_cred(token = ...)` is now
+  a supported alternative to `username`/`password` — DHIS2's own
+  recommended method for scripts and integrations.
+* **Tracker and event analytics**: [`get_event_analytics()`](/reference/dhis2-analytics/get-event-analytics) and
+  [`get_enrollment_analytics()`](/reference/dhis2-analytics/get-enrollment-analytics) retrieve dimensional analytics over Tracker
+  data; [`get_event_analytics_aggregate()`](/reference/dhis2-analytics/get-event-analytics-aggregate)/[`get_enrollment_analytics_aggregate()`](/reference/dhis2-analytics/get-enrollment-analytics-aggregate)
+  retrieve pivot-table style totals instead.
+* **Raw data values and completeness**: [`get_data_value_sets()`](/reference/dhis2-analytics/get-data-value-sets) retrieves
+  individually entered data values behind the aggregates, and
+  [`get_complete_data_set_registrations()`](/reference/dhis2-analytics/get-complete-data-set-registrations) retrieves completeness
+  registration records — both useful for data-quality auditing alongside
+  the existing [`get_analytics()`](/reference/dhis2-analytics/get-analytics)/[`get_data_sets_by_level()`](/reference/experimental-functions/get-data-sets-by-level).
+* **Data quality checks**: [`get_analytics_outliers()`](/reference/dhis2-analytics/get-analytics-outliers) flags statistical
+  outliers, [`get_validation_results()`](/reference/dhis2-analytics/get-validation-results) retrieves violated validation
+  rules, and [`get_data_value_audits()`](/reference/dhis2-system-utilities/get-data-value-audits) retrieves a data value's change
+  history. (These require the DHIS2 account to have the matching
+  authority — outlier detection and SQL views in particular are often
+  restricted.)
+* **Instance and system utilities**: [`get_system_info()`](/reference/dhis2-system-utilities/get-system-info) (version/build
+  info), [`get_geo_features()`](/reference/dhis2-system-utilities/get-geo-features) (org unit coordinates for mapping),
+  [`get_sql_views()`](/reference/dhis2-system-utilities/get-sql-views)/[`get_sql_view_data()`](/reference/dhis2-system-utilities/get-sql-view-data) (predefined SQL views), and
+  [`get_data_store_namespaces()`](/reference/dhis2-system-utilities/get-data-store-namespaces)/[`get_data_store_keys()`](/reference/dhis2-system-utilities/get-data-store-keys)/
+  [`get_data_store_value()`](/reference/dhis2-system-utilities/get-data-store-value) (the key/value data store) round out coverage
+  of DHIS2's REST API.
+* **New metadata helpers** for Tracker configuration: [`get_programs()`](/reference/dhis2-metadata/metadata-helpers),
+  [`get_program_stages()`](/reference/dhis2-metadata/metadata-helpers), [`get_tracked_entity_types()`](/reference/dhis2-metadata/metadata-helpers),
+  [`get_tracked_entity_attributes()`](/reference/dhis2-metadata/metadata-helpers), [`get_relationship_types()`](/reference/dhis2-metadata/metadata-helpers), and
+  [`get_file_resources()`](/reference/dhis2-system-utilities/get-file-resources).
+* [`get_organisations_by_level()`](/reference/experimental-functions/get-organisations-by-level) now includes an id column for every
+  ancestor level (e.g. `country_id`, `province_id`) alongside the name, so
+  results can be joined back to other data reliably even when two org
+  units share a name.
+
+### Bug fixes
+
+* **Fixed the CRAN check failure that got khisr archived**: a couple of
+  internal helpers relied on `dplyr::id()`, which was removed in dplyr
+  1.2.0.
+* Fixed a crash in [`get_analytics_by_level()`](/reference/experimental-functions/get-analytics-by-level)/[`get_data_sets_by_level()`](/reference/experimental-functions/get-data-sets-by-level)
+  when passing extra query options, the exact usage the documentation
+  invited.
+* Fixed a bug where a failed metadata request produced a garbled, hard to
+  read error instead of the actual failure reason.
+* Large metadata and organisation-unit lists are now fetched with real
+  pagination, instead of relying on a server setting that some instances
+  cap or ignore, which could previously truncate results silently.
+* Network retries now also cover 502/504 Gateway Timeout errors, common
+  behind reverse proxies fronting large DHIS2 instances.
+* [`khis_cred()`](/reference/authorization-credentials/khis-cred)'s `api_version` argument now actually works, letting
+  requests be pinned to a specific DHIS2 API version; [`khis_api_version()`](/reference/authorization-credentials/khis-api-version)
+  reads back the pinned value.
+* Fixed [`khis_display_name()`](/reference/authorization-credentials/khis-display-name) erroring when called with an explicit `auth`
+  argument instead of the default global credentials.
+
+## khisr 1.0.6
+
+### New Features
+- **Introduced `server` argument**: The `server` argument now accepts the server 
+  URL without the `/api` suffix, simplifying the configuration of DHIS2 credentials 
+  and API calls.
+
+### Deprecations
+- **Deprecated `base_url` in [`khis_cred()`](/reference/authorization-credentials/khis-cred)**: The `base_url` argument is now 
+  deprecated in favour of the new `server` argument. 
+- **Deprecated default `base_url` value**: The default value previously used for 
+  the `base_url` argument is no longer supported. Users should provide an explicit
+  `server` URL moving forward.
+
+### Enhancements
+- **Improved testing**: Test coverage has been enhanced to automatically skip 
+  tests when the target server is unreachable or down, ensuring smoother testing
+  workflows in offline or server downtime conditions.
+
+## khisr 1.0.5
+
+* **Improved Authentication**: Now supports optional authentication for API calls using the `auth` argument. This strengthens security by allowing you to control access to your data.
+
+* **Clearer Error Messages**: Provides more informative error messages to help you identify and troubleshoot issues more efficiently.
+
+## khisr 1.0.4
+
+* Improved Credential Handling:
+    - [`khis_has_cred()`](/reference/authorization-credentials/khis-has-cred): Now ensures credentials are valid before returning TRUE, preventing unauthorized access.
+    - [`khis_cred()`](/reference/authorization-credentials/khis-cred): Includes validation to accept only valid credentials, reducing errors.
+
+## khisr 1.0.3
+
+### New features
+
+* Introduced experimental functions for enhanced data retrieval:
+    - [`get_data_elements_with_category_options()`](/reference/experimental-functions/get-data-elements-with-category-options): Fetch data elements along with their associated category option values.
+    - [`get_organisations_by_level()`](/reference/experimental-functions/get-organisations-by-level): Retrieve organizations filtered by level.
+    - [`get_analytics_by_level()`](/reference/experimental-functions/get-analytics-by-level): Obtain analytics table data
+    - [`get_data_sets_by_level()`](/reference/experimental-functions/get-data-sets-by-level): Retrieve data set reporting rate metrics.
+    
+* Added the [`khis_base_url()`](/reference/authorization-credentials/khis-base-url) to obtain the DHIS2 API URL.
+
+* Introduced [`get_organisation_unit_levels()`](/reference/dhis2-metadata/metadata-helpers) to retrieve the available organisation levels in the DHIS2 instance.
+
+### Minor improvements and fixes
+
+* Made the package generic to support any DHIS2 instance and updated the documentation accordingly.
+
+* Modified  the [`khis_cred()`](/reference/authorization-credentials/khis-cred) to require the `base_url` argument and deprecated the default value.
+
+## khisr 1.0.2
+
+* Updated the [`khis_cred_clear()`](/reference/authorization-credentials/khis-cred-clear) to reset the `base_url` back to KHIS API.
+
+* Updated the [`khis_cred()`](/reference/authorization-credentials/khis-cred) to allow `base_url` be set from the config file.
+
+## khisr 1.0.1
+
+* Initial CRAN submission.

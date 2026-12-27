@@ -1,247 +1,73 @@
-# khisr
+# DHIS2 data in R
 
-The khisr package is designed to seamlessly integrate with DHIS2,
-providing R users with a powerful interface for efficient data
-retrieval. DHIS2 is a cornerstone in health information management for
-many organisations, and khisr simplifies the process of accessing and
-working with DHIS2 data directly within the R environment.
+khisr is an R package that gets data from any DHIS2 server. Ask for what, when and where, and get a tidy table.
 
-### Key Features
+## Ask DHIS2 a question. Get a **tidy table**.
 
-- ***Data Retrieval:*** Easily download and manage data from DHIS2.
-- ***Flexible Queries:*** Customize data queries to retrieve specific
-  data elements, periods, and organizational units.
-- ***Tracker Data:*** Retrieve tracked entities, enrollments, and events
-  from DHIS2’s Tracker API.
-- ***Data Quality:*** Check completeness registrations, outliers, and
-  validation results.
-- ***Secure Access:*** Manage credentials securely, using a
-  username/password or a Personal Access Token.
+khisr gets data from any DHIS2 server into R, ready for dplyr and ggplot2.
 
-### Use Cases
+- [Get started](https://khisr.damurka.com/articles/khisr.md)
+- [See the functions](https://khisr.damurka.com/reference.md)
 
-- Health data analysis for research.
-- Monitoring and evaluation of health programs
-- Generating reports and dashboards for health information systems.
+![A call to get_analytics() that names what, when and where, and the table it returns, with a column for each](https://khisr.damurka.com/images/question.svg)
 
-## Installation
+## Every question has three parts
 
-### Stable Release
+- **What** Data elements and indicators, such as malaria cases. In code: `dx`
+- **When** A month, a year, or words such as `LAST_YEAR`. In code: `pe`
+- **Where** A country, a province or one clinic. In code: `ou`
 
-You can install the release version of khisr from
-[CRAN](https://cran.r-project.org/) with:
+Put a part after `%.d%` to get a column for it. Put it after `%.f%` to only filter by it.
 
-``` r
+[More on what, when and where](https://khisr.damurka.com/articles/start-here/data-dimensions.md)
 
+## Your first table
+
+### 1. Install it
+```r
 install.packages("khisr")
+library(khisr)
 ```
 
-### Development Version
-
-And the development version of khisr like so:
-
-``` r
-
-#install.packages('pak')
-pak::pak('damurka/khisr')
+### 2. Sign in to your server
+```r
+khis_cred(config_path = "path/to/secret.json")
 ```
 
-## Usage
+The file keeps your password out of your scripts. You can also use [a token](https://khisr.damurka.com/articles/start-here/set-your-credentials.md).
 
-### Load khisr package
+### 3. Find what you need
+```r
+provinces <- get_organisation_units(level %.eq% "2")
 
-``` r
-
-library("khisr")
+malaria <- get_data_elements(name %.like% "malaria")
 ```
 
-### Auth
-
-The khisr package operates in authenticated mode by default. This means
-you’ll need to provide credentials before using any functions that
-interact with your DHIS2 instance to download data. To ensure secure
-access, khisr offers a convenient way to store your credentials within
-your R environment. Refer to the following resource for detailed
-instructions on setting your credentials: [set you
-credentials](https://khisr.damurka.com/articles/set-your-credentials.html)
-
-``` r
-
-# Option 1: Set credentials directly in R (less secure)
-
-khis_cred(username = 'DHIS2 username',
-          password = 'DHIS2 password',
-          server = 'https://<dhis2 server instance>')
-
-# Option 2: Set credentials from a secure configuration file (recommended)
-
-khis_cred(config_path = 'path/to/secret.json')
-
-# Option 3: Set credentials using a Personal Access Token, DHIS2's
-# recommended method for scripts and integrations, in place of
-# username/password
-
-khis_cred(token = 'DHIS2 personal access token',
-          server = 'https://<dhis2 server instance>')
-```
-
-Once you’ve established your credentials, you’re ready to leverage
-khisr’s functions to download data from your DHIS2 instance.
-
-For this overview, we’ve logged into DHIS2 as a specific user in a
-hidden chunk.
-
-## Basic Overview
-
-This is a basic example which shows you how to solve a common problem:
-
-``` r
-
-# Retrieve the organisation units by province (level 2)
-provinces <- get_organisation_units(level %.eq% '2')
-provinces
-#> # A tibble: 18 × 2
-#>    name                 id         
-#>    <chr>                <chr>      
-#>  1 01 Vientiane Capital W6sNfkJcXGC
-#>  2 02 Phongsali         YvLOmtTQD6b
-#>  3 03 Louangnamtha      XKGgynPS1WZ
-#>  4 04 Oudomxai          rO2RVJWHpCe
-#>  5 05 Bokeo             FRmrFTE63D0
-#>  6 06 Louangphabang     MBZYTqkEgwf
-#>  7 07 Houaphan          hdeC7uX9Cko
-#>  8 08 Xainyabouli       RdNV4tTRNEo
-#>  9 09 Xiangkhouang      VWGSudnonm5
-#> 10 10 Vientiane         quFXhkOJGB4
-#> 11 11 Bolikhamxai       vBWtCmNNnCG
-#> 12 12 Khammouan         c4HrGRJoarj
-#> 13 13 Savannakhet       pFCZqWnXtoU
-#> 14 14 Salavan           TOgZ99Jv0bN
-#> 15 15 Xekong            dOhqCNenSjS
-#> 16 16 Champasak         sv6c7CpPcrc
-#> 17 17 Attapu            hRQsZhmvqgS
-#> 18 18 Xaisomboun        K27JzTKmBKh
-
-# Retrieve an organisation unit by name (level included to ensure it refers to a province)
-vientiane_capital <- get_organisation_units(level %.eq% '2',
-                                            name %.like% 'Vientiane Capital')
-vientiane_capital
-#> # A tibble: 1 × 2
-#>   name                 id         
-#>   <chr>                <chr>      
-#> 1 01 Vientiane Capital W6sNfkJcXGC
-
-# Retrieve all data elements by data element group for malaria
-malaria_group <- get_data_elements(dataElementGroups.name %.like% 'malaria')
-malaria_group
-#> # A tibble: 316 × 2
-#>    name                                                            id         
-#>    <chr>                                                           <chr>      
-#>  1 CH113a - Children (0-4 y) reporting fever in the last two weeks hzstN9blpky
-#>  2 CH114 - Households with at least one ITN                        gRT7NXBCkbB
-#>  3 CH115a - Households with at least one ITN for every two persons xjGwK4DRHxh
-#>  4 CH115b - Total individuals who live in the household            mn8VQbAjlFU
-#>  5 CH116a - People sleeping under an ITN the previous night        UXCgJMwfQiG
-#>  6 CH116b - Individuals sleeping in the household                  jrbMyDW8Wnb
-#>  7 CH117 - People living in an IRS-sprayed house                   UCpIrYTr88q
-#>  8 CH118 - ITNs distributed                                        cp0mXP6STEA
-#>  9 CH119a - Febrile cased tested by RDT                            rlxpxRQU5m0
-#> 10 CH119b - Febrile cases of malaria                               AJhP60PGXKa
-#> # ℹ 306 more rows
-
-# Filter the data elements to those reporting on malaria cases and deaths
-malaria <- get_data_elements(dataElementGroups.name %.like% 'malaria',
-                             name %.like% 'MAL - ') %>%
-    filter(name %in% c('MAL - Malaria confirmed cases reported',
-                       'MAL - Malaria deaths',
-                       'MAL - RDT positive malaria cases',
-                       'MAL - Suspected malaria cases'))
-malaria
-#> # A tibble: 4 × 2
-#>   name                                   id         
-#>   <chr>                                  <chr>      
-#> 1 MAL - Malaria confirmed cases reported lYsfXxCw6Qi
-#> 2 MAL - Malaria deaths                   GxlrIgMyEf4
-#> 3 MAL - RDT positive malaria cases       vTRrNdOOT9g
-#> 4 MAL - Suspected malaria cases          cE8SDxizo5s
-
-# Retrieve data for malaria in Vientiane Capital province
-data <- get_analytics(
-        dx %.d% malaria$id,
-        pe %.d% 'LAST_YEAR',
-        ou %.f% vientiane_capital$id
-    ) %>%
-    left_join(malaria, by = c('dx'='id'))
-data
-#> # A tibble: 4 × 4
-#>   dx          pe    value name                                  
-#>   <chr>       <chr> <dbl> <chr>                                 
-#> 1 GxlrIgMyEf4 2025    966 MAL - Malaria deaths                  
-#> 2 cE8SDxizo5s 2025   1045 MAL - Suspected malaria cases         
-#> 3 lYsfXxCw6Qi 2025    120 MAL - Malaria confirmed cases reported
-#> 4 vTRrNdOOT9g 2025    242 MAL - RDT positive malaria cases
-```
-
-## Tracker Data
-
-Alongside aggregate analytics, khisr also reads DHIS2’s Tracker API —
-case-based, person-level data such as tracked entities, enrollments, and
-events. See [Tracker
-Data](https://khisr.damurka.com/articles/tracker.html) for a full guide.
-
-``` r
-
-# Tracked entities enrolled in a program, at an org unit and everything below it
-get_tracked_entities(
-    program = 'PREnRHSp3be',
-    org_units = 'IWp9dQGM0bS',
-    org_unit_mode = 'DESCENDANTS'
+### 4. Ask
+```r
+get_analytics(
+  dx %.d% malaria$id,
+  pe %.d% "LAST_YEAR",
+  ou %.d% provinces$id
 )
-#> # A tibble: 270 × 6
-#>    trackedEntity trackedEntityType createdAt          updatedAt orgUnit inactive
-#>    <chr>         <chr>             <chr>              <chr>     <chr>   <lgl>   
-#>  1 qkU5JI6SQcd   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… NRcrkS… FALSE   
-#>  2 ytRUQrTYLFz   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… QoGegg… FALSE   
-#>  3 xIOlpNNRcNY   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… o0Q54F… FALSE   
-#>  4 MNUPROje7ZP   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… wQUe9H… FALSE   
-#>  5 rlTI0qJF8fl   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… mNaSC8… FALSE   
-#>  6 NKktLYq4wea   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… aJOpUu… FALSE   
-#>  7 xwZRdamQoGx   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… hfVWi2… FALSE   
-#>  8 nZZf0IJzkIe   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… XHCI8A… FALSE   
-#>  9 kA4Fcarkd9T   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… LpTkKu… FALSE   
-#> 10 Z746P0ZnrFQ   DnxQe1mgmlp       2024-06-06T10:40:… 2024-06-… rYTEjU… FALSE   
-#> # ℹ 260 more rows
-
-# Events for a program stage at a given org unit
-get_events(
-    program_stage = 'mj1stImcUCi',
-    org_unit = 'NRcrkSgDX5G',
-    org_unit_mode = 'DESCENDANTS'
-)
-#> # A tibble: 1 × 8
-#>   event    status program programStage orgUnit occurredAt scheduledAt dataValues
-#>   <chr>    <chr>  <chr>   <chr>        <chr>   <chr>      <chr>       <list>    
-#> 1 viu095e… COMPL… PREnRH… mj1stImcUCi  NRcrkS… 2026-05-2… 2027-06-06… <list [2]>
 ```
 
-## Where to learn more
+## What do you want to get?
 
-[Get Started](https://khisr.damurka.com/articles/khisr.html) is a more
-extensive general introduction to khisr.
+| You want | Use |
+|---|---|
+| Totals by place and period | [`get_analytics()`](./reference/dhis2-analytics/get-analytics.md) |
+| The values as they were typed in | [`get_data_value_sets()`](./reference/dhis2-analytics/get-data-value-sets.md) |
+| People, their visits and programmes | [`get_tracked_entities()`](./reference/dhis2-tracker/get-tracked-entities.md), [`get_events()`](./reference/dhis2-tracker/get-events.md) |
+| Values that look wrong | [`get_analytics_outliers()`](./reference/dhis2-analytics/get-analytics-outliers.md) |
+| Which clinics have reported | [`get_complete_data_set_registrations()`](./reference/dhis2-analytics/get-complete-data-set-registrations.md) |
+| Names and IDs | [`get_metadata()`](./reference/dhis2-metadata/get-metadata.md) |
 
-[Tracker Data](https://khisr.damurka.com/articles/tracker.html) covers
-retrieving tracked entities, enrollments, and events.
+## Read more
 
-Browse the [articles
-index](https://khisr.damurka.com/articles/index.html) to find articles
-that cover various topics in more depth.
-
-See the [function index](https://khisr.damurka.com/reference/index.html)
-for an organized, exhaustive listing.
-
-## Code of Conduct
-
-Please note that the khisr project is released with a [Contributor Code
-of
-Conduct](https://contributor-covenant.org/version/2/1/CODE_OF_CONDUCT.html).
-By contributing to this project, you agree to abide by its terms.
+- [Find names and IDs](https://khisr.damurka.com/articles/start-here/find-names-and-ids.md): Search DHIS2 for what you need.
+- [Recipes](https://khisr.damurka.com/articles/guides/recipes.md): Ready-made questions to copy.
+- [Tables with names](https://khisr.damurka.com/articles/guides/by-level.md): Counties and clinics, named for you.
+- [Data about people](https://khisr.damurka.com/articles/guides/tracker.md): Patients, enrolments and visits.
+- [Check the data](https://khisr.damurka.com/articles/guides/check-data-quality.md): Who reported, and what looks wrong.
+- [Fix a problem](https://khisr.damurka.com/articles/help/problems.md): What the messages mean.

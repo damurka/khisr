@@ -1,0 +1,42 @@
+# Get SQL Views Metadata from a DHIS2 Instance
+
+
+(Experimental) `get_sql_views()` lists the SQL views configured on a DHIS2 instance — predefined, admin-authored SQL queries exposed as a data endpoint. Use [`get_sql_view_data()`](./get-sql-view-data.md) to retrieve the actual data for one of them.
+
+## Usage
+
+```r
+get_sql_views(
+  ...,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `...` | [`metadata_filter()`](../dhis2-metadata/metadata-filter.md) parameters, or their infix-operator shorthand, to filter the results, and/or other query parameters supported by your DHIS2 instance's `sqlViews` endpoint. |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of SQL views (`id`, `name`, `type` — `'VIEW'` for a materialized view queryable directly, or `'QUERY'` for one that must be executed first), or `NULL` if none were found. Confirmed live against a public DHIS2 demo instance.
+
+## See also
+
+[`get_sql_view_data()`](./get-sql-view-data.md) for retrieving a view's data.
+
+## Examples
+
+``` r
+get_sql_views()
+```

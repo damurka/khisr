@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 500">
+<g font-family="Consolas, Menlo, monospace" font-size="20"><rect x="1" y="1" width="560" height="200" rx="14" fill="#fff" stroke="#e2d3bf" stroke-width="2"/>
+<text x="28" y="46" fill="#1c2b3a" font-weight="700">get_analytics(</text>
+<text x="52" y="82" fill="#23689f">dx %.d% malaria$id,</text><rect x="440" y="61" width="92" height="28" rx="14" fill="#23689f"/><text x="486" y="81" text-anchor="middle" fill="#fff" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600">What</text>
+<text x="52" y="116" fill="#a8480a">pe %.d% "LAST_YEAR",</text><rect x="440" y="95" width="92" height="28" rx="14" fill="#a8480a"/><text x="486" y="115" text-anchor="middle" fill="#fff" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600">When</text>
+<text x="52" y="150" fill="#2f6f3e">ou %.d% provinces$id</text><rect x="440" y="129" width="92" height="28" rx="14" fill="#2f6f3e"/><text x="486" y="149" text-anchor="middle" fill="#fff" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600">Where</text>
+<text x="28" y="184" fill="#1c2b3a" font-weight="700">)</text></g>
+<path d="M310 212v32m-11-11 11 12 11-12" fill="none" stroke="#a08a6f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g><rect x="59" y="259" width="560" height="240" rx="14" fill="#fff" stroke="#e2d3bf" stroke-width="2"/>
+<text x="80" y="296" fill="#23689f" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">dx</text><rect x="80" y="308" width="150" height="4" rx="2" fill="#23689f"/>
+<text x="246" y="296" fill="#a8480a" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">pe</text><rect x="246" y="308" width="90" height="4" rx="2" fill="#a8480a"/>
+<text x="352" y="296" fill="#2f6f3e" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">ou</text><rect x="352" y="308" width="120" height="4" rx="2" fill="#2f6f3e"/>
+<text x="488" y="296" fill="#1c2b3a" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">value</text><rect x="488" y="308" width="110" height="4" rx="2" fill="#1c2b3a"/>
+<rect x="80" y="334" width="135" height="14" rx="7" fill="#23689f" opacity=".28"/><rect x="246" y="334" width="62" height="14" rx="7" fill="#a8480a" opacity=".28"/><rect x="352" y="334" width="118" height="14" rx="7" fill="#2f6f3e" opacity=".28"/><rect x="488" y="334" width="67" height="14" rx="7" fill="#1c2b3a" opacity=".75"/>
+<rect x="80" y="374" width="101" height="14" rx="7" fill="#23689f" opacity=".28"/><rect x="246" y="374" width="62" height="14" rx="7" fill="#a8480a" opacity=".28"/><rect x="352" y="374" width="104" height="14" rx="7" fill="#2f6f3e" opacity=".28"/><rect x="488" y="374" width="95" height="14" rx="7" fill="#1c2b3a" opacity=".75"/>
+<rect x="80" y="414" width="121" height="14" rx="7" fill="#23689f" opacity=".28"/><rect x="246" y="414" width="62" height="14" rx="7" fill="#a8480a" opacity=".28"/><rect x="352" y="414" width="90" height="14" rx="7" fill="#2f6f3e" opacity=".28"/><rect x="488" y="414" width="49" height="14" rx="7" fill="#1c2b3a" opacity=".75"/>
+<rect x="80" y="454" width="86" height="14" rx="7" fill="#23689f" opacity=".28"/><rect x="246" y="454" width="62" height="14" rx="7" fill="#a8480a" opacity=".28"/><rect x="352" y="454" width="76" height="14" rx="7" fill="#2f6f3e" opacity=".28"/><rect x="488" y="454" width="77" height="14" rx="7" fill="#1c2b3a" opacity=".75"/>
+</g></svg>

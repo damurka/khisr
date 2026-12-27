@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get data about people | khisr</title>
+  <meta name="description" content="Get patients, the programmes they joined and each of their visits from DHIS2 Tracker, and unpack them into ordinary tables.">
+  <link rel="canonical" href="https://khisr.damurka.com/articles/guides/tracker/">
+  <meta property="og:title" content="Get data about people | khisr">
+  <meta property="og:description" content="Get patients, the programmes they joined and each of their visits from DHIS2 Tracker, and unpack them into ordinary tables.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://khisr.damurka.com/articles/guides/tracker/">
+  <meta property="og:site_name" content="khisr">
+  <link rel="alternate" type="text/markdown" href="/articles/guides/tracker.md">
+  <link rel="icon" href="/man/figures/logo.png">
+  <script>window.__DOCLY__ = {"title":"khisr","accentColor":null,"theme":"system","themePreset":"default","headerLinks":[{"text":"GitHub","url":"https://github.com/damurka/khisr","primary":false,"icon":"github"},{"text":"CRAN","url":"https://CRAN.R-project.org/package=khisr","primary":false,"icon":"cran"}],"helpLinks":[{"text":"Report a problem","url":"https://github.com/damurka/khisr/issues"}],"footerText":"By [David Kariuki](about/authors.md) · [MIT](about/license.md) license · [Cite this package](about/citation.md) · [Code of conduct](about/code-of-conduct.md)","signInUrl":null,"signUpUrl":null,"locales":null,"versionLabel":"1.0.8.9000","logoUrl":"/man/figures/logo.png","faviconUrl":null,"languages":["curl","csharp","javascript","python","go","java","php","ruby"],"enableTryIt":true,"tryItPosition":"right","askAi":null,"openInAi":false,"feedback":null,"guidesRoute":"","prefixDefaultLocale":false,"allowHtml":false,"tocPlacement":"aside","pageLinks":true,"responseObjects":"link","responses":"list","mermaidUrl":null,"editUrl":null,"apiReferenceUrl":null,"llmsInstructions":null,"contentSignal":null,"personalize":null,"oauth":{"clientId":null,"scopes":[],"usePkce":true,"additionalQueryParameters":{}},"serverUrl":null,"splitPages":null,"docsRoot":"","currentDocument":"docs","documents":[{"name":"docs","specUrl":"/specs/docs.json"}],"locale":null,"page":{"kind":"guide","route":"articles/guides/tracker","target":null,"searchUrl":"/search.json","searchHint":"Search the docs…"}};</script>
+  <script>
+    // Apply the theme (and a collapsed guides sidebar) before first paint so server-rendered pages don't flash.
+    (function () {
+      var c = window.__DOCLY__ || {}, d = document.documentElement, t = null;
+      try { t = localStorage.getItem("docly:theme"); if (localStorage.getItem("docly:sidebar") === "collapsed") d.classList.add("side-collapsed"); } catch (e) {}
+      t = t || c.theme;
+      if (!t || t === "system") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
+    })();
+  </script>
+  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <style id="site-css">/* khisr: the logo's cream and blue, with a serif for its headings.
+   What, when and where have a colour each, the same in the banner and below it. */
+:root {
+  --accent: #23689f; --bg: #fffdfa; --text: #1c2b3a; --band: #fff7ec; --border: #ece0d0;
+  --what: #23689f; --when: #a8480a; --where: #2f6f3e;
+  --display: "Sitka Heading", "Iowan Old Style", Charter, Georgia, serif;
+  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 700; --brand-size: 19px;
+  --hero-bg: radial-gradient(circle at 85% 20%, #ffe9cc, transparent 55%), #fff3e2; --hero-text: #1c2b3a; --hero-link: #1c2b3a;
+  --hero-button: #23689f; --hero-button-text: #fff; --hero-size: clamp(38px, 4.4vw, 56px);
+}
+:root[data-theme="dark"] {
+  --accent: #7ab8ea; --bg: #131a22; --text: #f1ece4; --band: #18212b; --border: #2b3947;
+  --what: #7ab8ea; --when: #f3a567; --where: #86cf98;
+  --hero-bg: radial-gradient(circle at 85% 20%, #22364a, transparent 55%), #17222e; --hero-text: #fff7ec; --hero-link: #fff7ec;
+  --hero-button: #7ab8ea; --hero-button-text: #0d1720;
+}
+.brand img { height: 32px; }
+
+/* the picture in the banner has a card of its own */
+.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+
+/* what, when and where */
+.full-page .facts strong { font-size: 24px; }
+.full-page .fact { border-top-width: 4px; }
+.full-page .fact:nth-child(1) { border-color: var(--what); } .full-page .fact:nth-child(1) strong { color: var(--what); }
+.full-page .fact:nth-child(2) { border-color: var(--when); } .full-page .fact:nth-child(2) strong { color: var(--when); }
+.full-page .fact:nth-child(3) { border-color: var(--where); } .full-page .fact:nth-child(3) strong { color: var(--where); }
+</style>
+  <script>
+    // The site's colours. Those it set only for the light theme get a dark version, in a style before the site's own
+    // CSS, so any dark colour set there wins.
+    (function () {
+      var accent = (window.__DOCLY__ || {}).accentColor, site = document.getElementById("site-css"), d = document.documentElement, css = getComputedStyle(d);
+      if (!accent && !site.textContent) return;
+      var own = site.parentNode.insertBefore(document.createElement("style"), site), theme = d.getAttribute("data-theme");
+      own.textContent = ":root {} :root[data-theme=dark] {}";
+      var light = own.sheet.cssRules[0].style, dark = own.sheet.cssRules[1].style;
+      function read() { return ["--accent", "--bg", "--text"].map(function (name) { return css.getPropertyValue(name).trim(); }); }
+      d.setAttribute("data-theme", "light");
+      site.sheet.disabled = true; var before = read(); site.sheet.disabled = false;
+      if (accent) light.setProperty("--accent", accent);
+      var now = read();
+      d.setAttribute("data-theme", theme);
+      var can = window.CSS && CSS.supports("color", "oklch(from red l c h)");
+      if (now[0] !== before[0]) dark.setProperty("--accent", can ? "oklch(from " + now[0] + " max(l, .74) min(c, .16) h)" : now[0]);
+      if (can && (now[1] !== before[1] || now[2] !== before[2])) {
+        dark.setProperty("--bg", "oklch(from " + now[2] + " .18 min(c, .035) h)");
+        dark.setProperty("--text", "oklch(from " + now[2] + " .93 min(c, .012) h)");
+      }
+    })();
+  </script>
+  
+</head>
+<body>
+  <div id="app" data-ssr="1" data-kind="guide" data-route="articles/guides/tracker"><a class="skip-link" href="#docly-main">Skip to content</a>
+      <header class="header header-docs header-named">
+        <div class="header-left">
+          <button class="menu-btn" aria-label="Menu: Get data about people" aria-haspopup="dialog" aria-expanded="false" data-action="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round"/></svg><span class="menu-page">Get data about people</span></button>
+          <a class="brand" href="/">
+            <img src="/man/figures/logo.png" alt="">
+            <span>khisr</span><span class="tag tag-dev">1.0.8.9000</span>
+          </a>
+          <button class="theme-switch" data-action="theme" role="switch" aria-label="Dark mode"><span class="knob"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke-linecap="round"/></svg></span></button>
+        </div>
+        <div class="header-center">
+          <button class="search-btn" data-action="search" aria-label="Search">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd>
+          </button>
+        </div>
+        <div class="header-right">
+          
+          
+          
+          
+          
+          <a class="header-link header-icon" href="https://github.com/damurka/khisr" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="header-link header-icon" href="https://CRAN.R-project.org/package=khisr" aria-label="CRAN" title="CRAN" target="_blank" rel="noopener"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M11 3.5C5.5 3.5 1 6.7 1 10.7c0 3.4 3.2 6.2 7.5 7v-2.7C6 14.3 4.3 12.7 4.3 10.8c0-2.6 3.3-4.7 7.7-4.7s7.5 1.7 7.5 4.5c0 1.1-.4 2-1.1 2.8l1.5 2.2c1.3-1.3 2.1-2.9 2.1-4.9 0-4.2-4.7-7.2-11-7.2zM10 8.5h5.2c2.2 0 3.6 1.2 3.6 3.1 0 1.4-.8 2.4-2 2.8l3.7 6.1h-3.4l-3.2-5.6H13v5.6h-3zm3 2.3v2.1h1.7c.8 0 1.2-.4 1.2-1.05s-.4-1.05-1.2-1.05z"/></svg></a>
+          
+          
+          
+        </div>
+      </header><nav class="subnav" aria-label="Sections"><div class="subnav-main"><a class="subnav-tab active" href="/articles/">Articles</a><a class="subnav-tab" href="/reference/">Reference</a><a class="subnav-tab" href="/about/">About</a><a class="subnav-tab" href="/glossary/" title="What DHIS2&#39;s words mean, in a sentence or two each.">Glossary</a></div><div class="subnav-end"><details class="menu"><summary class="subnav-tab">More<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-pop"><a class="menu-item" href="/changelog/">Changelog</a><div class="menu-sep" role="separator"></div><a class="menu-item" href="/llms.txt">llms.txt</a></div></details><details class="menu"><summary class="subnav-tab">Help<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-pop"><a class="menu-item" href="https://github.com/damurka/khisr/issues" target="_blank" rel="noopener">Report a problem<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5L8 8M12 9.5v3a1 1 0 01-1 1H3.5a1 1 0 01-1-1V5a1 1 0 011-1h3"/></svg></a></div></details></div></nav><nav class="sidebar" id="docly-nav" aria-label="Guides"><div class="side-root" data-current="articles" hidden><ul class="nav-items"><li data-section="@home"><a class="nav-link" href="/"><span class="label">Home</span></a></li><li data-section="articles" data-level="/articles"><a class="nav-link active" href="/articles/"><span class="label">Articles</span></a></li><li data-section="reference" data-level="/reference"><a class="nav-link" href="/reference/"><span class="label">Reference</span></a></li><li data-section="about" data-level="/about"><a class="nav-link" href="/about/"><span class="label">About</span></a></li><li data-section="glossary"><a class="nav-link" href="/glossary/"><span class="label">Glossary</span></a></li><li data-section="@changelog"><a class="nav-link" href="/changelog/"><span class="label">Changelog</span></a></li></ul><ul class="nav-items"><li><a class="nav-link" href="https://github.com/damurka/khisr" target="_blank" rel="noopener"><span class="label">GitHub</span></a></li><li><a class="nav-link" href="https://CRAN.R-project.org/package=khisr" target="_blank" rel="noopener"><span class="label">CRAN</span></a></li><li><a class="nav-link" href="https://github.com/damurka/khisr/issues" target="_blank" rel="noopener"><span class="label">Report a problem</span></a></li><li><a class="nav-link" href="/llms.txt"><span class="label">llms.txt</span></a></li></ul></div><div class="side-top"><ul class="nav-items"><li><a class="nav-link" href="/articles/" data-route="articles"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/articles/khisr/" data-route="articles/khisr"><span class="label">Get started</span></a></li></ul><button class="icon-btn side-collapse" data-action="side-collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3v10M10 8H2.5M5.5 5L2.5 8l3 3"/></svg></button></div><div class="nav-section static"><div class="nav-heading">Start here</div><ul class="nav-items"><li><a class="nav-link" href="/articles/start-here/" data-route="articles/start-here"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/articles/start-here/set-your-credentials/" data-route="articles/start-here/set-your-credentials"><span class="label">Sign in</span></a></li><li><a class="nav-link" href="/articles/start-here/find-names-and-ids/" data-route="articles/start-here/find-names-and-ids"><span class="label">Find names and IDs</span></a></li><li><a class="nav-link" href="/articles/start-here/data-dimensions/" data-route="articles/start-here/data-dimensions"><span class="label">What, when and where</span></a></li><li><a class="nav-link" href="/articles/start-here/date-format/" data-route="articles/start-here/date-format"><span class="label">Dates and periods</span></a></li></ul></div><div class="nav-section static"><div class="nav-heading">Guides</div><ul class="nav-items"><li><a class="nav-link" href="/articles/guides/" data-route="articles/guides"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/articles/guides/recipes/" data-route="articles/guides/recipes"><span class="label">Recipes</span></a></li><li><a class="nav-link" href="/articles/guides/by-level/" data-route="articles/guides/by-level"><span class="label">Get tables with names</span></a></li><li><a class="nav-link active" href="/articles/guides/tracker/" data-route="articles/guides/tracker"><span class="label">Get data about people</span></a></li><li><a class="nav-link" href="/articles/guides/check-data-quality/" data-route="articles/guides/check-data-quality"><span class="label">Check the data</span></a></li><li><a class="nav-link" href="/articles/guides/server-tools/" data-route="articles/guides/server-tools"><span class="label">Maps, SQL views and settings</span></a></li></ul></div><div class="nav-section static"><div class="nav-heading">Help</div><ul class="nav-items"><li><a class="nav-link" href="/articles/help/" data-route="articles/help"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/articles/help/problems/" data-route="articles/help/problems"><span class="label">Fix a problem</span></a></li></ul></div></nav><div class="side-rail"><button class="icon-btn side-expand" data-action="side-collapse" aria-label="Show sidebar" title="Show sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3v10M6 8h7.5M10.5 5l3 3-3 3"/></svg></button></div><main id="docly-main" tabindex="-1" class="main main-guide">
+      <div class="guide-layout" data-spy-root>
+        <article class="guide" id="guide" data-route="articles/guides/tracker">
+          <div class="toc-open"><button class="icon-btn" data-action="toc" aria-expanded="false" aria-controls="docly-toc" aria-label="On this page" title="On this page"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></svg></button></div>
+          <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/articles/">Articles</a><span aria-hidden="true">/</span><a href="/articles/guides/">Guides</a></nav>
+          
+          <h1>Get data about people</h1>
+          <p class="lead">Get patients, the programmes they joined and each of their visits from DHIS2 Tracker, and unpack them into ordinary tables.</p>
+          <div class="sec-actions page-actions">
+        
+        <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/guides/tracker"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
+        <button class="sec-act" data-action="view-md" data-ctx="guide:articles/guides/tracker"><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x=".7" y=".7" width="18.6" height="12.6" rx="2"/><path d="M4 10V4l2.5 3L9 4v6M14 4v6M11.8 7.8L14 10l2.2-2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>View as Markdown</span></button>
+        <button class="sec-act" data-action="pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>Download PDF</span></button>
+        
+      </div>
+          <div class="md guide-body"><p><a href="/reference/dhis2-analytics/get-analytics/"><code>get_analytics()</code></a> gives totals. DHIS2 Tracker keeps a record for each person, and these functions read it.</p>
+<div class="callout callout-danger"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.1"/></svg></span><div class="callout-title">These are patients' records</div><p>They can have names, phone numbers and test results. Only take what you need, keep it safe, and never put it on GitHub.</p>
+</div><h2 id="how-it-fits-together"><a class="anchor" href="#how-it-fits-together" aria-hidden="true">#</a>How it fits together</h2>
+<div class="diagram"><pre class="mermaid" data-mermaid>flowchart LR
+  A[Person&lt;br&gt;tracked entity] --&gt; B[Joins a programme&lt;br&gt;enrolment]
+  B --&gt; C[First visit&lt;br&gt;event]
+  B --&gt; D[Next visit&lt;br&gt;event]
+  A -.- E[Mother, or a contact&lt;br&gt;relationship]</pre></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The people</td>
+<td><a href="/reference/dhis2-tracker/get-tracked-entities/"><code>get_tracked_entities()</code></a></td>
+</tr>
+<tr>
+<td>When each one joined</td>
+<td><a href="/reference/dhis2-tracker/get-enrollments/"><code>get_enrollments()</code></a></td>
+</tr>
+<tr>
+<td>Their visits, and what was recorded</td>
+<td><a href="/reference/dhis2-tracker/get-events/"><code>get_events()</code></a></td>
+</tr>
+<tr>
+<td>Who is linked to whom</td>
+<td><a href="/reference/dhis2-tracker/get-relationships/"><code>get_relationships()</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="get-the-people"><a class="anchor" href="#get-the-people" aria-hidden="true">#</a>Get the people</h2>
+<ol class="steps"><li class="step"><h3 id="find-the-programme"><a class="anchor" href="#find-the-programme" aria-hidden="true">#</a>Find the programme</h3>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_programs(name %.like% <span class="tok-str">&quot;antenatal&quot;</span>)</pre></div></div></li><li class="step"><h3 id="say-where"><a class="anchor" href="#say-where" aria-hidden="true">#</a>Say where</h3>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</div><pre class="code-body" data-copy >people &lt;- get_tracked_entities(
+  program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
+  org_units = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
+  org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
+  fields = c(<span class="tok-str">&quot;trackedEntity&quot;</span>, <span class="tok-str">&quot;orgUnit&quot;</span>, <span class="tok-str">&quot;attributes&quot;</span>)
+)</pre></div></div><p><code>DESCENDANTS</code> means this place and everything under it. Without <code>attributes</code> in <code>fields</code>, you get the people but not what's recorded about them.</p>
+</li><li class="step"><h3 id="unpack-whats-recorded"><a class="anchor" href="#unpack-whats-recorded" aria-hidden="true">#</a>Unpack what's recorded</h3>
+<p><code>attributes</code> holds a small list for each person. This makes a row for each thing recorded:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4</div><pre class="code-body" data-copy >people |&gt;
+  dplyr::select(trackedEntity, attributes) |&gt;
+  tidyr::unnest_longer(attributes) |&gt;
+  tidyr::unnest_wider(attributes, names_sep = <span class="tok-str">&quot;_&quot;</span>)</pre></div></div></li></ol><h2 id="choose-the-places"><a class="anchor" href="#choose-the-places" aria-hidden="true">#</a>Choose the places</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>org_unit_mode</code></th>
+<th>Which places</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECTED</code></td>
+<td>Only the one you name</td>
+</tr>
+<tr>
+<td><code>CHILDREN</code></td>
+<td>That one, and those just under it</td>
+</tr>
+<tr>
+<td><code>DESCENDANTS</code></td>
+<td>That one, and everything under it</td>
+</tr>
+<tr>
+<td><code>ACCESSIBLE</code></td>
+<td>Everything you can see</td>
+</tr>
+<tr>
+<td><code>CAPTURE</code></td>
+<td>Everywhere you can enter data</td>
+</tr>
+<tr>
+<td><code>ALL</code></td>
+<td>The whole server, if you're allowed</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="/reference/dhis2-tracker/get-events/"><code>get_events()</code></a> takes one place, in <code>org_unit</code>. The others take several, in <code>org_units</code>.</p>
+<h2 id="find-some-of-the-people"><a class="anchor" href="#find-some-of-the-people" aria-hidden="true">#</a>Find some of the people</h2>
+<p>Put the ID of what's recorded on the left. These have a <code>t</code> in them, for tracker:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</div><pre class="code-body" data-copy >get_tracked_entities(
+  program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
+  org_units = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
+  org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
+  mTYYajEhlPY %.tsw% <span class="tok-str">&quot;Jo&quot;</span>
+)</pre></div></div><p>The ways to match are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly this, or not this</td>
+<td><code>%.teq%</code>, <code>%.tne%</code></td>
+</tr>
+<tr>
+<td>The start, or the end</td>
+<td><code>%.tsw%</code>, <code>%.tew%</code></td>
+</tr>
+<tr>
+<td>Anywhere</td>
+<td><code>%.tlike%</code></td>
+</tr>
+<tr>
+<td>One from a list</td>
+<td><code>%.tin%</code></td>
+</tr>
+<tr>
+<td>More than, or at least</td>
+<td><code>%.tgt%</code>, <code>%.tge%</code></td>
+</tr>
+<tr>
+<td>Less than, or at most</td>
+<td><code>%.tlt%</code>, <code>%.tle%</code></td>
+</tr>
+<tr>
+<td>Has nothing in it</td>
+<td><code>tracked_entity_filter(&quot;mTYYajEhlPY&quot;, &quot;null&quot;, NULL)</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warning"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2v.1"/></svg></span><div class="callout-title">Not the same as %.like%</div><p><code>%.like%</code> and <code>%.eq%</code> are for <a href="/articles/start-here/find-names-and-ids/">names and IDs</a>. Here you need the ones with a <code>t</code>.</p>
+</div><p>To find the IDs, use <a href="/reference/dhis2-metadata/metadata-helpers/"><code>get_tracked_entity_attributes()</code></a>.</p>
+<h2 id="get-their-visits"><a class="anchor" href="#get-their-visits" aria-hidden="true">#</a>Get their visits</h2>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</div><pre class="code-body" data-copy >visits &lt;- get_events(
+  program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
+  org_unit = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
+  org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
+  occurred_after = <span class="tok-str">&quot;2024-01-01&quot;</span>,
+  occurred_before = <span class="tok-str">&quot;2024-06-30&quot;</span>
+)</pre></div></div><p>What was recorded at each visit is in <code>dataValues</code>. Unpack it the same way:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4</div><pre class="code-body" data-copy >visits |&gt;
+  dplyr::select(event, occurredAt, dataValues) |&gt;
+  tidyr::unnest_longer(dataValues) |&gt;
+  tidyr::unnest_wider(dataValues, names_sep = <span class="tok-str">&quot;_&quot;</span>)</pre></div></div><h2 id="get-when-they-joined"><a class="anchor" href="#get-when-they-joined" aria-hidden="true">#</a>Get when they joined</h2>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</div><pre class="code-body" data-copy >get_enrollments(
+  program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
+  org_units = <span class="tok-str">&quot;IWp9dQGM0bS&quot;</span>,
+  org_unit_mode = <span class="tok-str">&quot;DESCENDANTS&quot;</span>,
+  enrolled_after = <span class="tok-str">&quot;2024-01-01&quot;</span>
+)</pre></div></div><h2 id="see-who-is-linked"><a class="anchor" href="#see-who-is-linked" aria-hidden="true">#</a>See who is linked</h2>
+<p>Give one person, one enrolment or one event:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >get_relationships(tracked_entity = <span class="tok-str">&quot;qkU5JI6SQcd&quot;</span>)</pre></div></div><h2 id="only-need-a-count"><a class="anchor" href="#only-need-a-count" aria-hidden="true">#</a>Only need a count?</h2>
+<p>Then don't download people at all. Let DHIS2 count:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6</div><pre class="code-body" data-copy >get_event_analytics_aggregate(
+  program = <span class="tok-str">&quot;PREnRHSp3be&quot;</span>,
+  stage = <span class="tok-str">&quot;mj1stImcUCi&quot;</span>,
+  pe %.d% <span class="tok-str">&quot;LAST_12_MONTHS&quot;</span>,
+  ou %.d% <span class="tok-str">&quot;USER_ORGUNIT&quot;</span>
+)</pre></div></div><p>There are four of these:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Visits</th>
+<th>Joined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Totals</td>
+<td><a href="/reference/dhis2-analytics/get-event-analytics-aggregate/"><code>get_event_analytics_aggregate()</code></a></td>
+<td><a href="/reference/dhis2-analytics/get-enrollment-analytics-aggregate/"><code>get_enrollment_analytics_aggregate()</code></a></td>
+</tr>
+<tr>
+<td>A row for each one</td>
+<td><a href="/reference/dhis2-analytics/get-event-analytics/"><code>get_event_analytics()</code></a></td>
+<td><a href="/reference/dhis2-analytics/get-enrollment-analytics/"><code>get_enrollment_analytics()</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-note"><span class="callout-icon"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/></svg></span><div class="callout-title">You get everything</div><p>DHIS2 sends its answers in pages. khisr asks for all of them and joins them, so there's nothing to do. <code>page_size</code> only changes how many come at a time.</p>
+</div></div>
+          
+          
+          <nav class="pager"><a class="pager-link prev" href="/articles/guides/by-level/"><span>Previous</span>Get tables with names</a><a class="pager-link next" href="/articles/guides/check-data-quality/"><span>Next</span>Check the data</a></nav>
+          
+          <footer class="page-footer"><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/><path d="M3.6 3.6l2.6 2.6M9.8 9.8l2.6 2.6M12.4 3.6L9.8 6.2M6.2 9.8l-2.6 2.6"/></svg><a href="https://github.com/damurka/khisr/issues" target="_blank" rel="noopener">Report a problem</a></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>See what's new in the <a href="/changelog/">changelog</a>.</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 1.5l1.4 3.6L12 6.5 8.4 7.9 7 11.5 5.6 7.9 2 6.5l3.6-1.4z"/><path d="M12.5 10l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Using an LLM? Read <a href="/llms.txt">llms.txt</a>.</span></li></ul><p class="footer-text">By <a href="/about/authors/">David Kariuki</a> · <a href="/about/license/">MIT</a> license · <a href="/about/citation/">Cite this package</a> · <a href="/about/code-of-conduct/">Code of conduct</a></p><p class="powered-by">Powered by <a href="https://docly.damurka.com" target="_blank" rel="noopener">Docly</a>.</p></footer>
+        </article>
+        <aside class="toc" id="docly-toc"><div class="sticky">
+          <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#how-it-fits-together" data-toc="how-it-fits-together">How it fits together</a></li><li class="l2"><a href="#get-the-people" data-toc="get-the-people">Get the people</a></li><li class="l3"><a href="#find-the-programme" data-toc="find-the-programme">Find the programme</a></li><li class="l3"><a href="#say-where" data-toc="say-where">Say where</a></li><li class="l3"><a href="#unpack-whats-recorded" data-toc="unpack-whats-recorded">Unpack what&#39;s recorded</a></li><li class="l2"><a href="#choose-the-places" data-toc="choose-the-places">Choose the places</a></li><li class="l2"><a href="#find-some-of-the-people" data-toc="find-some-of-the-people">Find some of the people</a></li><li class="l2"><a href="#get-their-visits" data-toc="get-their-visits">Get their visits</a></li><li class="l2"><a href="#get-when-they-joined" data-toc="get-when-they-joined">Get when they joined</a></li><li class="l2"><a href="#see-who-is-linked" data-toc="see-who-is-linked">See who is linked</a></li><li class="l2"><a href="#only-need-a-count" data-toc="only-need-a-count">Only need a count?</a></li></ul>
+        </div></aside>
+      </div></main></div>
+  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
+  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
+  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+# Get Tracked Entities from a DHIS2 Instance
+
+
+(Experimental) `get_tracked_entities()` retrieves tracked entity instances (e.g. patients, clients) from the DHIS2 Tracker API.
+
+## Usage
+
+```r
+get_tracked_entities(
+  program = NULL,
+  ...,
+  tracked_entity_type = NULL,
+  tracked_entities = NULL,
+  org_units = NULL,
+  org_unit_mode = NULL,
+  updated_after = NULL,
+  updated_before = NULL,
+  enrolled_after = NULL,
+  enrolled_before = NULL,
+  occurred_after = NULL,
+  occurred_before = NULL,
+  fields = c("trackedEntity", "trackedEntityType", "orgUnit", "createdAt", "updatedAt",
+    "inactive"),
+  page_size = 500,
+  retry = 2,
+  verbosity = 0,
+  timeout = 60,
+  auth = NULL,
+  call = caller_env()
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `program` | Optional. A program id to scope the query to. |
+| `...` | One or more [`tracked_entity_filter()`](./tracked-entity-filter.md) attribute filters (or its infix operators, e.g. `w75KJ2mc4zz %.teq% 'John'`), and/or other query parameters supported by your DHIS2 instance's Tracker API. Build filters with [`tracked_entity_filter()`](./tracked-entity-filter.md) and its own infix operators, not [`metadata_filter()`](../dhis2-metadata/metadata-filter.md) or its infix operators (`%.eq%`, `%.in%`, etc.) — those target the DHIS2 metadata API's larger operator set and, for `in`/`!in`, a different value-joining convention; using them here raises an error rather than silently sending malformed filter syntax. |
+| `tracked_entity_type` | Optional. A tracked entity type id to scope the query to. |
+| `tracked_entities` | Optional. A vector of specific tracked entity ids to retrieve. |
+| `org_units` | Optional. A vector of organisation unit ids to scope the query to. |
+| `org_unit_mode` | Optional. One of `"SELECTED"`, `"CHILDREN"`, `"DESCENDANTS"`, `"ACCESSIBLE"`, `"CAPTURE"`, `"ALL"`, controlling how `org_units` is interpreted. DHIS2 defaults to `"ACCESSIBLE"` when `org_units` is not provided, and `"SELECTED"` when it is. |
+| `updated_after`, `updated_before` | Optional. ISO-8601 date or datetime strings bounding the tracked entity's last-updated timestamp. |
+| `enrolled_after`, `enrolled_before` | Optional. ISO-8601 date or datetime strings bounding the tracked entity's enrollment date. |
+| `occurred_after`, `occurred_before` | Optional. ISO-8601 date or datetime strings bounding the tracked entity's enrollment incident/occurred date. |
+| `fields` | The DHIS2 field-selector for the columns to return. |
+| `page_size` | Number of records to request per page (default 500). |
+| `retry` | Number of times to retry the API call in case of failure (defaults to 2). |
+| `verbosity` | Level of HTTP information to print during the call. |
+| `timeout` | Maximum number of seconds to wait for the DHIS2 API response. |
+| `auth` | Optional. The authentication object. |
+| `call` | The caller environment. |
+
+## Value
+
+A tibble of tracked entities, or `NULL` if none were found.
+
+## Details
+
+DHIS2 requires a tracked entities query to be scoped by at least one of `program`, `tracked_entity_type`, `tracked_entities`, or `org_units`; an unscoped query will be rejected by the server. Nested repeating data (e.g. `attributes`, `enrollments`) is returned as a list-column — use [`tidyr::unnest_wider()`](https://rdrr.io/cran/tidyr/man/unnest_wider.html)/[`tidyr::unnest_longer()`](https://rdrr.io/cran/tidyr/man/unnest_longer.html) to flatten it further.
+
+## See also
+
+[`tracked_entity_filter()`](./tracked-entity-filter.md) for filtering on attribute values.
+
+Other tracker functions: [`get_enrollments`](./get-enrollments.md)`()`, [`get_events`](./get-events.md)`()`, [`get_relationships`](./get-relationships.md)`()`, [`tracked_entity_filter`](./tracked-entity-filter.md)`()`
+
+## Examples
+
+``` r
+# All tracked entities enrolled in a program at a given org unit
+get_tracked_entities(program = 'PREnRHSp3be',
+                     org_units = 'IWp9dQGM0bS',
+                     org_unit_mode = 'DESCENDANTS')
+
+# Tracked entities whose attribute mTYYajEhlPY contains "John"
+get_tracked_entities(program = 'PREnRHSp3be',
+                     org_units = 'IWp9dQGM0bS',
+                     tracked_entity_filter('mTYYajEhlPY', 'like', 'John'))
+```
