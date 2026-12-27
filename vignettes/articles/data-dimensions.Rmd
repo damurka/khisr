@@ -5,7 +5,10 @@ description: DHIS2 describes every number by what it counts, when, and where. Le
 
 ```{r, include = FALSE}
 library(khisr)
-knitr::opts_chunk$set(eval = FALSE)
+# The code runs where the site is built, signed in to DHIS2's demo server.
+# Anywhere else it is only shown.
+knitr::opts_chunk$set(eval = khis_has_cred())
+options(tibble.print_min = 5, tibble.print_max = 5)
 ```
 
 Every number in DHIS2 answers three things. DHIS2 calls them dimensions.
@@ -16,13 +19,17 @@ Every number in DHIS2 answers three things. DHIS2 calls them dimensions.
 - **Where** it happened: `ou`
 :::
 
-```{r}
+```{r, eval = FALSE}
 get_analytics(
   dx %.d% "lYsfXxCw6Qi",
   pe %.d% "LAST_12_MONTHS",
   ou %.d% "W6sNfkJcXGC"
 )
 ```
+
+:::note The results are from Laos
+They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+:::
 
 ## A column, or only a filter?
 

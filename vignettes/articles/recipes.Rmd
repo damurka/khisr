@@ -5,12 +5,21 @@ description: Ready-made khisr questions to copy. Totals by month, one county aga
 
 ```{r, include = FALSE}
 library(khisr)
-knitr::opts_chunk$set(eval = FALSE)
+library(dplyr)
+library(ggplot2)
+# The code runs where the site is built, signed in to DHIS2's demo server.
+# Anywhere else it is only shown.
+knitr::opts_chunk$set(eval = khis_has_cred())
+options(tibble.print_min = 5, tibble.print_max = 5)
 ```
 
 Copy one, then change the IDs. The IDs here are examples, and yours will be different. [Find yours](find-names-and-ids.Rmd)
 
-```{r}
+:::note The results are from Laos
+They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+:::
+
+```{r, eval = FALSE}
 library(khisr)
 library(dplyr)
 library(ggplot2)
@@ -30,7 +39,7 @@ get_analytics(
 
 `ou` has `%.f%`, so you get no column for the place. The numbers are for all the places you can see.
 
-## One number for each county
+## One number for each province
 
 ```{r}
 get_analytics(
@@ -41,17 +50,17 @@ get_analytics(
 )
 ```
 
-`LEVEL-2` means every place on the second level. `return_type = "name"` gives names in place of IDs.
+`LEVEL-2` means every place on the second level, such as provinces or counties. `return_type = "name"` gives names in place of IDs.
 
-## The clinics in one county
+## The clinics in one province
 
-Give the county and the level together:
+Give the province and the level together. Clinics are on level 4 here, and on level 5 in Kenya:
 
 ```{r}
 get_analytics(
   dx %.d% "lYsfXxCw6Qi",
   pe %.d% "2024",
-  ou %.d% c("W6sNfkJcXGC", "LEVEL-5")
+  ou %.d% c("W6sNfkJcXGC", "LEVEL-4")
 )
 ```
 
@@ -110,22 +119,25 @@ DHIS2 writes March 2024 as `202403`. For a chart, make it a date:
 as.Date(paste0("202403", "01"), format = "%Y%m%d")
 ```
 
-## Draw a line for each county
+## Draw a line for each province
 
-```{r}
-get_analytics(
-  dx %.f% "lYsfXxCw6Qi",
-  pe %.d% "LAST_12_MONTHS",
-  ou %.d% "LEVEL-2"
+`get_analytics_by_level()` gives you the names, and has already made each month a date:
+
+```{r, fig.width = 8, fig.height = 5, fig.alt = "A line for each province, showing its malaria cases in each month of 2024"}
+get_analytics_by_level(
+  "lYsfXxCw6Qi",
+  start_date = "2024-01-01",
+  end_date = "2024-12-31",
+  level = 2
 ) |>
-  mutate(month = as.Date(paste0(pe, "01"), format = "%Y%m%d")) |>
-  ggplot(aes(month, value, colour = ou)) +
+  summarise(cases = sum(value), .by = c(province, period)) |>
+  ggplot(aes(period, cases, colour = province)) +
   geom_line()
 ```
 
 ## Save it for Excel
 
-```{r}
+```{r, eval = FALSE}
 cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2024-01-01", level = 2)
 
 write.csv(cases, "cases.csv", row.names = FALSE)
@@ -135,7 +147,7 @@ write.csv(cases, "cases.csv", row.names = FALSE)
 
 A big question can take minutes. Save the answer, and read it back next time:
 
-```{r}
+```{r, eval = FALSE}
 if (!file.exists("cases.rds")) {
   cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2020-01-01", level = 5)
   saveRDS(cases, "cases.rds")

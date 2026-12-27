@@ -5,8 +5,15 @@ description: Get boundaries for a map, run an SQL view, read the data store, and
 
 ```{r, include = FALSE}
 library(khisr)
-knitr::opts_chunk$set(eval = FALSE)
+# The code runs where the site is built, signed in to DHIS2's demo server.
+# Anywhere else it is only shown.
+knitr::opts_chunk$set(eval = khis_has_cred())
+options(tibble.print_min = 5, tibble.print_max = 5)
 ```
+
+:::note The results are from Laos
+They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
+:::
 
 ## Which version is it?
 
@@ -16,22 +23,24 @@ get_system_info()$version
 
 If your code must keep working after an upgrade, stay on one version of the API:
 
-```{r}
+```{r, eval = FALSE}
 khis_cred(config_path = "path/to/secret.json", api_version = "40")
 ```
 
 ## Get places for a map
 
 ```{r}
-counties <- get_geo_features(org_units = "LEVEL-2")
+provinces <- get_geo_features(org_units = "LEVEL-2")
+provinces[c("name", "coordinates")]
 ```
 
-Each place has a `name` and its `coordinates`: a point for a clinic, and a boundary for a county.
+Each place has a `name` and its `coordinates`: a point for a clinic, and a boundary for a province.
 
 :::steps
 ### Keep the clinics
 ```{r}
-clinics <- get_geo_features(org_units = c("W6sNfkJcXGC", "LEVEL-5"))
+clinics <- get_geo_features(org_units = c("W6sNfkJcXGC", "LEVEL-4"))
+clinics[c("name", "coordinates")]
 ```
 
 ### Split the point in two
@@ -53,13 +62,17 @@ An SQL view is a question that somebody saved on the server.
 
 ```{r}
 get_sql_views(name %.like% "facility")
+```
 
+Then run one by its ID:
+
+```{r, eval = FALSE}
 get_sql_view_data("the-view-id")
 ```
 
 If the view asks for something, give it by name:
 
-```{r}
+```{r, eval = FALSE}
 get_sql_view_data("the-view-id", variables = c(orgUnit = "W6sNfkJcXGC"))
 ```
 
@@ -71,6 +84,11 @@ Apps on DHIS2 keep their settings here, in a drawer (a namespace) with labels (k
 
 ```{r}
 get_data_store_namespaces()
+```
+
+Open a drawer, then read one label:
+
+```{r, eval = FALSE}
 get_data_store_keys("a-namespace")
 get_data_store_value("a-namespace", "a-key")
 ```
@@ -87,7 +105,7 @@ This gives each file's name, type and size. It doesn't download the file.
 
 ## Who am I?
 
-```{r}
+```{r, eval = FALSE}
 khis_display_name()
 get_user_profile()
 ```

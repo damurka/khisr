@@ -5,13 +5,20 @@ description: Get patients, the programmes they joined and each of their visits f
 
 ```{r, include = FALSE}
 library(khisr)
-knitr::opts_chunk$set(eval = FALSE)
+# The code runs where the site is built, signed in to DHIS2's demo server.
+# Anywhere else it is only shown.
+knitr::opts_chunk$set(eval = khis_has_cred())
+options(tibble.print_min = 5, tibble.print_max = 5)
 ```
 
 `get_analytics()` gives totals. DHIS2 Tracker keeps a record for each person, and these functions read it.
 
 :::danger These are patients' records
 They can have names, phone numbers and test results. Only take what you need, keep it safe, and never put it on GitHub.
+:::
+
+:::note The results are from Laos
+They come from DHIS2's demo server, which is set up for Laos. Your server has other places, names and IDs.
 :::
 
 ## How it fits together
@@ -49,6 +56,7 @@ people <- get_tracked_entities(
   org_unit_mode = "DESCENDANTS",
   fields = c("trackedEntity", "orgUnit", "attributes")
 )
+people
 ```
 
 `DESCENDANTS` means this place and everything under it. Without `attributes` in `fields`, you get the people but not what's recorded about them.
@@ -57,10 +65,16 @@ people <- get_tracked_entities(
 `attributes` holds a small list for each person. This makes a row for each thing recorded:
 
 ```{r}
-people |>
+recorded <- people |>
   dplyr::select(trackedEntity, attributes) |>
   tidyr::unnest_longer(attributes) |>
   tidyr::unnest_wider(attributes, names_sep = "_")
+```
+
+The answers are in `attributes_value`. They're about people, so this page only counts them:
+
+```{r}
+dplyr::count(recorded, attributes_displayName)
 ```
 :::
 
@@ -115,18 +129,21 @@ visits <- get_events(
   program = "PREnRHSp3be",
   org_unit = "IWp9dQGM0bS",
   org_unit_mode = "DESCENDANTS",
-  occurred_after = "2024-01-01",
-  occurred_before = "2024-06-30"
+  occurred_after = "2026-01-01",
+  occurred_before = "2026-06-30"
 )
+visits
 ```
 
 What was recorded at each visit is in `dataValues`. Unpack it the same way:
 
 ```{r}
-visits |>
+answers <- visits |>
   dplyr::select(event, occurredAt, dataValues) |>
   tidyr::unnest_longer(dataValues) |>
   tidyr::unnest_wider(dataValues, names_sep = "_")
+
+dplyr::count(answers, dataValues_dataElement)
 ```
 
 ## Get when they joined
@@ -136,7 +153,7 @@ get_enrollments(
   program = "PREnRHSp3be",
   org_units = "IWp9dQGM0bS",
   org_unit_mode = "DESCENDANTS",
-  enrolled_after = "2024-01-01"
+  enrolled_after = "2026-01-01"
 )
 ```
 
@@ -144,7 +161,7 @@ get_enrollments(
 
 Give one person, one enrolment or one event:
 
-```{r}
+```{r, eval = FALSE}
 get_relationships(tracked_entity = "qkU5JI6SQcd")
 ```
 
