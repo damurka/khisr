@@ -1,72 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://khisr.damurka.com/</loc></url>
+  <url><loc>https://khisr.damurka.com/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://khisr.damurka.com/articles/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/khisr/</loc></url>
+  <url><loc>https://khisr.damurka.com/articles/khisr/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://khisr.damurka.com/articles/start-here/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/start-here/set-your-credentials/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/start-here/find-names-and-ids/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/start-here/data-dimensions/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/start-here/date-format/</loc></url>
+  <url><loc>https://khisr.damurka.com/articles/start-here/set-your-credentials/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/articles/start-here/find-names-and-ids/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/articles/start-here/data-dimensions/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/articles/start-here/date-format/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://khisr.damurka.com/articles/guides/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/guides/recipes/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/guides/by-level/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/guides/tracker/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/guides/check-data-quality/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/guides/server-tools/</loc></url>
+  <url><loc>https://khisr.damurka.com/articles/guides/recipes/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/articles/guides/by-level/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/articles/guides/tracker/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/articles/guides/check-data-quality/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/articles/guides/server-tools/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://khisr.damurka.com/articles/help/</loc></url>
-  <url><loc>https://khisr.damurka.com/articles/help/problems/</loc></url>
+  <url><loc>https://khisr.damurka.com/articles/help/problems/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://khisr.damurka.com/reference/</loc></url>
   <url><loc>https://khisr.damurka.com/reference/authorization-credentials/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-cred/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-has-cred/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-cred-clear/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-username/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-display-name/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-base-url/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-api-version/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khisr-configuration/</loc></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-cred/</loc><lastmod>2026-09-16</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-has-cred/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-cred-clear/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-username/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-display-name/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-base-url/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khis-api-version/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/authorization-credentials/khisr-configuration/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://khisr.damurka.com/reference/dhis2-metadata/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-metadata/get-metadata/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-metadata/metadata-helpers/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-metadata/metadata-filter/</loc></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-metadata/get-metadata/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-metadata/metadata-helpers/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-metadata/metadata-filter/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-analytics/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/analytics-dimension/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-data-value-sets/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-event-analytics/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-enrollment-analytics/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-event-analytics-aggregate/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-enrollment-analytics-aggregate/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-analytics-outliers/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-validation-results/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-complete-data-set-registrations/</loc></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-analytics/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/analytics-dimension/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-data-value-sets/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-event-analytics/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-enrollment-analytics/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-event-analytics-aggregate/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-enrollment-analytics-aggregate/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-analytics-outliers/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-validation-results/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-analytics/get-complete-data-set-registrations/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-tracked-entities/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-events/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-enrollments/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-relationships/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/tracked-entity-filter/</loc></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-tracked-entities/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-events/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-enrollments/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/get-relationships/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-tracker/tracked-entity-filter/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-system-info/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-geo-features/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-sql-views/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-sql-view-data/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-store-namespaces/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-store-keys/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-store-value/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-value-audits/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-file-resources/</loc></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-system-info/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-geo-features/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-sql-views/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-sql-view-data/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-store-namespaces/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-store-keys/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-store-value/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-data-value-audits/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/dhis2-system-utilities/get-file-resources/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://khisr.damurka.com/reference/experimental-functions/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-analytics-by-level/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-data-elements-with-category-options/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-data-sets-by-level/</loc></url>
-  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-organisations-by-level/</loc></url>
+  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-analytics-by-level/</loc><lastmod>2026-08-23</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-data-elements-with-category-options/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-data-sets-by-level/</loc><lastmod>2026-09-15</lastmod></url>
+  <url><loc>https://khisr.damurka.com/reference/experimental-functions/get-organisations-by-level/</loc><lastmod>2026-08-23</lastmod></url>
   <url><loc>https://khisr.damurka.com/about/</loc></url>
   <url><loc>https://khisr.damurka.com/about/authors/</loc></url>
   <url><loc>https://khisr.damurka.com/about/citation/</loc></url>
-  <url><loc>https://khisr.damurka.com/about/license/</loc></url>
-  <url><loc>https://khisr.damurka.com/about/code-of-conduct/</loc></url>
-  <url><loc>https://khisr.damurka.com/glossary/</loc></url>
+  <url><loc>https://khisr.damurka.com/about/license/</loc><lastmod>2024-01-20</lastmod></url>
+  <url><loc>https://khisr.damurka.com/about/code-of-conduct/</loc><lastmod>2024-01-20</lastmod></url>
+  <url><loc>https://khisr.damurka.com/glossary/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://khisr.damurka.com/changelog/</loc></url>
 </urlset>
