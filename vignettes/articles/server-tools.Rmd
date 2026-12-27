@@ -61,7 +61,7 @@ Use [leaflet](https://rstudio.github.io/leaflet/) for a map you can move, or [sf
 An SQL view is a question that somebody saved on the server.
 
 ```{r}
-get_sql_views(name %.like% "facility")
+get_sql_views(name %.like% "events")
 ```
 
 Then run one by its ID:

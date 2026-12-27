@@ -44,8 +44,10 @@ flowchart LR
 ### Find the programme
 
 ```{r}
-get_programs(name %.like% "antenatal")
+get_programs(name %.like% "EBS")
 ```
+
+In the programme used here, the people are farmers.
 
 ### Say where
 

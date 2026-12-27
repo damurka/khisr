@@ -107,7 +107,7 @@ To find a group set and its groups:
 
 ```{r}
 get_organisation_unit_groupsets()
-get_organisation_unit_groups(groupSets.name %.eq% "Facility Ownership")
+get_organisation_unit_groups(groupSets.name %.eq% "Administrative levels of care")
 ```
 
 :::note These are totals

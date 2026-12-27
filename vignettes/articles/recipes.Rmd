@@ -149,7 +149,7 @@ A big question can take minutes. Save the answer, and read it back next time:
 
 ```{r, eval = FALSE}
 if (!file.exists("cases.rds")) {
-  cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2020-01-01", level = 5)
+  cases <- get_analytics_by_level("lYsfXxCw6Qi", start_date = "2020-01-01", level = 4)
   saveRDS(cases, "cases.rds")
 }
 

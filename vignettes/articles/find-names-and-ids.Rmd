@@ -27,12 +27,17 @@ malaria <- get_data_elements(name %.like% "malaria")
 malaria
 ```
 
-### Use the IDs
-You get a table with an `id` and a `name`:
+### Keep the ones you want
+You get a table with an `id` and a `name`. Keep the rows you need:
 
 ```{r}
+cases <- subset(malaria, name == "MAL - Malaria confirmed cases reported")
+```
+
+### Use the IDs
+```{r}
 get_analytics(
-  dx %.d% malaria$id,
+  dx %.d% cases$id,
   pe %.d% "LAST_YEAR",
   ou %.d% "USER_ORGUNIT"
 )
@@ -40,7 +45,7 @@ get_analytics(
 :::
 
 :::tip Look before you use it all
-A search for "malaria" can find a hundred data elements. Look at the table first, and keep the rows you want.
+A search for "malaria" can find a hundred data elements. Some hold text or dates, and DHIS2 stops with an error if you ask it to add those up.
 :::
 
 ## Ways to match
