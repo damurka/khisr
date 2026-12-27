@@ -25,7 +25,8 @@ dimensions via \verb{\%.d\%}/\verb{\%.f\%}), and/or other query parameters suppo
 by your DHIS2 instance's Tracker analytics query API.}
 
 \item{return_type}{Optional. \code{'uid'} (default) or \code{'name'} for the
-identifier scheme used in the response.}
+identifier scheme used in the response. Either way, \code{ou} is the ID of the
+place and \code{ouname} is its name.}
 
 \item{page_size}{Number of records to request per page (default 1000).}
 

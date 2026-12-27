@@ -5,6 +5,8 @@
   deprecated `base_url` argument has been removed entirely. Provide
   `server` explicitly, or via `config_path`.
 
+* `get_analytics(return_type = 'name')` now returns names. It returned IDs.
+
 # khisr 1.0.8
 
 * Added a link to DHIS2 (`<https://dhis2.org>`) in `Description:`.

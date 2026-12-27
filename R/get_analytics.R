@@ -43,11 +43,14 @@ get_analytics <- function(...,
 
     return_type <- str_to_upper(arg_match(return_type))
 
+    # DHIS2 takes the names from the metadata, so without it you get IDs
+    skip_meta <- if (return_type == 'NAME') 'false' else 'true'
+
     response <- api_get('analytics',
                     ...,
                     outputIdScheme=return_type,
                     skipData = 'false',
-                    skipMeta = 'true',
+                    skipMeta = skip_meta,
                     retry = retry,
                     verbosity = verbosity,
                     timeout = timeout)
