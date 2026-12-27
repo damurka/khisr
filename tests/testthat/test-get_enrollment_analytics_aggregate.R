@@ -12,3 +12,17 @@ test_that("get_enrollment_analytics_aggregate function works", {
                                            pe %.d% 'LAST_12_MONTHS')
     )
 })
+
+test_that("get_enrollment_analytics_aggregate returns names", {
+
+    skip_if_no_cred()
+    skip_if_offline()
+
+    data <- get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
+
+                 ou %.d% 'IWp9dQGM0bS',
+                 pe %.d% 'LAST_12_MONTHS',
+                 return_type = 'name')
+    expect_gt(nrow(data), 0)
+    expect_false('IWp9dQGM0bS' %in% data$ou)
+})
