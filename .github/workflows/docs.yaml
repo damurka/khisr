@@ -55,6 +55,9 @@ jobs:
           file.create("_site/.nojekyll")
         shell: Rscript {0}
 
+      - name: Print the guides
+        run: for f in _site/articles/start-here/*.md _site/articles/guides/*.md; do echo "FILE $f"; cat "$f"; done
+
       # Replaces the whole site.
       - name: Deploy to GitHub Pages
         if: github.event_name != 'pull_request'
