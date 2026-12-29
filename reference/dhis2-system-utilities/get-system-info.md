@@ -44,7 +44,7 @@ $dateFormat
 [1] "yyyy-mm-dd"
 
 $serverDate
-[1] "2026-12-29T12:03:49.284"
+[1] "2026-12-29T12:40:11.460"
 
 $serverTimeZoneId
 [1] "Europe/Berlin"
@@ -56,7 +56,7 @@ $lastAnalyticsTableSuccess
 [1] "2026-12-29T02:00:00.151"
 
 $intervalSinceLastAnalyticsTableSuccess
-[1] "10 h, 3 m, 49 s"
+[1] "10 h, 40 m, 11 s"
 
 $lastAnalyticsTableRuntime
 [1] "03:33:38.302"
@@ -66,7 +66,7 @@ $databaseInfo$spatialSupport
 [1] TRUE
 
 $databaseInfo$time
-[1] "2026-12-29T12:03:49.284"
+[1] "2026-12-29T12:40:11.460"
 
 $version
 [1] "2.41.7"
