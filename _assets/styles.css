@@ -236,6 +236,7 @@ h1, h2, h3 { line-height: 1.25; }
 .attr-name { font: 600 var(--size-m) var(--mono); color: var(--text); }
 .attr-type { font-size: var(--size-s); color: var(--text-faint); }
 .attr-req { font-size: var(--size-xs); font-weight: 650; color: var(--put); text-transform: uppercase; letter-spacing: .03em; }
+p.attr-req { font-size: var(--size-s); font-weight: 500; text-transform: none; letter-spacing: 0; }
 .attr-in { font-size: var(--size-xs); color: var(--text-faint); border: 1px solid var(--border); padding: 0 6px; border-radius: var(--corner-s); }
 .attr-desc { margin-top: 4px; font-size: var(--size-m); color: var(--text-muted); }
 .attr-desc p { margin: 0 0 6px; }
