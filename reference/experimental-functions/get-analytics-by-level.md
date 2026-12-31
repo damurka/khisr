@@ -67,7 +67,7 @@ data
 ```
 
 ```output
-# A tibble: 489 × 7
+# A tibble: 498 × 7
    value country element                         category period     month  year
    <dbl> <chr>   <chr>                           <chr>    <date>     <ord> <dbl>
  1    11 Lao PDR <NA>                            <NA>     2026-11-01 Nove…  2026
@@ -75,10 +75,10 @@ data
  3   253 Lao PDR MAL - Malaria deaths            15+ yea… 2025-08-01 Augu…  2025
  4   237 Lao PDR MAL - Malaria deaths            15+ yea… 2025-09-01 Sept…  2025
  5   189 Lao PDR MAL - Malaria deaths            15+ yea… 2025-07-01 July   2025
- 6   644 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-07-01 July   2025
- 7    10 Lao PDR <NA>                            <NA>     2026-02-01 Febr…  2026
- 8   601 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-08-01 Augu…  2025
- 9   696 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-06-01 June   2025
-10     8 Lao PDR <NA>                            <NA>     2026-01-01 Janu…  2026
-# ℹ 479 more rows
+ 6    10 Lao PDR <NA>                            <NA>     2026-12-01 Dece…  2026
+ 7   644 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-07-01 July   2025
+ 8    10 Lao PDR <NA>                            <NA>     2026-02-01 Febr…  2026
+ 9   601 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-08-01 Augu…  2025
+10   696 Lao PDR MAL - Malaria confirmed cases … 15+ yea… 2025-06-01 June   2025
+# ℹ 488 more rows
 ```
