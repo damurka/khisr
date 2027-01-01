@@ -247,15 +247,15 @@ get_event_analytics_aggregate(
 ```
 
 ```output
-# A tibble: 11 × 3
+# A tibble: 12 × 3
   pe     ou          value
   <chr>  <chr>       <dbl>
 1 202608 IWp9dQGM0bS    23
 2 202601 IWp9dQGM0bS     3
-3 202603 IWp9dQGM0bS     9
-4 202604 IWp9dQGM0bS     7
-5 202607 IWp9dQGM0bS    19
-# ℹ 6 more rows
+3 202612 IWp9dQGM0bS    60
+4 202603 IWp9dQGM0bS     9
+5 202604 IWp9dQGM0bS     7
+# ℹ 7 more rows
 ```
 
 There are four of these:

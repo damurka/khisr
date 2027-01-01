@@ -54,11 +54,11 @@ get_analytics(
 # A tibble: 18 × 3
   dx          ou          value
   <chr>       <chr>       <dbl>
-1 lYsfXxCw6Qi RdNV4tTRNEo   208
-2 lYsfXxCw6Qi VWGSudnonm5     2
-3 lYsfXxCw6Qi hdeC7uX9Cko   351
-4 lYsfXxCw6Qi quFXhkOJGB4    82
-5 lYsfXxCw6Qi pFCZqWnXtoU  2606
+1 lYsfXxCw6Qi RdNV4tTRNEo   183
+2 lYsfXxCw6Qi VWGSudnonm5    27
+3 lYsfXxCw6Qi hdeC7uX9Cko   594
+4 lYsfXxCw6Qi quFXhkOJGB4    97
+5 lYsfXxCw6Qi pFCZqWnXtoU  2279
 # ℹ 13 more rows
 ```
 
@@ -129,9 +129,9 @@ get_analytics(
 # A tibble: 3 × 3
   dx          co          value
   <chr>       <chr>       <dbl>
-1 lYsfXxCw6Qi rtfSaMjPyq6  2391
-2 lYsfXxCw6Qi hF0pQZIn6Ch  5701
-3 lYsfXxCw6Qi oPcWGgS2Liz  1561
+1 lYsfXxCw6Qi rtfSaMjPyq6  2276
+2 lYsfXxCw6Qi hF0pQZIn6Ch  5233
+3 lYsfXxCw6Qi oPcWGgS2Liz  1660
 ```
 
 [`get_analytics_by_level()`](../../reference/experimental-functions/get-analytics-by-level.md) gives you the names of the age groups too.

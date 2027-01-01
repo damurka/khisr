@@ -62,7 +62,7 @@ get_analytics(
 # A tibble: 1 × 3
   dx          ou          value
   <chr>       <chr>       <dbl>
-1 lYsfXxCw6Qi W6sNfkJcXGC   135
+1 lYsfXxCw6Qi W6sNfkJcXGC   133
 ```
 
 > **Which one?**

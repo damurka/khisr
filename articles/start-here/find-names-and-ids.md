@@ -51,7 +51,7 @@ get_analytics(
 # A tibble: 1 × 4
   dx          pe    ou          value
   <chr>       <chr> <chr>       <dbl>
-1 lYsfXxCw6Qi 2025  IWp9dQGM0bS  9653
+1 lYsfXxCw6Qi 2026  IWp9dQGM0bS  9169
 ```
 
 > **Look before you use it all**

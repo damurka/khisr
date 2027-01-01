@@ -179,11 +179,11 @@ get_analytics(
 #> # A tibble: 36 × 4
 #>   dx          pe    ou          value
 #>   <chr>       <chr> <chr>       <dbl>
-#> 1 GxlrIgMyEf4 2025  RdNV4tTRNEo   250
-#> 2 GxlrIgMyEf4 2025  VWGSudnonm5   269
-#> 3 lYsfXxCw6Qi 2025  vBWtCmNNnCG    64
-#> 4 GxlrIgMyEf4 2025  pFCZqWnXtoU   481
-#> 5 lYsfXxCw6Qi 2025  TOgZ99Jv0bN  1734
+#> 1 GxlrIgMyEf4 2026  RdNV4tTRNEo   143
+#> 2 GxlrIgMyEf4 2026  VWGSudnonm5   134
+#> 3 lYsfXxCw6Qi 2026  sv6c7CpPcrc  1334
+#> 4 lYsfXxCw6Qi 2026  vBWtCmNNnCG    37
+#> 5 GxlrIgMyEf4 2026  pFCZqWnXtoU   301
 #> # ℹ 31 more rows
 ```
 
@@ -208,8 +208,8 @@ get_analytics(
 #> # A tibble: 2 × 2
 #>   dx          value
 #>   <chr>       <dbl>
-#> 1 lYsfXxCw6Qi  9653
-#> 2 GxlrIgMyEf4  4609
+#> 1 lYsfXxCw6Qi  9169
+#> 2 GxlrIgMyEf4  3566
 ```
 
 To get names in place of IDs, use [`get_analytics_by_level()`](../reference/experimental-functions/get-analytics-by-level.md).
@@ -417,7 +417,7 @@ get_analytics(
 # A tibble: 1 × 4
   dx          pe    ou          value
   <chr>       <chr> <chr>       <dbl>
-1 lYsfXxCw6Qi 2025  IWp9dQGM0bS  9653
+1 lYsfXxCw6Qi 2026  IWp9dQGM0bS  9169
 ```
 
 > **Look before you use it all**
@@ -652,7 +652,7 @@ get_analytics(
 # A tibble: 1 × 3
   dx          ou          value
   <chr>       <chr>       <dbl>
-1 lYsfXxCw6Qi W6sNfkJcXGC   135
+1 lYsfXxCw6Qi W6sNfkJcXGC   133
 ```
 
 > **Which one?**
@@ -934,11 +934,11 @@ get_analytics(
 # A tibble: 18 × 3
   dx          ou          value
   <chr>       <chr>       <dbl>
-1 lYsfXxCw6Qi RdNV4tTRNEo   208
-2 lYsfXxCw6Qi VWGSudnonm5     2
-3 lYsfXxCw6Qi hdeC7uX9Cko   351
-4 lYsfXxCw6Qi quFXhkOJGB4    82
-5 lYsfXxCw6Qi pFCZqWnXtoU  2606
+1 lYsfXxCw6Qi RdNV4tTRNEo   183
+2 lYsfXxCw6Qi VWGSudnonm5    27
+3 lYsfXxCw6Qi hdeC7uX9Cko   594
+4 lYsfXxCw6Qi quFXhkOJGB4    97
+5 lYsfXxCw6Qi pFCZqWnXtoU  2279
 # ℹ 13 more rows
 ```
 
@@ -1009,9 +1009,9 @@ get_analytics(
 # A tibble: 3 × 3
   dx          co          value
   <chr>       <chr>       <dbl>
-1 lYsfXxCw6Qi rtfSaMjPyq6  2391
-2 lYsfXxCw6Qi hF0pQZIn6Ch  5701
-3 lYsfXxCw6Qi oPcWGgS2Liz  1561
+1 lYsfXxCw6Qi rtfSaMjPyq6  2276
+2 lYsfXxCw6Qi hF0pQZIn6Ch  5233
+3 lYsfXxCw6Qi oPcWGgS2Liz  1660
 ```
 
 [`get_analytics_by_level()`](../../reference/experimental-functions/get-analytics-by-level.md) gives you the names of the age groups too.
@@ -1216,7 +1216,7 @@ get_data_sets_by_level(
 ```
 
 ```output
-# A tibble: 648 × 12
+# A tibble: 666 × 12
   province      country country_id dataset period     month  year reporting_rate
   <chr>         <chr>   <chr>      <chr>   <date>     <ord> <dbl>          <dbl>
 1 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-07-01 July   2026           86.5
@@ -1224,7 +1224,7 @@ get_data_sets_by_level(
 3 06 Louangpha… Lao PDR IWp9dQGM0… Malari… 2025-10-01 Octo…  2025           85.2
 4 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-06-01 June   2026           86.5
 5 07 Houaphan   Lao PDR IWp9dQGM0… Malari… 2025-01-01 Janu…  2025           80.2
-# ℹ 643 more rows
+# ℹ 661 more rows
 # ℹ 4 more variables: reporting_rate_on_time <dbl>, actual_reports <dbl>,
 #   actual_reports_on_time <dbl>, expected_reports <dbl>
 ```
@@ -1535,15 +1535,15 @@ get_event_analytics_aggregate(
 ```
 
 ```output
-# A tibble: 11 × 3
+# A tibble: 12 × 3
   pe     ou          value
   <chr>  <chr>       <dbl>
 1 202608 IWp9dQGM0bS    23
 2 202601 IWp9dQGM0bS     3
-3 202603 IWp9dQGM0bS     9
-4 202604 IWp9dQGM0bS     7
-5 202607 IWp9dQGM0bS    19
-# ℹ 6 more rows
+3 202612 IWp9dQGM0bS    60
+4 202603 IWp9dQGM0bS     9
+5 202604 IWp9dQGM0bS     7
+# ℹ 7 more rows
 ```
 
 There are four of these:
@@ -1586,7 +1586,7 @@ get_data_sets_by_level(
 ```
 
 ```output
-# A tibble: 648 × 12
+# A tibble: 666 × 12
   province      country country_id dataset period     month  year reporting_rate
   <chr>         <chr>   <chr>      <chr>   <date>     <ord> <dbl>          <dbl>
 1 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-07-01 July   2026           86.5
@@ -1594,7 +1594,7 @@ get_data_sets_by_level(
 3 06 Louangpha… Lao PDR IWp9dQGM0… Malari… 2025-10-01 Octo…  2025           85.2
 4 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-06-01 June   2026           86.5
 5 07 Houaphan   Lao PDR IWp9dQGM0… Malari… 2025-01-01 Janu…  2025           80.2
-# ℹ 643 more rows
+# ℹ 661 more rows
 # ℹ 4 more variables: reporting_rate_on_time <dbl>, actual_reports <dbl>,
 #   actual_reports_on_time <dbl>, expected_reports <dbl>
 ```
@@ -3025,8 +3025,8 @@ data
 # A tibble: 2 × 3
   dx          pe    value
   <chr>       <chr> <dbl>
-1 GxlrIgMyEf4 2025   4609
-2 lYsfXxCw6Qi 2025   9653
+1 lYsfXxCw6Qi 2026   9169
+2 GxlrIgMyEf4 2026   3566
 ```
 
 
@@ -3274,20 +3274,20 @@ get_event_analytics(program = 'PREnRHSp3be',
 ```
 
 ```output
-# A tibble: 790 × 21
+# A tibble: 1,033 × 21
    psi      ps    eventdate storedby createdbydisplayname lastupdatedbydisplay…¹
    <chr>    <chr> <chr>     <chr>    <chr>                <chr>                 
  1 Qn2FYnP… Mh2F… 2026-11-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 2 k9fsx4w… Mh2F… 2026-07-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 3 q5w2qrc… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 4 w8JY1dX… Mh2F… 2026-02-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 5 zH6C0sR… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 6 uQLiWvf… Mh2F… 2026-05-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 7 vfBPh8a… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 8 VtkwiGH… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
- 9 hRCZSAa… Mh2F… 2026-09-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
-10 NizUCOP… Mh2F… 2026-08-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
-# ℹ 780 more rows
+ 2 xzVLnNZ… Mh2F… 2026-12-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 3 k9fsx4w… Mh2F… 2026-07-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 4 q5w2qrc… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 5 Q3QUrQj… Mh2F… 2026-12-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 6 lem1ozV… Mh2F… 2026-12-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 7 AaBOKJm… Mh2F… 2026-12-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 8 w8JY1dX… Mh2F… 2026-02-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+ 9 zH6C0sR… Mh2F… 2026-10-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+10 ceQf3US… Mh2F… 2026-12-… stefano  Perotti, Stefano (s… Perotti, Stefano (ste…
+# ℹ 1,023 more rows
 # ℹ abbreviated name: ¹​lastupdatedbydisplayname
 # ℹ 15 more variables: lastupdated <chr>, scheduleddate <chr>,
 #   enrollmentdate <chr>, incidentdate <chr>, tei <chr>, pi <chr>,
@@ -3354,20 +3354,20 @@ get_enrollment_analytics(program = 'PREnRHSp3be',
 ```
 
 ```output
-# A tibble: 201 × 16
+# A tibble: 270 × 16
    pi          tei     enrollmentdate incidentdate storedby createdbydisplayname
    <chr>       <chr>   <chr>          <chr>        <chr>    <chr>               
  1 Ig9NH5sKWiJ FYMYPA… 2026-11-22 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 2 qMBqoFYqgtP OJDIrx… 2026-07-01 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 3 HmZ9Jn8ZAa3 nvtThP… 2026-10-16 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 4 vARbqJyjbd7 Ke6bkn… 2026-02-18 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 5 zGQSVfXF4Ge ZdeOVj… 2026-10-13 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 6 rElAXaHNBFK FTivY0… 2026-05-13 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 7 Hk7nycj5NOH ELhoTv… 2026-10-25 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 8 lMAv6YTrWug YQwGkf… 2026-10-03 00… 2026-06-06 … stefano  Perotti, Stefano (s…
- 9 XpHBBN7Vr0K NNbtut… 2026-09-07 00… 2026-06-06 … stefano  Perotti, Stefano (s…
-10 YK5uJ00bblf xhO85y… 2026-08-01 00… 2026-06-06 … stefano  Perotti, Stefano (s…
-# ℹ 191 more rows
+ 2 AnWv3eGQtyC vwORSL… 2026-12-20 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 3 qMBqoFYqgtP OJDIrx… 2026-07-01 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 4 HmZ9Jn8ZAa3 nvtThP… 2026-10-16 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 5 dX7K0KCTl25 VPbfY1… 2026-12-06 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 6 wohQ7gNenj6 PTOu4e… 2026-12-21 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 7 BS4PDcDXle5 DIq96K… 2026-12-23 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 8 vARbqJyjbd7 Ke6bkn… 2026-02-18 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+ 9 zGQSVfXF4Ge ZdeOVj… 2026-10-13 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+10 ggsUW1zAkmI zpcvHc… 2026-12-12 00… 2026-06-06 … stefano  Perotti, Stefano (s…
+# ℹ 260 more rows
 # ℹ 10 more variables: lastupdatedbydisplayname <chr>, lastupdated <chr>,
 #   geometry <chr>, longitude <dbl>, latitude <dbl>, ouname <chr>,
 #   ounamehierarchy <chr>, oucode <chr>, programstatus <chr>, ou <chr>
@@ -3431,20 +3431,21 @@ get_event_analytics_aggregate(program = 'PREnRHSp3be',
 ```
 
 ```output
-# A tibble: 11 × 3
+# A tibble: 12 × 3
    pe     ou          value
    <chr>  <chr>       <dbl>
  1 202608 IWp9dQGM0bS    23
  2 202601 IWp9dQGM0bS     3
- 3 202603 IWp9dQGM0bS     9
- 4 202604 IWp9dQGM0bS     7
- 5 202607 IWp9dQGM0bS    19
- 6 202610 IWp9dQGM0bS    38
- 7 202609 IWp9dQGM0bS    24
- 8 202611 IWp9dQGM0bS    43
- 9 202606 IWp9dQGM0bS     8
-10 202602 IWp9dQGM0bS     3
-11 202605 IWp9dQGM0bS    15
+ 3 202612 IWp9dQGM0bS    60
+ 4 202603 IWp9dQGM0bS     9
+ 5 202604 IWp9dQGM0bS     7
+ 6 202607 IWp9dQGM0bS    19
+ 7 202610 IWp9dQGM0bS    38
+ 8 202609 IWp9dQGM0bS    24
+ 9 202611 IWp9dQGM0bS    43
+10 202606 IWp9dQGM0bS     8
+11 202602 IWp9dQGM0bS     3
+12 202605 IWp9dQGM0bS    15
 ```
 
 
@@ -3502,7 +3503,7 @@ get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
 ```
 
 ```output
-# A tibble: 11 × 3
+# A tibble: 12 × 3
    value ou          pe    
    <dbl> <chr>       <chr> 
  1    12 IWp9dQGM0bS 202606
@@ -3510,12 +3511,13 @@ get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
  3    36 IWp9dQGM0bS 202609
  4    37 IWp9dQGM0bS 202610
  5     8 IWp9dQGM0bS 202604
- 6     4 IWp9dQGM0bS 202601
- 7    20 IWp9dQGM0bS 202607
- 8    14 IWp9dQGM0bS 202605
- 9    39 IWp9dQGM0bS 202611
-10     5 IWp9dQGM0bS 202602
-11     8 IWp9dQGM0bS 202603
+ 6    69 IWp9dQGM0bS 202612
+ 7     4 IWp9dQGM0bS 202601
+ 8    20 IWp9dQGM0bS 202607
+ 9    14 IWp9dQGM0bS 202605
+10    39 IWp9dQGM0bS 202611
+11     5 IWp9dQGM0bS 202602
+12     8 IWp9dQGM0bS 202603
 ```
 
 
@@ -4250,7 +4252,7 @@ $dateFormat
 [1] "yyyy-mm-dd"
 
 $serverDate
-[1] "2026-12-31T12:03:53.668"
+[1] "2027-01-01T12:04:12.904"
 
 $serverTimeZoneId
 [1] "Europe/Berlin"
@@ -4259,20 +4261,20 @@ $serverTimeZoneDisplayName
 [1] "Central European Standard Time"
 
 $lastAnalyticsTableSuccess
-[1] "2026-12-31T02:00:00.111"
+[1] "2027-01-01T02:00:00.114"
 
 $intervalSinceLastAnalyticsTableSuccess
-[1] "10 h, 3 m, 53 s"
+[1] "10 h, 4 m, 12 s"
 
 $lastAnalyticsTableRuntime
-[1] "01:04:42.699"
+[1] "03:40:34.212"
 
 $databaseInfo
 $databaseInfo$spatialSupport
 [1] TRUE
 
 $databaseInfo$time
-[1] "2026-12-31T12:03:53.668"
+[1] "2027-01-01T12:04:12.904"
 
 $version
 [1] "2.41.7"
@@ -6704,7 +6706,7 @@ data
 ```
 
 ```output
-# A tibble: 47 × 10
+# A tibble: 48 × 10
    country dataset  period     month  year reporting_rate reporting_rate_on_time
    <chr>   <chr>    <date>     <ord> <dbl>          <dbl>                  <dbl>
  1 Lao PDR Malaria… 2024-12-01 Dece…  2024           83.1                   83.1
@@ -6717,7 +6719,7 @@ data
  8 Lao PDR Malaria… 2026-05-01 May    2026           85.9                   85.9
  9 Lao PDR Malaria… 2026-09-01 Sept…  2026           86.4                   86.4
 10 Lao PDR Malaria… 2024-03-01 March  2024           75.9                   75.9
-# ℹ 37 more rows
+# ℹ 38 more rows
 # ℹ 3 more variables: actual_reports <dbl>, actual_reports_on_time <dbl>,
 #   expected_reports <dbl>
 ```
@@ -6823,13 +6825,13 @@ Provides a user-friendly interface for interacting with the District Health Info
 
 How to cite khisr in your work.
 
-Kariuki D (2026). *khisr: An R Client to Retrieve Data from DHIS2*. R package version 1.0.8.9000. [https://khisr.damurka.com](<https://khisr.damurka.com>).
+Kariuki D (2027). *khisr: An R Client to Retrieve Data from DHIS2*. R package version 1.0.8.9000. [https://khisr.damurka.com](<https://khisr.damurka.com>).
 
 ```bibtex
 @Manual{,
   title = {khisr: An R Client to Retrieve Data from DHIS2},
   author = {David Kariuki},
-  year = {2026},
+  year = {2027},
   note = {R package version 1.0.8.9000},
   url = {https://khisr.damurka.com},
 }

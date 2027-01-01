@@ -111,7 +111,7 @@ get_data_sets_by_level(
 ```
 
 ```output
-# A tibble: 648 × 12
+# A tibble: 666 × 12
   province      country country_id dataset period     month  year reporting_rate
   <chr>         <chr>   <chr>      <chr>   <date>     <ord> <dbl>          <dbl>
 1 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-07-01 July   2026           86.5
@@ -119,7 +119,7 @@ get_data_sets_by_level(
 3 06 Louangpha… Lao PDR IWp9dQGM0… Malari… 2025-10-01 Octo…  2025           85.2
 4 15 Xekong     Lao PDR IWp9dQGM0… Malari… 2026-06-01 June   2026           86.5
 5 07 Houaphan   Lao PDR IWp9dQGM0… Malari… 2025-01-01 Janu…  2025           80.2
-# ℹ 643 more rows
+# ℹ 661 more rows
 # ℹ 4 more variables: reporting_rate_on_time <dbl>, actual_reports <dbl>,
 #   actual_reports_on_time <dbl>, expected_reports <dbl>
 ```

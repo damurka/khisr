@@ -52,7 +52,7 @@ get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
 ```
 
 ```output
-# A tibble: 11 × 3
+# A tibble: 12 × 3
    value ou          pe    
    <dbl> <chr>       <chr> 
  1    12 IWp9dQGM0bS 202606
@@ -60,10 +60,11 @@ get_enrollment_analytics_aggregate(program = 'PREnRHSp3be',
  3    36 IWp9dQGM0bS 202609
  4    37 IWp9dQGM0bS 202610
  5     8 IWp9dQGM0bS 202604
- 6     4 IWp9dQGM0bS 202601
- 7    20 IWp9dQGM0bS 202607
- 8    14 IWp9dQGM0bS 202605
- 9    39 IWp9dQGM0bS 202611
-10     5 IWp9dQGM0bS 202602
-11     8 IWp9dQGM0bS 202603
+ 6    69 IWp9dQGM0bS 202612
+ 7     4 IWp9dQGM0bS 202601
+ 8    20 IWp9dQGM0bS 202607
+ 9    14 IWp9dQGM0bS 202605
+10    39 IWp9dQGM0bS 202611
+11     5 IWp9dQGM0bS 202602
+12     8 IWp9dQGM0bS 202603
 ```

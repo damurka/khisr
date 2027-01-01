@@ -74,11 +74,11 @@ get_analytics(
 #> # A tibble: 36 × 4
 #>   dx          pe    ou          value
 #>   <chr>       <chr> <chr>       <dbl>
-#> 1 GxlrIgMyEf4 2025  RdNV4tTRNEo   250
-#> 2 GxlrIgMyEf4 2025  VWGSudnonm5   269
-#> 3 lYsfXxCw6Qi 2025  vBWtCmNNnCG    64
-#> 4 GxlrIgMyEf4 2025  pFCZqWnXtoU   481
-#> 5 lYsfXxCw6Qi 2025  TOgZ99Jv0bN  1734
+#> 1 GxlrIgMyEf4 2026  RdNV4tTRNEo   143
+#> 2 GxlrIgMyEf4 2026  VWGSudnonm5   134
+#> 3 lYsfXxCw6Qi 2026  sv6c7CpPcrc  1334
+#> 4 lYsfXxCw6Qi 2026  vBWtCmNNnCG    37
+#> 5 GxlrIgMyEf4 2026  pFCZqWnXtoU   301
 #> # ℹ 31 more rows
 ```
 
@@ -103,8 +103,8 @@ get_analytics(
 #> # A tibble: 2 × 2
 #>   dx          value
 #>   <chr>       <dbl>
-#> 1 lYsfXxCw6Qi  9653
-#> 2 GxlrIgMyEf4  4609
+#> 1 lYsfXxCw6Qi  9169
+#> 2 GxlrIgMyEf4  3566
 ```
 
 To get names in place of IDs, use [`get_analytics_by_level()`](../reference/experimental-functions/get-analytics-by-level.md).
