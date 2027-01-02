@@ -120,7 +120,7 @@ get_data_elements()
 ```
 
 ```output
-# A tibble: 6,335 × 2
+# A tibble: 6,336 × 2
    name                                id         
    <chr>                               <chr>      
  1 AEFI - AEFI outcome                 yRrSDiR5v1M
@@ -133,7 +133,7 @@ get_data_elements()
  8 AEFI - Batch/lot number (Vaccine 2) b1rSwGRcY5W
  9 AEFI - Batch/lot number (Vaccine 3) YBnFoNouH6f
 10 AEFI - Batch/lot number (Vaccine 4) BHAfwo6JPDa
-# ℹ 6,325 more rows
+# ℹ 6,326 more rows
 ```
 
 ``` r
